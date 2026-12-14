@@ -700,7 +700,10 @@
       <div class="card">
         <div class="chart-bar">
           <div>
-            <div class="chart-stat-val mono" id="chartVal">7,066.17 pt</div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="chart-stat-val mono" id="chartVal">7,066.17 pt</div>
+              <span style="display:inline-flex; align-items:center; gap:4px; font-size:0.7rem; font-weight:800; color:var(--emerald); background:var(--emerald-soft); padding:2px 8px; border-radius:999px;"><span style="width:6px; height:6px; border-radius:50%; background:var(--emerald);"></span>LIVE</span>
+            </div>
             <div class="chart-stat-sub" id="chartSub">2000년 말(1,320.28) 대비 +435.2% 상승</div>
           </div>
           <div class="seg-group">
@@ -1055,40 +1058,43 @@
       });
     })();
 
-    (async function loadLiveSp500() {
-      const endpoints = ["/.netlify/functions/sp500", "./sp500.json"];
-      let payload = null;
-      for (const url of endpoints) {
-        try {
-          const res = await fetch(url, { cache: "no-store" });
-          if (res.ok) {
-            const json = await res.json();
-            if (json && typeof json.price === "number" && json.price > 0) {
-              payload = json;
-              break;
+    (function startLiveSp500() {
+      async function refreshSp500() {
+        const endpoints = ["/.netlify/functions/sp500", "./sp500.json"];
+        let payload = null;
+        for (const url of endpoints) {
+          try {
+            const res = await fetch(url, { cache: "no-store" });
+            if (res.ok) {
+              const json = await res.json();
+              if (json && typeof json.price === "number" && json.price > 0) {
+                payload = json;
+                break;
+              }
             }
-          }
-        } catch (e) {}
-      }
-      if (!payload) return;
-      const latest = Number(payload.price);
-      const yr = Number(payload.year) || new Date().getFullYear();
-      const yrs = yr - 2000;
-      const pct = (((latest / 1320.28) - 1) * 100).toFixed(1);
-      const latestFmt = latest.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      const latestInt = Math.round(latest).toLocaleString("en-US");
+          } catch (e) {}
+        }
+        if (!payload) return;
+        const latest = Number(payload.price);
+        const yr = Number(payload.year) || new Date().getFullYear();
+        const yrs = yr - 2000;
+        const pct = (((latest / 1320.28) - 1) * 100).toFixed(1);
+        const latestInt = Math.round(latest).toLocaleString("en-US");
 
-      spData[spData.length - 1] = { year: yr, close: latest };
-      focusYear = yr;
-      const heroSpPct = document.getElementById("heroSpPct");
-      if (heroSpPct) heroSpPct.textContent = `+${pct}%`;
-      const chipYr = document.getElementById("chipLatestYr");
-      if (chipYr) chipYr.textContent = `${yr} · ${latestInt} pt`;
-      const chipBtn = document.getElementById("chipLatestBtn");
-      if (chipBtn) chipBtn.dataset.focus = String(yr);
-      const kliaBadge = document.getElementById("kliaSpBadge");
-      if (kliaBadge) kliaBadge.textContent = `S&P 500 ${yrs}년(+${pct}%)과 비슷한 장기 성과`;
-      draw();
+        spData[spData.length - 1] = { year: yr, close: latest };
+        focusYear = yr;
+        const heroSpPct = document.getElementById("heroSpPct");
+        if (heroSpPct) heroSpPct.textContent = `+${pct}%`;
+        const chipYr = document.getElementById("chipLatestYr");
+        if (chipYr) chipYr.textContent = `${yr} · ${latestInt} pt`;
+        const chipBtn = document.getElementById("chipLatestBtn");
+        if (chipBtn) chipBtn.dataset.focus = String(yr);
+        const kliaBadge = document.getElementById("kliaSpBadge");
+        if (kliaBadge) kliaBadge.textContent = `S&P 500 ${yrs}년(+${pct}%)과 비슷한 장기 성과`;
+        draw();
+      }
+      refreshSp500();
+      setInterval(refreshSp500, 10000);
     })();
 
     (async function loadLiveKlia() {

@@ -23,7 +23,7 @@ exports.handler = async function () {
       statusCode: 200,
       headers: {
         "Content-Type": "application/json; charset=utf-8",
-        "Cache-Control": "public, max-age=300"
+        "Cache-Control": "no-store"
       },
       body: JSON.stringify({
         symbol: "^GSPC",
