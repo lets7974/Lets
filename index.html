@@ -715,7 +715,7 @@
         <div class="hero-visual">
           <div class="hv-top">
             <span>변액연금보험 실제 운용 계좌</span>
-            <span class="hv-tag"><span class="js-today">2026.12.14</span> 기준</span>
+            <span class="hv-tag"><span class="js-account-date">2026.12.14</span> 기준</span>
           </div>
           <div class="hv-gauge-wrap">
             <svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true">
@@ -784,7 +784,6 @@
           </button>
           <button type="button" class="chip active" data-focus="2026" id="chipLatestBtn">
             <div class="chip-yr mono" id="chipLatestYr">2026 · 7,066 pt</div>
-            <div class="chip-tt">역대 최고권 유지</div>
             <div class="chip-ds">장기 투자자의 시간 복리 증명</div>
           </button>
         </div>
@@ -797,7 +796,7 @@
       <div class="sec-head">
         <span class="sec-kicker">공시실 검증 · M사 미국주식형</span>
         <h2 class="sec-title">생명보험협회 공시가 증명하는 10년+ 장기 수익률</h2>
-        <p class="sec-sub">시간이 쌓일수록 복리 효과가 어떻게 커지는지 실제 공시 수치로 확인하세요. (생명보험협회 공시실 · <span class="js-today">2026.12.14</span> 기준)</p>
+        <p class="sec-sub">시간이 쌓일수록 복리 효과가 어떻게 커지는지 실제 공시 수치로 확인하세요. (생명보험협회 공시실 · <span class="js-klia-date">2026.12.14</span> 기준)</p>
       </div>
 
       <div class="card">
@@ -855,7 +854,7 @@
         </div>
 
         <p style="font-size:0.76rem; color:var(--muted); margin-top:12px;">
-          * 출처: 생명보험협회 공시실 (<span class="js-today">2026.12.14</span> 기준). 10년 이상 유지 시 관련 세법 요건에 따라 비과세 혜택까지 결합됩니다.
+          * 출처: 생명보험협회 공시실 (<span class="js-klia-date">2026.12.14</span> 기준). 10년 이상 유지 시 관련 세법 요건에 따라 비과세 혜택까지 결합됩니다.
         </p>
       </div>
     </div>
@@ -922,7 +921,7 @@
             </div>
             <div class="kb-bar-card">
               <div class="kb-bar-top">
-                <span class="kb-bar-date"><span class="js-today">2026.12.14</span> 현재</span>
+                <span class="kb-bar-date"><span class="js-account-date">2026.12.14</span> 현재</span>
                 <span class="kb-bar-val mono" style="color:var(--emerald);">17억 3,158만 원</span>
               </div>
               <div class="track"><div class="fill peak" style="width: 100%;"></div></div>
@@ -1121,17 +1120,6 @@
 
     draw();
 
-    (function () {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
-      const todayStr = `${y}.${m}.${d}`;
-      document.querySelectorAll(".js-today").forEach(el => {
-        el.textContent = todayStr;
-      });
-    })();
-
     (function startLiveSp500() {
       async function refreshSp500() {
         const endpoints = ["/.netlify/functions/sp500", "./sp500.json"];
@@ -1176,7 +1164,12 @@
         const res = await fetch("/.netlify/functions/klia", { cache: "no-store" });
         if (!res.ok) return;
         const d = await res.json();
-        if (!d || !d.cum) return;
+        if (!d) return;
+        const asOf = d.asOf ? String(d.asOf).replace(/\s+/g, "") : "";
+        if (asOf) {
+          document.querySelectorAll(".js-klia-date").forEach(el => { el.textContent = asOf; });
+        }
+        if (!d.cum) return;
         const parseNum = (s) => Math.max(0, parseFloat(String(s).replace(/[^0-9.-]/g, "")) || 0);
         const maxVal = Math.max(parseNum(d.cum), parseNum(d.y15), 100);
         const setRow = (valId, barId, txt) => {
