@@ -361,6 +361,7 @@
     .milestone-chips {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
       gap: 10px;
       margin-top: 14px;
     }
@@ -372,6 +373,12 @@
       padding: 12px;
       cursor: pointer;
       text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 0;
+      height: 100%;
     }
 
     .chip.active {
@@ -388,11 +395,13 @@
     .chip-tt {
       font-size: 0.88rem;
       font-weight: 800;
+      line-height: 1.35;
       margin: 2px 0;
     }
 
     .chip-ds {
       font-size: 0.76rem;
+      line-height: 1.45;
       color: var(--muted);
     }
 
@@ -715,7 +724,7 @@
         <div class="hero-visual">
           <div class="hv-top">
             <span>변액연금보험 실제 운용 계좌</span>
-            <span class="hv-tag"><span class="js-account-date">2026.12.14</span> 기준</span>
+            <span class="hv-tag"><span class="js-today">2026.12.14</span> 기준</span>
           </div>
           <div class="hv-gauge-wrap">
             <svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true">
@@ -784,7 +793,8 @@
           </button>
           <button type="button" class="chip active" data-focus="2026" id="chipLatestBtn">
             <div class="chip-yr mono" id="chipLatestYr">2026 · 7,066 pt</div>
-            <div class="chip-ds">장기 투자자의 시간 복리 증명</div>
+            <div class="chip-tt">장기 투자자의 시간 복리 증명</div>
+            <div class="chip-ds" id="chipLatestGrowth">2000년 말 대비 +435.2% 장기 성장</div>
           </button>
         </div>
       </div>
@@ -796,7 +806,7 @@
       <div class="sec-head">
         <span class="sec-kicker">공시실 검증 · M사 미국주식형</span>
         <h2 class="sec-title">생명보험협회 공시가 증명하는 10년+ 장기 수익률</h2>
-        <p class="sec-sub">시간이 쌓일수록 복리 효과가 어떻게 커지는지 실제 공시 수치로 확인하세요. (생명보험협회 공시실 · <span class="js-klia-date">2026.12.14</span> 기준)</p>
+        <p class="sec-sub">시간이 쌓일수록 복리 효과가 어떻게 커지는지 실제 공시 수치로 확인하세요. (생명보험협회 공시실 · <span class="js-today">2026.12.14</span> 기준)</p>
       </div>
 
       <div class="card">
@@ -854,7 +864,7 @@
         </div>
 
         <p style="font-size:0.76rem; color:var(--muted); margin-top:12px;">
-          * 출처: 생명보험협회 공시실 (<span class="js-klia-date">2026.12.14</span> 기준). 10년 이상 유지 시 관련 세법 요건에 따라 비과세 혜택까지 결합됩니다.
+          * 출처: 생명보험협회 공시실 (<span class="js-today">2026.12.14</span> 기준). 10년 이상 유지 시 관련 세법 요건에 따라 비과세 혜택까지 결합됩니다.
         </p>
       </div>
     </div>
@@ -921,7 +931,7 @@
             </div>
             <div class="kb-bar-card">
               <div class="kb-bar-top">
-                <span class="kb-bar-date"><span class="js-account-date">2026.12.14</span> 현재</span>
+                <span class="kb-bar-date"><span class="js-today">2026.12.14</span> 현재</span>
                 <span class="kb-bar-val mono" style="color:var(--emerald);">17억 3,158만 원</span>
               </div>
               <div class="track"><div class="fill peak" style="width: 100%;"></div></div>
@@ -1120,6 +1130,17 @@
 
     draw();
 
+    (function () {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      const todayStr = `${y}.${m}.${d}`;
+      document.querySelectorAll(".js-today").forEach(el => {
+        el.textContent = todayStr;
+      });
+    })();
+
     (function startLiveSp500() {
       async function refreshSp500() {
         const endpoints = ["/.netlify/functions/sp500", "./sp500.json"];
@@ -1151,6 +1172,8 @@
         if (chipYr) chipYr.textContent = `${yr} · ${latestInt} pt`;
         const chipBtn = document.getElementById("chipLatestBtn");
         if (chipBtn) chipBtn.dataset.focus = String(yr);
+        const chipGrowth = document.getElementById("chipLatestGrowth");
+        if (chipGrowth) chipGrowth.textContent = `2000년 말 대비 +${pct}% 장기 성장`;
         const kliaBadge = document.getElementById("kliaSpBadge");
         if (kliaBadge) kliaBadge.textContent = `S&P 500 ${yrs}년(+${pct}%)과 비슷한 장기 성과`;
         draw();
@@ -1164,12 +1187,7 @@
         const res = await fetch("/.netlify/functions/klia", { cache: "no-store" });
         if (!res.ok) return;
         const d = await res.json();
-        if (!d) return;
-        const asOf = d.asOf ? String(d.asOf).replace(/\s+/g, "") : "";
-        if (asOf) {
-          document.querySelectorAll(".js-klia-date").forEach(el => { el.textContent = asOf; });
-        }
-        if (!d.cum) return;
+        if (!d || !d.cum) return;
         const parseNum = (s) => Math.max(0, parseFloat(String(s).replace(/[^0-9.-]/g, "")) || 0);
         const maxVal = Math.max(parseNum(d.cum), parseNum(d.y15), 100);
         const setRow = (valId, barId, txt) => {
