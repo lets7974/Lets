@@ -259,6 +259,8 @@
       text-shadow: none;
       filter: none;
       container-type: inline-size;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .hero-gain-top {
@@ -441,25 +443,8 @@
       text-align: center;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .hero-gain-flow .hg-to {
-        animation: none;
-        background-image: none;
-        -webkit-background-clip: border-box;
-        background-clip: border-box;
-        -webkit-text-fill-color: #f5e0a0;
-      }
-      .hg-bars .hg-bar,
-      .hg-bars .hg-trend,
-      .hg-bars .hg-peak-dot,
-      .hg-bars .hg-peak-ring {
-        animation: none;
-      }
-      .hg-bars .hg-trend {
-        stroke-dasharray: none;
-        stroke-dashoffset: 0;
-      }
-    }
+    /* Card entrance motion stays active even when the device reports prefers-reduced-motion
+       (Android "애니메이션 줄이기/삭제" or Battery Saver) — the showcase card must always animate. */
 
     .hero-cta-row {
       display: flex;
@@ -2526,12 +2511,7 @@
       if (!toEl || !bigEl) return;
       const FINAL_TO = "17.31억";
       const FINAL_BIG = "+477.2%";
-      const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-      if (reduce) {
-        toEl.textContent = FINAL_TO;
-        bigEl.textContent = FINAL_BIG;
-        return;
-      }
+      // Always animate the count-up, even when prefers-reduced-motion is set (Android reduced animations / Battery Saver).
       const DELAY = 180;
       const DURATION = 1300;
       const FROM_VALUE = 3.00, TO_VALUE = 17.31, GAIN_VALUE = 477.2;
@@ -2568,15 +2548,21 @@
           requestAnimationFrame(tick);
         }, DELAY);
       }
-      // Replay the whole card entrance (bars + line + peak dot + count-up) when the hero is re-entered
+      // Replay the whole card entrance (bars + line + peak dot + shimmer + count-up) when the hero is re-entered
       window.__heroCardReplay = function () {
         if (!card) { play(); return; }
-        const els = card.querySelectorAll(".hg-bar, .hg-trend, .hg-peak-dot, .hg-peak-ring");
+        const els = card.querySelectorAll(".hg-to, .hg-bar, .hg-trend, .hg-peak-dot, .hg-peak-ring");
         els.forEach((el) => { el.style.animation = "none"; });
         void card.offsetWidth; // force reflow so the CSS entrance animations restart cleanly
         els.forEach((el) => { el.style.animation = ""; });
         play();
       };
+      // Tapping / clicking the card replays the entrance animation anytime
+      if (card) {
+        card.addEventListener("click", () => {
+          if (typeof window.__heroCardReplay === "function") window.__heroCardReplay();
+        });
+      }
       play();
     })();
 
@@ -2749,7 +2735,6 @@
       }
 
       function replayHeroCard() {
-        if (reduceMotion) return;
         if (typeof window.__heroCardReplay === "function") window.__heroCardReplay();
       }
 
