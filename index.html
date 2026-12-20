@@ -238,146 +238,88 @@
       }
     }
 
-    /* Hero: 물가상승 vs S&P 500으로 지키면 */
-    .hero-vs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .hv-box {
+    /* Hero: 실제 연금 운용 성과 — 단독 쇼케이스 카드 (calm luxury, matte navy + champagne/emerald hairline) */
+    .hero-gain {
       position: relative;
-      min-width: 0;
-      border-radius: 16px;
-      padding: 13px 10px 11px;
+      margin-bottom: 18px;
+      padding: clamp(20px, 3.2svh, 28px) 18px;
+      gap: clamp(12px, 2svh, 18px);
+      border: 1.5px solid transparent;
+      border-radius: 20px;
+      background:
+        linear-gradient(155deg, #101c30 0%, #0c1626 56%, #0d192a 100%) padding-box,
+        linear-gradient(118deg, rgba(245, 224, 160, 0.65) 0%, rgba(94, 199, 157, 0.58) 100%) border-box;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 12px 28px rgba(2, 8, 16, 0.26);
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      min-width: 0;
       overflow: hidden;
-      background: #101a2a;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+      text-shadow: none;
+      filter: none;
+      container-type: inline-size;
     }
 
-    .hv-box::before { content: none; display: none; }
-
-    .hv-box--loss {
-      border: 1px solid rgba(214, 118, 118, 0.22);
-    }
-
-    .hv-box--loss::before { content: none; display: none; }
-
-    .hv-box--gain {
-      border: 1px solid rgba(94, 199, 157, 0.22);
-    }
-
-    .hv-box--gain::before { content: none; display: none; }
-
-    .hv-box-label {
+    .hero-gain-top {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 4px;
-      font-size: 0.76rem;
-      font-weight: 800;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hero-gain-label {
+      font-size: 0.78rem;
+      font-weight: 700;
       letter-spacing: -0.01em;
-    }
-
-    .hv-box--loss .hv-box-label { color: #e0b1ae; }
-    .hv-box--gain .hv-box-label { color: #9cd9c2; }
-    .hv-dir { font-size: 0.64rem; line-height: 1; }
-
-    .hv-flow {
-      display: flex;
-      align-items: baseline;
-      gap: 3px;
+      line-height: 1.3;
+      color: #c9b98f;
       white-space: nowrap;
-      line-height: 1.16;
-      font-size: clamp(0.82rem, 4.15vw, 1.24rem);
-      font-weight: 900;
-      letter-spacing: -0.04em;
     }
 
-    .hv-from {
-      color: rgba(248, 250, 252, 0.78);
-      font-weight: 900;
-    }
-
-    .hv-to {
-      font-weight: 900;
-      letter-spacing: -0.04em;
-    }
-
-    .hv-box--loss .hv-to {
-      color: #eab4ae;
-      filter: none;
-    }
-
-    .hv-box--gain .hv-flow {
-      font-size: clamp(0.95rem, 4.75vw, 1.42rem);
-    }
-
-    .hv-box--gain .hv-to {
-      background: none;
-      -webkit-background-clip: border-box;
-      background-clip: border-box;
-      color: #f5e0a0;
-      -webkit-text-fill-color: #f5e0a0;
-      filter: none;
-    }
-
-    .hv-track {
-      display: flex;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-      margin-top: 2px;
-    }
-
-    .hv-track i { display: block; height: 100%; }
-    .hv-fill-loss { background: linear-gradient(90deg, #a86561, #cc8a84); }
-    .hv-lost {
-      background: repeating-linear-gradient(135deg, rgba(214, 118, 118, 0.36) 0 3px, transparent 3px 6px);
-    }
-    .hv-fill-gain { background: linear-gradient(90deg, #1f8d68, #45b690); }
-
-    .hv-note {
-      font-size: 0.66rem;
-      font-weight: 600;
-      line-height: 1.45;
-      color: rgba(255, 255, 255, 0.66);
-    }
-
-    .hv-badge {
-      align-self: flex-start;
+    .hero-gain-pill {
+      flex: none;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      font-size: 0.8rem;
-      font-weight: 900;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
+      background: rgba(86, 156, 128, 0.18);
+      border: 1px solid rgba(118, 184, 156, 0.32);
+      color: #9fd8bf;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
       white-space: nowrap;
-      margin-top: 1px;
-    }
-
-    .hv-badge--loss {
-      background: rgba(214, 90, 90, 0.16);
-      color: #f2a2a2;
-      border: 1px solid rgba(214, 90, 90, 0.32);
       text-shadow: none;
       box-shadow: none;
     }
 
-    .hv-badge--gain {
-      background: rgba(52, 183, 130, 0.14);
-      border: 1px solid rgba(52, 183, 130, 0.30);
-      color: #8be0bc;
+    .hero-gain-flow {
+      display: block;
+      font-size: clamp(1.65rem, 12.6cqw, 3.75rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      white-space: nowrap;
+      text-align: center;
+      color: #f5e0a0;
       text-shadow: none;
-      box-shadow: none;
+      filter: none;
+    }
+
+    .hero-gain-flow .hg-from { color: #f5f2e8; font-weight: 900; }
+    .hero-gain-flow .hg-arrow { color: rgba(203, 178, 121, 0.8); font-weight: 700; padding: 0 0.06em; }
+    .hero-gain-flow .hg-to { color: #f5e0a0; font-weight: 900; }
+
+    .hero-gain-sub {
+      font-size: clamp(0.72rem, 3.1vw, 0.82rem);
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: #8fa2b8;
+      white-space: nowrap;
+      text-align: center;
     }
 
     .hero-cta-row {
@@ -1746,21 +1688,13 @@
             <span class="hero-main">이젠, <span class="hero-em">자신을 지키는 자산을</span></span>
             <span class="hero-sub">미국 S&amp;P 500 비과세 연금</span>
           </h1>
-          <div class="hero-vs" role="group" aria-label="물가상승과 S&amp;P 500으로 지키면 비교">
-            <div class="hv-box hv-box--loss">
-              <div class="hv-box-label">물가상승 <span class="hv-dir">▼</span></div>
-              <div class="hv-flow mono"><span class="hv-from">1억 →</span><span class="hv-to">실질 7,400만</span></div>
-              <div class="hv-track"><i class="hv-fill-loss" style="width:74%"></i><i class="hv-lost" style="width:26%"></i></div>
-              <div class="hv-badge hv-badge--loss mono">-2,600만 원 증발</div>
-              <div class="hv-note">매년 약 260만 원씩<br>구매력 하락 (물가 3%)</div>
+          <div class="hero-gain" role="group" aria-label="실제 연금 운용 성과 3억에서 17.31억, 5년 만에 5.77배">
+            <div class="hero-gain-top">
+              <span class="hero-gain-label">실제 연금 운용 성과</span>
+              <span class="hero-gain-pill mono">5년 만에 5.77배</span>
             </div>
-            <div class="hv-box hv-box--gain">
-              <div class="hv-box-label">S&amp;P 500으로 지키면 <span class="hv-dir">▲</span></div>
-              <div class="hv-flow mono"><span class="hv-from">3억 →</span><span class="hv-to">17.31억</span></div>
-              <div class="hv-track"><i class="hv-fill-gain" style="width:100%"></i></div>
-              <div class="hv-badge hv-badge--gain mono">5년 만에 5.77배</div>
-              <div class="hv-note">실제 연금 계좌 5년 차</div>
-            </div>
+            <div class="hero-gain-flow mono"><span class="hg-from">3억</span> <span class="hg-arrow">→</span> <span class="hg-to">17.31억</span></div>
+            <div class="hero-gain-sub">실제 연금 계좌 5년 차</div>
           </div>
           <div class="hero-cta-row">
             <a href="https://naver.me/GO6vH2er" target="_blank" rel="noopener" class="btn-glow">상담 신청 →</a>
