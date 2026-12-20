@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/.netlify/functions/sp500", "destination": "/api/sp500" },
+    { "source": "/.netlify/functions/klia", "destination": "/api/klia" }
+  ]
+}
