@@ -314,23 +314,10 @@
     .hero-gain-flow .hg-arrow { color: rgba(203, 178, 121, 0.8); font-weight: 700; padding: 0 0.06em; }
     .hero-gain-flow .hg-to {
       color: #b83543;
+      -webkit-text-fill-color: #b83543;
       font-weight: 900;
-      /* restrained Bordeaux-burgundy sheen sweeping across the final figure (no pink tint, no glow) */
-      background-image: linear-gradient(105deg, #b83543 0%, #b83543 40%, #d9828b 50%, #b83543 60%, #b83543 100%);
-      background-size: 220% 100%;
-      background-position: 100% 0;
-      background-repeat: no-repeat;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: hgGoldShimmer 6.2s 0.25s infinite;
-    }
-
-    /* the sweep stays within 0%..100% so the 220%-wide gradient always covers every glyph */
-    @keyframes hgGoldShimmer {
-      0%   { background-position: 100% 0; animation-timing-function: ease-in-out; }
-      30%  { background-position: 0% 0; }
-      100% { background-position: 0% 0; }
+      background: none;
+      animation: none;
     }
 
     .hero-gain-top,
