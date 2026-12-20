@@ -242,8 +242,8 @@
     .hero-gain {
       position: relative;
       margin-bottom: 18px;
-      padding: clamp(20px, 3.4svh, 30px) 20px;
-      gap: clamp(12px, 2svh, 18px);
+      padding: clamp(22px, 3.8svh, 32px) 20px;
+      gap: clamp(13px, 2.2svh, 20px);
       border: 1.5px solid transparent;
       border-radius: 20px;
       background:
@@ -323,7 +323,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: hgGoldShimmer 4.6s 0.25s infinite;
+      animation: hgGoldShimmer 5.4s 0.25s infinite;
     }
 
     /* the sweep stays within 0%..100% so the 220%-wide gradient always covers every glyph */
@@ -370,19 +370,19 @@
       font-weight: 700;
     }
 
-    /* Entrance motion: bars grow upward 1년차→5년차 one after another (1200ms grow, 200→920ms stagger),
-       trend line draws left→right, synced to the 1900ms count-up (which starts after a 180ms settle delay) */
+    /* Entrance motion: bars grow upward 1년차→5년차 one after another (1500ms grow, 250→1170ms stagger),
+       trend line draws left→right, synced to the 2400ms count-up (which starts after a 180ms settle delay) */
     .hg-bars .hg-bar {
       transform-box: fill-box;
       transform-origin: bottom center;
-      animation: hgBarGrow 1200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: hgBarGrow 1500ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .hg-bars .hg-bar-1 { animation-delay: 200ms; }
-    .hg-bars .hg-bar-2 { animation-delay: 380ms; }
-    .hg-bars .hg-bar-3 { animation-delay: 560ms; }
-    .hg-bars .hg-bar-4 { animation-delay: 740ms; }
-    .hg-bars .hg-bar-5 { animation-delay: 920ms; }
+    .hg-bars .hg-bar-1 { animation-delay: 250ms; }
+    .hg-bars .hg-bar-2 { animation-delay: 480ms; }
+    .hg-bars .hg-bar-3 { animation-delay: 710ms; }
+    .hg-bars .hg-bar-4 { animation-delay: 940ms; }
+    .hg-bars .hg-bar-5 { animation-delay: 1170ms; }
 
     @keyframes hgBarGrow {
       from { transform: scaleY(0); }
@@ -392,7 +392,7 @@
     .hg-bars .hg-trend {
       stroke-dasharray: 1;
       stroke-dashoffset: 0;
-      animation: hgTrendDraw 1650ms ease-out 250ms both;
+      animation: hgTrendDraw 2100ms ease-out 300ms both;
     }
 
     @keyframes hgTrendDraw {
@@ -400,13 +400,13 @@
       to { stroke-dashoffset: 0; }
     }
 
-    /* Peak dot: pops in as the trend line arrives, then breathes calmly with a soft champagne ring every 3.0s */
+    /* Peak dot: pops in as the trend line arrives, then breathes calmly with a soft champagne ring every 3.4s */
     .hg-bars .hg-peak-dot {
       transform-box: fill-box;
       transform-origin: center;
       animation:
-        hgPeakPop 360ms cubic-bezier(0.22, 1, 0.36, 1) 1750ms both,
-        hgPeakPulse 3.0s ease-in-out 2150ms infinite;
+        hgPeakPop 360ms cubic-bezier(0.22, 1, 0.36, 1) 2200ms both,
+        hgPeakPulse 3.4s ease-in-out 2600ms infinite;
     }
 
     @keyframes hgPeakPop {
@@ -424,7 +424,7 @@
       transform-box: fill-box;
       transform-origin: center;
       opacity: 0;
-      animation: hgPeakRing 3.0s ease-out 2150ms infinite;
+      animation: hgPeakRing 3.4s ease-out 2600ms infinite;
     }
 
     @keyframes hgPeakRing {
@@ -1736,15 +1736,15 @@
       .hero.snap-screen {
         padding: calc(var(--nav-h) + 2px) 0 4px;
       }
-      .hero-eyebrow { margin-bottom: 5px; }
-      .hero h1 { margin-bottom: 6px; }
+      .hero-eyebrow { margin-bottom: 4px; }
+      .hero h1 { margin-bottom: 4px; }
       .hero-grid { gap: 8px; }
       .hero-gain {
-        padding: 13px 16px;
-        gap: 7px;
+        padding: 14px 16px;
+        gap: 8px;
         margin-bottom: 8px;
       }
-      .hero-gain-bars { max-width: 272px; }
+      .hero-gain-bars { max-width: 260px; }
     }
 
     /* Compact-but-not-tiny phones (781–799px tall): same idea with a touch more air */
@@ -1760,14 +1760,23 @@
     /* Medium phones (e.g. 375x812): trim outer hero spacing only, keeping the card's generous padding and the larger bars */
     @media (max-width: 740px) and (min-height: 800px) and (max-height: 890px) {
       .hero.snap-screen { padding: calc(var(--nav-h) + 4px) 0 4px; }
-      .hero-eyebrow { margin-bottom: 4px; }
-      .hero h1 { margin-bottom: 8px; }
+      .hero-eyebrow { margin-bottom: 2px; }
+      .hero h1 { margin-bottom: 6px; }
       .hero-grid { gap: 10px; }
       .hero-gain {
         padding: clamp(14px, 2.8svh, 30px) 18px;
         gap: clamp(10px, 1.8svh, 18px);
         margin-bottom: 8px;
       }
+    }
+
+    /* Wide single-column (500–740px wide, 800–890px tall): cap the bars and tighten the card so the taller 300x108 SVG still fits 100svh */
+    @media (max-width: 740px) and (min-width: 500px) and (min-height: 800px) and (max-height: 890px) {
+      .hero-eyebrow { margin-bottom: 2px; }
+      .hero h1 { margin-bottom: 6px; }
+      .hero-grid { gap: 8px; }
+      .hero-gain { padding: 20px 18px; gap: 12px; }
+      .hero-gain-bars { max-width: 286px; }
     }
 
     /* Mobile scroll-snap fit: compact #klia-proof & #performance so every section fits one screen (100svh - 64px) */
@@ -1858,7 +1867,7 @@
             </div>
             <div class="hero-gain-flow mono"><span class="hg-from">3억</span> <span class="hg-arrow">→</span> <span class="hg-to">17.31억</span></div>
             <div class="hero-gain-bars">
-              <svg class="hg-bars" viewBox="0 0 300 84" role="img" aria-label="1년차에서 5년차까지 해마다 높아지는 실제 연금 계좌 성과 추이" preserveAspectRatio="xMidYMid meet">
+              <svg class="hg-bars" viewBox="0 0 300 108" role="img" aria-label="1년차에서 5년차까지 해마다 높아지는 실제 연금 계좌 성과 추이" preserveAspectRatio="xMidYMid meet">
                 <defs>
                   <linearGradient id="hgBarSlate" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stop-color="#7db3a3"/>
@@ -1882,23 +1891,23 @@
                     <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
                   </linearGradient>
                 </defs>
-                <line x1="8" y1="66" x2="292" y2="66" stroke="url(#hgBarBase)" stroke-width="1"/>
+                <line x1="8" y1="88" x2="292" y2="88" stroke="url(#hgBarBase)" stroke-width="1"/>
                 <g class="hg-bar-group">
-                  <path class="hg-bar hg-bar-1" d="M 14 66 V 58 Q 14 54 18 54 H 42 Q 46 54 46 58 V 66 Z" fill="url(#hgBarSlate)" opacity="0.5"/>
-                  <path class="hg-bar hg-bar-2" d="M 74 66 V 50 Q 74 46 78 46 H 102 Q 106 46 106 50 V 66 Z" fill="url(#hgBarSlate)" opacity="0.66"/>
-                  <path class="hg-bar hg-bar-3" d="M 134 66 V 40 Q 134 36 138 36 H 162 Q 166 36 166 40 V 66 Z" fill="url(#hgBarSlate)" opacity="0.82"/>
-                  <path class="hg-bar hg-bar-4" d="M 194 66 V 26 Q 194 22 198 22 H 222 Q 226 22 226 26 V 66 Z" fill="url(#hgBarSlate)" opacity="1"/>
-                  <path class="hg-bar hg-bar-5" d="M 254 66 V 10 Q 254 6 258 6 H 282 Q 286 6 286 10 V 66 Z" fill="url(#hgBarGold)"/>
+                  <path class="hg-bar hg-bar-1" d="M 14 88 V 78 Q 14 74 18 74 H 42 Q 46 74 46 78 V 88 Z" fill="url(#hgBarSlate)" opacity="0.5"/>
+                  <path class="hg-bar hg-bar-2" d="M 74 88 V 67 Q 74 63 78 63 H 102 Q 106 63 106 67 V 88 Z" fill="url(#hgBarSlate)" opacity="0.66"/>
+                  <path class="hg-bar hg-bar-3" d="M 134 88 V 53 Q 134 49 138 49 H 162 Q 166 49 166 53 V 88 Z" fill="url(#hgBarSlate)" opacity="0.82"/>
+                  <path class="hg-bar hg-bar-4" d="M 194 88 V 34 Q 194 30 198 30 H 222 Q 226 30 226 34 V 88 Z" fill="url(#hgBarSlate)" opacity="1"/>
+                  <path class="hg-bar hg-bar-5" d="M 254 88 V 12 Q 254 8 258 8 H 282 Q 286 8 286 12 V 88 Z" fill="url(#hgBarGold)"/>
                 </g>
-                <path class="hg-trend" pathLength="1" d="M 30 54 C 50 51.3, 70 48.7, 90 46 C 110 42.7, 130 39.3, 150 36 C 170 31.3, 190 26.7, 210 22 C 230 16.7, 250 11.3, 270 6" fill="none" stroke="url(#hgTrendGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle class="hg-peak-ring" cx="270" cy="6" r="3.4" fill="none" stroke="#f5e0a0" stroke-width="1.2"/>
-                <circle class="hg-peak-dot" cx="270" cy="6" r="3.4" fill="#f9e9ba" stroke="#0c1626" stroke-width="1.5" paint-order="stroke"/>
+                <path class="hg-trend" pathLength="1" d="M 30 74 C 50 70.33, 70 67.17, 90 63 C 110 58.83, 130 54.5, 150 49 C 170 43.5, 190 36.83, 210 30 C 230 23.17, 250 15.33, 270 8" fill="none" stroke="url(#hgTrendGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle class="hg-peak-ring" cx="270" cy="8" r="3.4" fill="none" stroke="#f5e0a0" stroke-width="1.2"/>
+                <circle class="hg-peak-dot" cx="270" cy="8" r="3.4" fill="#f9e9ba" stroke="#0c1626" stroke-width="1.5" paint-order="stroke"/>
                 <g class="hg-bar-labels">
-                  <text x="30" y="80" text-anchor="middle">1년차</text>
-                  <text x="90" y="80" text-anchor="middle">2년차</text>
-                  <text x="150" y="80" text-anchor="middle">3년차</text>
-                  <text x="210" y="80" text-anchor="middle">4년차</text>
-                  <text x="270" y="80" text-anchor="middle" class="hg-bar-label--peak">5년차</text>
+                  <text x="30" y="103" text-anchor="middle">1년차</text>
+                  <text x="90" y="103" text-anchor="middle">2년차</text>
+                  <text x="150" y="103" text-anchor="middle">3년차</text>
+                  <text x="210" y="103" text-anchor="middle">4년차</text>
+                  <text x="270" y="103" text-anchor="middle" class="hg-bar-label--peak">5년차</text>
                 </g>
               </svg>
             </div>
@@ -2502,7 +2511,7 @@
       });
     })();
 
-    /* ===== Hero count-up: 3.00억 → 17.31억 and +0.0% → +477.2% in 1900ms ease-out cubic,
+    /* ===== Hero count-up: 3.00억 → 17.31억 and +0.0% → +477.2% in 2400ms ease-out cubic,
        starting after a 180ms settle delay so the climb is clearly visible. ===== */
     (function heroCountUp() {
       const card = document.querySelector(".hero-gain");
@@ -2513,7 +2522,7 @@
       const FINAL_BIG = "+477.2%";
       // Always animate the count-up, even when prefers-reduced-motion is set (Android reduced animations / Battery Saver).
       const DELAY = 180;
-      const DURATION = 1900;
+      const DURATION = 2400;
       const FROM_VALUE = 3.00, TO_VALUE = 17.31, GAIN_VALUE = 477.2;
       const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
       const render = (p) => {
