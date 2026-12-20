@@ -66,10 +66,11 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html {
-      scroll-behavior: smooth;
       scroll-snap-type: y mandatory;
       scroll-padding-top: 64px;
       overflow-x: clip;
+      overscroll-behavior-y: none;
+      touch-action: pan-y;
     }
 
     body {
@@ -80,6 +81,8 @@
       word-break: keep-all;
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
+      overscroll-behavior-y: none;
+      touch-action: pan-y;
     }
 
     .mono {
@@ -252,9 +255,7 @@
       flex-direction: column;
       gap: 5px;
       overflow: hidden;
-      background: rgba(255, 255, 255, 0.032);
-      -webkit-backdrop-filter: blur(6px);
-      backdrop-filter: blur(6px);
+      background: #101a2a;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
     }
 
@@ -423,12 +424,10 @@
     /* Hero Visual Gauge Card */
     .hero-visual {
       position: relative;
-      background: rgba(255, 255, 255, 0.035);
+      background: #111c2e;
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 22px;
       padding: 20px;
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.06),
         0 18px 40px rgba(0, 0, 0, 0.32);
@@ -1249,16 +1248,14 @@
       top: 0; left: 0; right: 0;
       z-index: 70;
       height: var(--nav-h);
-      background: rgba(7, 17, 32, 0.86);
-      -webkit-backdrop-filter: saturate(150%) blur(14px);
-      backdrop-filter: saturate(150%) blur(14px);
+      background: rgba(8, 16, 29, 0.96);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       box-shadow: 0 8px 24px rgba(4, 10, 20, 0.18);
       color: #ffffff;
       transition: background 0.26s ease;
     }
 
-    .site-nav.menu-open { background: rgba(6, 15, 29, 0.97); }
+    .site-nav.menu-open { background: #07111f; }
 
     .site-nav-inner {
       max-width: 1120px;
@@ -1401,9 +1398,7 @@
     .nav-drawer {
       position: absolute;
       top: 100%; left: 0; right: 0;
-      background: rgba(6, 15, 29, 0.97);
-      -webkit-backdrop-filter: blur(18px);
-      backdrop-filter: blur(18px);
+      background: #07111f;
       border-bottom: 0 solid rgba(255, 255, 255, 0.1);
       box-shadow: 0 26px 48px rgba(0, 0, 0, 0.38);
       overflow: hidden;
@@ -1606,32 +1601,6 @@
 
     .faq-a-body .faq-hl { color: var(--emerald); font-weight: 800; }
 
-    /* --- Corporate footer line --- */
-    .site-footer .footer-company {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 2px 8px;
-      padding-bottom: 9px;
-      margin-bottom: 8px;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-    }
-
-    .site-footer .footer-company .brand-dot { width: 8px; height: 8px; flex-shrink: 0; }
-    .site-footer .footer-company .footer-name { font-weight: 900; }
-    .site-footer .footer-company .footer-bar { color: var(--line); font-weight: 400; }
-
-    .site-footer .footer-company a {
-      color: var(--emerald);
-      text-decoration: none;
-      font-weight: 700;
-      margin-left: 2px;
-    }
-
     .site-footer .footer-legal {
       font-size: 0.73rem;
       line-height: 1.62;
@@ -1655,9 +1624,14 @@
       .site-nav-actions { margin-left: auto; }
     }
 
-    /* Desktop short viewports: keep the dense 공시 section on one screen under the 64px nav */
+    /* Desktop short viewports: keep dense sections on one screen under the 64px nav */
     @media (min-width: 769px) and (max-height: 950px) {
-      #klia-proof.snap-screen { padding-top: 14px; padding-bottom: 14px; }
+      #klia-proof.snap-screen,
+      #sp500.snap-screen { padding-top: 14px; padding-bottom: 14px; }
+      #klia-proof .kb-bars { gap: 6px; }
+      #klia-proof .kb-bar-card { padding: 8px 12px; }
+      #klia-proof .kb-bar-top { margin-bottom: 4px; line-height: 1.25; }
+      #klia-proof .track { height: 8px; }
     }
 
     @media (max-width: 400px) {
@@ -1689,6 +1663,40 @@
         width: 100%;
         justify-content: center;
       }
+    }
+
+    /* Mobile scroll-snap fit: compact #klia-proof & #performance so every section fits one screen (100svh - 64px) */
+    @media (max-width: 768px) {
+      section.snap-screen { padding-top: 12px; padding-bottom: 12px; }
+      #faq.snap-screen { padding-top: 12px; padding-bottom: 12px; }
+
+      #klia-proof .sec-head,
+      #performance .sec-head { margin-bottom: 8px; }
+      #klia-proof .sec-kicker,
+      #performance .sec-kicker { margin-bottom: 5px; }
+      #klia-proof .sec-title,
+      #performance .sec-title { font-size: clamp(1.12rem, 4.8vw, 1.35rem); line-height: 1.28; margin-bottom: 4px; }
+      #klia-proof .sec-sub,
+      #performance .sec-sub { font-size: 0.84rem; line-height: 1.42; }
+
+      #klia-proof .card,
+      #performance .card { padding: 12px; border-radius: 16px; }
+
+      #klia-proof .kb-bars,
+      #performance .kb-bars { gap: 6px; }
+      #klia-proof .kb-bar-card,
+      #performance .kb-bar-card { padding: 8px 10px; border-radius: 10px; }
+      #klia-proof .kb-bar-top,
+      #performance .kb-bar-top { margin-bottom: 4px; line-height: 1.25; }
+      #klia-proof .kb-bar-date,
+      #performance .kb-bar-date { font-size: 0.78rem; }
+      #klia-proof .kb-bar-val,
+      #performance .kb-bar-val { font-size: 0.95rem; }
+      #klia-proof .track,
+      #performance .track { height: 8px; }
+
+      #performance .vs-grid { gap: 8px; }
+      #performance .legend-row { margin-bottom: 6px; font-size: 0.76rem; }
     }
   </style>
 </head>
@@ -2219,14 +2227,6 @@
 
     <footer class="site-footer">
       <div class="wrap">
-        <div class="footer-company">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span class="footer-name">㈜심원인베스트</span>
-          <span class="footer-bar" aria-hidden="true">|</span>
-          <span>대표 심재환</span>
-          <span class="footer-bar" aria-hidden="true">|</span>
-          <span>문의 <a href="tel:01020200644" class="mono">010-2020-0644</a></span>
-        </div>
         <p class="footer-legal"><strong>안내 및 유의사항</strong> · 본 페이지의 S&amp;P 500 추이 및 실제 운용 사례는 과거 실적이며 미래 수익을 보장하지 않습니다. 해당 상품은 운용 실적에 따라 원금 손실이 발생할 수 있으므로 가입 전 상품설명서와 약관을 확인하시기 바랍니다. 세법 및 제도는 변경될 수 있으며, 세금 관련 내용은 개인의 상황에 따라 달라질 수 있습니다.</p>
       </div>
     </footer>
@@ -2427,6 +2427,27 @@
         setRow("kliaVal15", "kliaBar15", d.y15);
         setRow("kliaValCum", "kliaBarCum", d.cum);
       } catch (e) {}
+    })();
+
+    /* ===== Anchor smooth scroll: JS only for link clicks (CSS scroll-behavior stays auto for crisp touch snap) ===== */
+    (function () {
+      const NAV_H = 64;
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href");
+          if (!href || href.length < 2) return;
+          let target = null;
+          try { target = document.querySelector(href); } catch (err) { return; }
+          if (!target) return;
+          e.preventDefault();
+          const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          const rawY = target.getBoundingClientRect().top + window.scrollY;
+          const y = target.id === "top" ? 0 : Math.min(maxY, Math.max(0, rawY - NAV_H));
+          window.scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
+          try { history.replaceState(null, "", href); } catch (err) {}
+        });
+      });
     })();
 
     /* ===== Sticky nav: mobile drawer + scroll spy ===== */
