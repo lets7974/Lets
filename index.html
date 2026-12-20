@@ -93,17 +93,30 @@
       padding: 0 18px;
     }
 
-    /* Visual Hero */
+    /* Visual Hero — calm private-banking / family-office tone */
     .hero {
       position: relative;
       overflow: hidden;
+      isolation: isolate;
       background:
-        radial-gradient(circle at 85% 15%, rgba(25, 211, 154, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 12% 85%, rgba(212, 155, 40, 0.16) 0%, transparent 40%),
-        linear-gradient(155deg, #071324 0%, #0f2747 58%, #0c2238 100%);
-      color: #ffffff;
+        radial-gradient(ellipse 90% 70% at 88% 0%, rgba(203, 178, 121, 0.05) 0%, transparent 62%),
+        linear-gradient(168deg, #08101d 0%, #0b1524 48%, #0d1829 100%);
+      color: #f8fafc;
       padding: 28px 0 42px;
     }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 50% at 78% 4%, rgba(203, 178, 121, 0.055) 0%, transparent 70%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, transparent 18%, transparent 78%, rgba(0, 0, 0, 0.26) 100%);
+    }
+
+    .hero::after { content: none; display: none; }
 
     .hero-nav {
       display: flex;
@@ -151,19 +164,21 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.9rem;
-      font-weight: 700;
+      font-size: 0.92rem;
+      font-weight: 800;
       letter-spacing: -0.01em;
-      color: #f2d59a;
+      color: #cbb279;
+      text-shadow: none;
       margin-bottom: 8px;
     }
 
     .hero-eyebrow::before {
       content: "";
-      width: 18px;
-      height: 2px;
-      border-radius: 2px;
-      background: linear-gradient(90deg, rgba(242, 213, 154, 0.25), #f2d59a);
+      width: 20px;
+      height: 1px;
+      border-radius: 1px;
+      background: linear-gradient(90deg, rgba(203, 178, 121, 0.2), #cbb279);
+      box-shadow: none;
     }
 
     .hero h1 {
@@ -172,11 +187,14 @@
       font-weight: 900;
       letter-spacing: -0.04em;
       margin-bottom: 16px;
+      color: #f8fafc;
+      text-shadow: none;
     }
 
     .hero h1 > .hero-main {
       display: block;
       white-space: nowrap;
+      color: #f8fafc;
     }
 
     .hero h1 > .hero-sub {
@@ -184,15 +202,32 @@
       font-size: 0.74em;
       line-height: 1.2;
       letter-spacing: -0.03em;
-      background: linear-gradient(90deg, #5ff5c8, #ffd67c);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      margin-top: 0.05em;
+      background: none;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+      color: #5ec79d;
+      -webkit-text-fill-color: #5ec79d;
+      text-shadow: none;
+      filter: none;
     }
 
     .hero h1 .hero-em {
+      position: relative;
+      display: inline-block;
       font-size: 1em;
-      line-height: 1;
+      line-height: 1.05;
+      padding-bottom: 0;
+      background: none;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+      color: #e6cf99;
+      -webkit-text-fill-color: #e6cf99;
+      text-shadow: none;
+      filter: none;
     }
+
+    .hero h1 .hero-em::after { content: none; display: none; }
 
     @media (min-width: 741px) {
       .hero h1 {
@@ -204,28 +239,38 @@
     .hero-vs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 8px;
+      margin-bottom: 18px;
     }
 
     .hv-box {
+      position: relative;
       min-width: 0;
       border-radius: 16px;
-      padding: 12px 12px 11px;
+      padding: 13px 10px 11px;
       display: flex;
       flex-direction: column;
       gap: 5px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.032);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
     }
+
+    .hv-box::before { content: none; display: none; }
 
     .hv-box--loss {
-      background: rgba(255, 122, 112, 0.09);
-      border: 1px solid rgba(255, 122, 112, 0.34);
+      border: 1px solid rgba(214, 118, 118, 0.22);
     }
 
+    .hv-box--loss::before { content: none; display: none; }
+
     .hv-box--gain {
-      background: linear-gradient(150deg, rgba(25, 211, 154, 0.22), rgba(25, 211, 154, 0.08));
-      border: 1px solid rgba(25, 211, 154, 0.52);
+      border: 1px solid rgba(94, 199, 157, 0.22);
     }
+
+    .hv-box--gain::before { content: none; display: none; }
 
     .hv-box-label {
       display: flex;
@@ -237,58 +282,66 @@
       letter-spacing: -0.01em;
     }
 
-    .hv-box--loss .hv-box-label { color: #ffb4ad; }
-    .hv-box--gain .hv-box-label { color: #7bf5cf; }
+    .hv-box--loss .hv-box-label { color: #e0b1ae; }
+    .hv-box--gain .hv-box-label { color: #9cd9c2; }
     .hv-dir { font-size: 0.64rem; line-height: 1; }
 
     .hv-flow {
       display: flex;
       align-items: baseline;
-      gap: 5px;
+      gap: 3px;
       white-space: nowrap;
-      line-height: 1.15;
-      font-size: clamp(0.72rem, 3.8vw, 1.18rem);
+      line-height: 1.16;
+      font-size: clamp(0.82rem, 4.15vw, 1.24rem);
       font-weight: 900;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.04em;
     }
 
     .hv-from {
-      color: rgba(255, 255, 255, 0.62);
+      color: rgba(248, 250, 252, 0.78);
+      font-weight: 900;
     }
 
     .hv-to {
       font-weight: 900;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.04em;
     }
 
-    .hv-box--loss .hv-to { color: #ff9c93; }
+    .hv-box--loss .hv-to {
+      color: #eab4ae;
+      filter: none;
+    }
+
     .hv-box--gain .hv-to {
-      background: linear-gradient(90deg, #4ef0bd, #ffd67c);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      background: none;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+      color: #e6cf99;
+      -webkit-text-fill-color: #e6cf99;
+      filter: none;
     }
 
     .hv-track {
       display: flex;
-      height: 7px;
+      height: 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.08);
       overflow: hidden;
       margin-top: 2px;
     }
 
     .hv-track i { display: block; height: 100%; }
-    .hv-fill-loss { background: linear-gradient(90deg, #e8998f, #e06156); }
+    .hv-fill-loss { background: linear-gradient(90deg, #a86561, #cc8a84); }
     .hv-lost {
-      background: repeating-linear-gradient(135deg, rgba(255, 143, 133, 0.45) 0 3px, transparent 3px 6px);
+      background: repeating-linear-gradient(135deg, rgba(214, 118, 118, 0.36) 0 3px, transparent 3px 6px);
     }
-    .hv-fill-gain { background: linear-gradient(90deg, #12b886, #4ef0bd); }
+    .hv-fill-gain { background: linear-gradient(90deg, #1f8d68, #45b690); }
 
     .hv-note {
       font-size: 0.66rem;
       font-weight: 600;
       line-height: 1.45;
-      color: rgba(255, 255, 255, 0.55);
+      color: rgba(255, 255, 255, 0.66);
     }
 
     .hv-badge {
@@ -307,15 +360,19 @@
     }
 
     .hv-badge--loss {
-      background: linear-gradient(135deg, #ff8f83, #dd4f44);
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(221, 79, 68, 0.42);
+      background: rgba(214, 90, 90, 0.16);
+      color: #f2a2a2;
+      border: 1px solid rgba(214, 90, 90, 0.32);
+      text-shadow: none;
+      box-shadow: none;
     }
 
     .hv-badge--gain {
-      background: rgba(25, 211, 154, 0.14);
-      border: 1px solid rgba(25, 211, 154, 0.5);
-      color: #7bf5cf;
+      background: rgba(52, 183, 130, 0.14);
+      border: 1px solid rgba(52, 183, 130, 0.30);
+      color: #8be0bc;
+      text-shadow: none;
+      box-shadow: none;
     }
 
     .hero-cta-row {
@@ -325,20 +382,28 @@
     }
 
     .btn-glow {
-      background: linear-gradient(135deg, #12b886, #0ba376);
+      background: linear-gradient(180deg, #169868, #117c54);
       color: #ffffff;
       text-decoration: none;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top-color: rgba(190, 240, 218, 0.28);
       border-radius: 14px;
       padding: 15px 22px;
-      font-size: 0.98rem;
-      font-weight: 800;
+      font-size: 1.02rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      text-shadow: none;
       cursor: pointer;
-      box-shadow: 0 10px 28px rgba(18, 184, 134, 0.4);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 12px 26px rgba(2, 8, 16, 0.42);
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      transition: filter 0.15s ease, transform 0.15s ease;
     }
+
+    .btn-glow:hover { filter: brightness(1.06); transform: translateY(-1px); }
 
     .btn-outline {
       background: rgba(255, 255, 255, 0.08);
@@ -353,25 +418,34 @@
 
     /* Hero Visual Gauge Card */
     .hero-visual {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      position: relative;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 22px;
       padding: 20px;
-      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 18px 40px rgba(0, 0, 0, 0.32);
+      overflow: hidden;
     }
+
+    .hero-visual::before { content: none; display: none; }
 
     .hv-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 0.78rem;
-      color: #b7cae4;
+      color: #9fb2c8;
       margin-bottom: 12px;
     }
 
     .hv-tag {
-      background: rgba(25, 211, 154, 0.2);
-      color: #7bf5cf;
+      background: rgba(52, 183, 130, 0.12);
+      border: 1px solid rgba(52, 183, 130, 0.26);
+      color: #8be0bc;
       padding: 3px 9px;
       border-radius: 999px;
       font-weight: 700;
@@ -384,16 +458,32 @@
       margin-bottom: 14px;
     }
 
+    .hv-ring-track { stroke: rgba(255, 255, 255, 0.10); }
+
+    /* 112px SVG box with negative margin so it keeps the old 88px layout footprint */
+    .hv-gauge {
+      flex: none;
+      margin: -12px;
+      overflow: visible;
+    }
+
     .hv-numbers .big {
       font-size: 2.15rem;
       font-weight: 900;
+      letter-spacing: -0.02em;
       line-height: 1.05;
-      color: #6ef5cb;
+      background: none;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+      color: #86d9b9;
+      -webkit-text-fill-color: #86d9b9;
+      filter: none;
+      text-shadow: none;
     }
 
     .hv-numbers .desc {
       font-size: 0.8rem;
-      color: #c9d9ee;
+      color: #a9bdd4;
       margin-top: 4px;
     }
 
@@ -402,11 +492,12 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .hv-mini {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.075);
       border-radius: 12px;
       padding: 11px 10px;
       display: flex;
@@ -417,7 +508,7 @@
 
     .hv-mini-k {
       font-size: clamp(0.68rem, 2.6vw, 0.75rem);
-      color: #acc0db;
+      color: #93a6bd;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -426,7 +517,7 @@
     .hv-mini-v {
       font-size: 1.05rem;
       font-weight: 800;
-      color: #ffffff;
+      color: #f4f7f6;
       line-height: 1.1;
     }
 
@@ -1249,22 +1340,30 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #19d39a, #0ba376);
-      color: #04231a;
+      background: linear-gradient(180deg, #169868, #117c54);
+      color: #ffffff;
       text-decoration: none;
       font-size: 0.86rem;
       font-weight: 800;
       letter-spacing: -0.01em;
       padding: 9px 16px;
       border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top-color: rgba(190, 240, 218, 0.28);
       white-space: nowrap;
-      box-shadow: 0 6px 18px rgba(25, 211, 154, 0.32);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      text-shadow: none;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 4px 12px rgba(2, 8, 16, 0.36);
+      transition: filter 0.15s ease, transform 0.15s ease;
     }
 
     .site-nav-cta:hover {
+      filter: brightness(1.06);
       transform: translateY(-1px);
-      box-shadow: 0 8px 22px rgba(25, 211, 154, 0.42);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 5px 14px rgba(2, 8, 16, 0.40);
     }
 
     .site-nav-burger {
@@ -1662,16 +1761,23 @@
             <span class="hv-tag"><span class="js-today">2026.12.14</span> 기준</span>
           </div>
           <div class="hv-gauge-wrap">
-            <svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true">
-              <circle cx="44" cy="44" r="36" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="9" />
-              <circle cx="44" cy="44" r="36" fill="none" stroke="#36e8b1" stroke-width="9"
+            <svg class="hv-gauge" width="112" height="112" viewBox="0 0 112 112" aria-hidden="true">
+              <defs>
+                <linearGradient id="hvRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#34b782" />
+                  <stop offset="65%" stop-color="#4bb893" />
+                  <stop offset="100%" stop-color="#cbb279" />
+                </linearGradient>
+              </defs>
+              <circle class="hv-ring-track" cx="56" cy="56" r="36" fill="none" stroke-width="9" />
+              <circle class="hv-ring" cx="56" cy="56" r="36" fill="none" stroke="url(#hvRingGrad)" stroke-width="9"
                 stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="38"
-                transform="rotate(-90 44 44)" />
-              <text x="44" y="48" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" class="mono">5년 차</text>
+                transform="rotate(-90 56 56)" />
+              <text x="56" y="60" text-anchor="middle" fill="#e9f0ee" font-size="13" font-weight="800" class="mono">5년 차</text>
             </svg>
             <div class="hv-numbers">
               <div class="big mono">+477.2%</div>
-              <div class="desc">3억 원 → 17.31억 원 (약 5.77배 · 5년 차)</div>
+              <div class="desc">3억 원 → 17.31억 원 (약 5.77배 · <span style="white-space:nowrap">5년 차</span>)</div>
             </div>
           </div>
           <div class="hv-mini-bars">
