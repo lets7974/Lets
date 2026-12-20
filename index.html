@@ -2429,10 +2429,208 @@
       } catch (e) {}
     })();
 
-    /* ===== Anchor smooth scroll: JS only for link clicks (CSS scroll-behavior stays auto for crisp touch snap) ===== */
+    /* ===== Fast snappy full-page transition controller =====
+       Native scroll-snap waits for the browser's slow touch momentum deceleration
+       (~500–700ms). Instead: swipe / wheel / key / anchor -> one 240–250ms ease-out
+       cubic rAF scroll, with CSS scroll-snap suspended for the duration and restored
+       on landing. CSS scroll-snap stays as the no-JS fallback. */
     (function () {
       const NAV_H = 64;
-      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const TOUCH_MS = 240;
+      const WHEEL_MS = 250;
+      const KEY_MS = 250;
+      const WHEEL_COOLDOWN_MS = 300;   // ignore the rest of one wheel/trackpad flick
+      const WHEEL_GAP_MS = 160;        // events closer than this belong to the same flick
+      const SNAP_ON = "y mandatory";
+      const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      const root = document.documentElement;
+      const nav = document.getElementById("siteNav");
+      const modal = document.getElementById("formModal");
+
+      // 8 snap screens in document order: #top hero, #compare, #sp500, #klia-proof, #performance, #process, #faq, .snap-cta
+      const sections = Array.from(document.querySelectorAll(".snap-screen"));
+
+      const isDrawerOpen = () => !!(nav && nav.classList.contains("menu-open"));
+      const isModalOpen = () => !!(modal && modal.classList.contains("open"));
+
+      // Nav offset: hero = 0, every following screen = offsetTop - 64 (clamped to the last scrollable position)
+      function snapPositions() {
+        const maxY = Math.max(0, root.scrollHeight - window.innerHeight);
+        return sections.map((sec, i) => {
+          if (i === 0 || sec.id === "top") return 0;
+          return Math.min(maxY, Math.max(0, sec.offsetTop - NAV_H));
+        });
+      }
+
+      function nearestIndex(y) {
+        const pos = snapPositions();
+        let best = 0, bestD = Infinity;
+        for (let i = 0; i < pos.length; i++) {
+          const d = Math.abs(pos[i] - y);
+          if (d < bestD) { bestD = d; best = i; }
+        }
+        return best;
+      }
+
+      let animId = 0;
+      let animRaf = 0;
+      let animating = false;
+      let activeIndex = 0;
+
+      function animateTo(y, duration) {
+        const myId = ++animId;
+        if (animRaf) { cancelAnimationFrame(animRaf); animRaf = 0; }
+        const maxY = Math.max(0, root.scrollHeight - window.innerHeight);
+        const target = Math.max(0, Math.min(maxY, y));
+        const startY = window.scrollY;
+        const dist = target - startY;
+
+        if (reduceMotion || duration <= 0 || Math.abs(dist) < 0.5) {
+          animating = false;
+          window.scrollTo(0, target);
+          root.style.scrollSnapType = SNAP_ON;
+          return;
+        }
+
+        animating = true;
+        // Let CSS snap never fight or slow the scripted motion; restored on completion
+        root.style.scrollSnapType = "none";
+        const t0 = performance.now();
+        const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+        const tick = (now) => {
+          if (myId !== animId) return;
+          const t = Math.max(0, Math.min(1, (now - t0) / duration));
+          window.scrollTo(0, Math.round((startY + dist * easeOutCubic(t)) * 100) / 100);
+          if (t < 1) {
+            animRaf = requestAnimationFrame(tick);
+          } else {
+            animRaf = 0;
+            animating = false;
+            window.scrollTo(0, target);
+            root.style.scrollSnapType = SNAP_ON;
+          }
+        };
+        animRaf = requestAnimationFrame(tick);
+      }
+
+      function goToIndex(i, duration) {
+        const pos = snapPositions();
+        const clamped = Math.max(0, Math.min(pos.length - 1, i));
+        activeIndex = clamped;
+        animateTo(pos[clamped], duration);
+      }
+
+      function step(dir, duration) {
+        if (!sections.length) return;
+        const base = animating ? activeIndex : nearestIndex(window.scrollY);
+        goToIndex(base + dir, duration);
+      }
+
+      /* --- Touch swipe (mobile): one swipe = one screen in 240ms --- */
+      const INTERACTIVE_SEL = "a, button, input, select, textarea, label, summary, [role='button'], [tabindex]";
+      let touch = null;
+      let touchBlocked = false;
+      let swipeEndedAt = -1e9;
+
+      window.addEventListener("touchstart", (e) => {
+        touch = null;
+        touchBlocked = isDrawerOpen() || isModalOpen();
+        if (touchBlocked) return;                    // drawer/menu touches: no page swipe, no page scroll behind
+        if (e.touches.length !== 1) return;          // pinch / multi-touch: leave to the browser
+        const t = e.touches[0];
+        const el = e.target && e.target.closest ? e.target : null;
+        touch = {
+          x: t.clientX,
+          y: t.clientY,
+          t: e.timeStamp || performance.now(),
+          interactive: !!(el && el.closest(INTERACTIVE_SEL))
+        };
+      }, { passive: true });
+
+      window.addEventListener("touchmove", (e) => {
+        if (touchBlocked) {
+          // keep the page behind an open drawer/modal still
+          if (e.cancelable) e.preventDefault();
+          return;
+        }
+        if (!touch || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const dy = t.clientY - touch.y;
+        const dx = t.clientX - touch.x;
+        // Vertical drag: cancel native pan/momentum so only our 240ms animation moves the page
+        if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 6) {
+          if (e.cancelable) e.preventDefault();
+        }
+      }, { passive: false });
+
+      window.addEventListener("touchend", (e) => {
+        if (touchBlocked) { touchBlocked = false; return; }
+        if (!touch) return;
+        const st = touch;
+        touch = null;
+        if (e.changedTouches.length !== 1) return;
+        const t = e.changedTouches[0];
+        const dy = st.y - t.clientY;    // > 0: finger moved up -> next screen
+        const dx = t.clientX - st.x;
+        const ay = Math.abs(dy), ax = Math.abs(dx);
+        const dt = Math.max(0, (e.timeStamp || performance.now()) - st.t);
+        if (ay <= ax) return;                       // horizontal gesture or tap
+        if (st.interactive && ay < 24) return;      // tap on a button/link: let it through
+        if (ay < 28 && !(ay >= 16 && dt < 180)) return; // need >=28px drag or >=16px fast flick
+        swipeEndedAt = performance.now();
+        step(dy > 0 ? 1 : -1, TOUCH_MS);
+      }, { passive: true });
+
+      window.addEventListener("touchcancel", () => { touch = null; touchBlocked = false; }, { passive: true });
+
+      // A swipe that began on a control must not also toggle that control
+      document.addEventListener("click", (e) => {
+        if (performance.now() - swipeEndedAt < 200) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+
+      /* --- Desktop wheel / trackpad: one flick = one screen in 250ms --- */
+      let wheelLockedUntil = 0;
+      let lastWheelAt = -1e9;
+
+      window.addEventListener("wheel", (e) => {
+        if (isDrawerOpen() || isModalOpen() || e.ctrlKey) return;
+        const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
+        const dy = e.deltaY * unit;
+        if (Math.abs(dy) < 0.5) return;
+        e.preventDefault();
+        const now = performance.now();
+        const gap = now - lastWheelAt;
+        lastWheelAt = now;
+        if (now < wheelLockedUntil) return;          // 300ms cooldown after a handled flick
+        if (gap < WHEEL_GAP_MS) return;               // tail of the same ongoing flick/inertia
+        wheelLockedUntil = now + WHEEL_COOLDOWN_MS;
+        step(dy > 0 ? 1 : -1, WHEEL_MS);
+      }, { passive: false });
+
+      /* --- Keyboard: ArrowUp/Down, PageUp/Down, Home/End -> 250ms --- */
+      window.addEventListener("keydown", (e) => {
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (isDrawerOpen() || isModalOpen()) return;
+        const el = e.target && e.target.closest ? e.target : null;
+        if (el && el.closest("input, textarea, select, [contenteditable='true']")) return;
+        let dir = 0, jump = null;
+        switch (e.key) {
+          case "ArrowDown": case "PageDown": dir = 1; break;
+          case "ArrowUp": case "PageUp": dir = -1; break;
+          case "Home": jump = 0; break;
+          case "End": jump = sections.length - 1; break;
+          default: return;
+        }
+        e.preventDefault();
+        if (jump !== null) goToIndex(jump, KEY_MS);
+        else step(dir, KEY_MS);
+      });
+
+      /* --- Anchor links: same 250ms animation to the exact target screen --- */
       document.querySelectorAll('a[href^="#"]').forEach((link) => {
         link.addEventListener("click", (e) => {
           const href = link.getAttribute("href");
@@ -2441,10 +2639,16 @@
           try { target = document.querySelector(href); } catch (err) { return; }
           if (!target) return;
           e.preventDefault();
-          const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-          const rawY = target.getBoundingClientRect().top + window.scrollY;
-          const y = target.id === "top" ? 0 : Math.min(maxY, Math.max(0, rawY - NAV_H));
-          window.scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
+          const host = target.closest ? target.closest(".snap-screen") : null;
+          const idx = host ? sections.indexOf(host) : -1;
+          if (idx >= 0) {
+            goToIndex(idx, KEY_MS);
+          } else {
+            const maxY = Math.max(0, root.scrollHeight - window.innerHeight);
+            const rawY = target.getBoundingClientRect().top + window.scrollY;
+            const y = target.id === "top" ? 0 : Math.min(maxY, Math.max(0, rawY - NAV_H));
+            animateTo(y, KEY_MS);
+          }
           try { history.replaceState(null, "", href); } catch (err) {}
         });
       });
