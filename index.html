@@ -901,257 +901,339 @@
       flex-shrink: 0;
     }
 
-    /* One-Glance Comparison: 현금 유지 vs 자산 방어 */
-    .cmp-legend {
+    /* One-Glance Comparison — private-banking comparison sheet */
+    #compare {
+      --c-ink: #0f2137;
+      --c-title: #0b1c34;
+      --c-muted: #5f7087;
+      --c-soft: #94a3b8;
+      --c-line: #e2e8f0;
+      --c-line-2: #e8edf3;
+      --c-card: #ffffff;
+      --c-slate-bg: #f8fafc;
+      --c-loss: #96453f;
+      --c-loss-bar: #b27c75;
+      --c-loss-track: #e7ecf2;
+      --c-keep: #c3cdd9;
+      --c-emerald: #0b7a53;
+      --c-emerald-line: #b7e4d1;
+      --c-emerald-bg: #f4faf7;
+      --c-emerald-track: #d9eee4;
+      --c-tag-bg: #f8fafc;
+      --c-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 18px 38px -26px rgba(15, 23, 42, 0.32);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      #compare {
+        --c-ink: #eef4fc;
+        --c-title: #eef4fc;
+        --c-muted: #9fb0c7;
+        --c-soft: #7e91aa;
+        --c-line: #223554;
+        --c-line-2: #1d2e49;
+        --c-card: #101b2e;
+        --c-slate-bg: #0c1728;
+        --c-loss: #e08d84;
+        --c-loss-bar: #a3655e;
+        --c-loss-track: #1c2d47;
+        --c-keep: #3a4d69;
+        --c-emerald: #3bc495;
+        --c-emerald-line: rgba(59, 196, 149, 0.4);
+        --c-emerald-bg: #0d2130;
+        --c-emerald-track: #1a3a38;
+        --c-tag-bg: #0c1728;
+        --c-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 18px 38px -26px rgba(0, 0, 0, 0.7);
+      }
+    }
+
+    #compare .cmp-top {
       display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 6px 16px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      margin-bottom: 10px;
+      gap: 8px 18px;
+      margin-bottom: clamp(11px, 1.7svh, 15px);
     }
 
-    .cmp-leg { display: inline-flex; align-items: center; gap: 6px; }
-    .cmp-leg--bad { color: var(--bad); }
-    .cmp-leg--good { color: var(--emerald); }
-    .cmp-dot { width: 9px; height: 9px; border-radius: 3px; background: currentColor; flex-shrink: 0; }
+    #compare .sec-head { margin-bottom: 0; }
 
-    .cmp-list { display: flex; flex-direction: column; gap: 12px; }
-
-    .cmp-row {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 13px;
-      box-shadow: var(--shadow);
-    }
-
-    .cmp-head {
-      display: flex;
+    #compare .sec-kicker {
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 9px;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+      color: var(--c-emerald);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      line-height: 1.4;
+      margin-bottom: 6px;
     }
 
-    .cmp-ico {
-      width: 27px;
-      height: 27px;
-      border-radius: 9px;
-      background: var(--surface-2);
-      color: var(--ink);
+    #compare .sec-kicker::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--c-emerald);
+      opacity: 0.8;
+    }
+
+    #compare .sec-title {
+      color: var(--c-title);
+      font-size: clamp(1.34rem, 4.6vw, 1.72rem);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.035em;
+      margin-bottom: 0;
+    }
+
+    #compare .cmp-vs-word {
+      font-size: 0.82em;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--c-soft);
+      padding: 0 1px;
+    }
+
+    #compare .cmp-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      margin-bottom: 0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.5;
+      color: var(--c-muted);
+    }
+
+    #compare .cmp-leg { display: inline-flex; align-items: center; gap: 6px; }
+    #compare .cmp-dot { width: 7px; height: 7px; border-radius: 2px; background: currentColor; flex-shrink: 0; }
+    #compare .cmp-leg--bad .cmp-dot { background: var(--c-loss-bar); }
+    #compare .cmp-leg--good .cmp-dot { background: var(--c-emerald); }
+
+    #compare .cmp-list { display: flex; flex-direction: column; gap: clamp(9px, 1.5svh, 13px); }
+
+    #compare .cmp-row {
+      background: var(--c-card);
+      border: 1px solid var(--c-line);
+      border-radius: 16px;
+      padding: clamp(12px, 2svh, 18px);
+      box-shadow: var(--c-shadow);
+    }
+
+    #compare .cmp-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: clamp(9px, 1.4svh, 12px);
+    }
+
+    #compare .cmp-ico {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--c-slate-bg);
+      border: 1px solid var(--c-line-2);
+      color: var(--c-muted);
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
 
-    .cmp-head h3 {
+    #compare .cmp-head h3 {
+      color: var(--c-title);
       font-size: 0.95rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       line-height: 1.3;
     }
 
-    .cmp-duel {
+    #compare .cmp-head-tag {
+      margin-left: auto;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--c-line-2);
+      background: var(--c-tag-bg);
+      color: var(--c-muted);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    #compare .cmp-duel {
+      position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr);
       align-items: stretch;
-      gap: 7px;
+      gap: 0;
     }
 
-    .cmp-vs {
+    #compare .cmp-duel::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 4px;
+      bottom: 4px;
+      width: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, transparent 0%, var(--c-line) 18%, var(--c-line) 82%, transparent 100%);
+    }
+
+    #compare .cmp-vs {
+      position: relative;
+      z-index: 1;
       align-self: center;
-      width: 25px;
-      height: 25px;
-      border-radius: 50%;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.58rem;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
+      justify-self: center;
+      width: 22px;
+      padding: 3px 0;
+      background: var(--c-card);
+      color: var(--c-soft);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      text-transform: lowercase;
+      text-align: center;
     }
 
-    .cmp-side {
+    #compare .cmp-side {
       min-width: 0;
-      border-radius: 14px;
-      padding: 10px 10px 11px;
+      border-radius: 12px;
+      padding: clamp(10px, 1.5svh, 14px);
       display: flex;
       flex-direction: column;
       gap: 3px;
     }
 
-    .cmp-side--bad { background: var(--bad-soft); border: 1px solid var(--bad-line); }
-    .cmp-side--good { background: var(--emerald-soft); border: 1px solid var(--good-line); }
-
-    .cmp-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      line-height: 1.3;
-      letter-spacing: -0.02em;
+    #compare .cmp-side--bad {
+      background: var(--c-slate-bg);
+      border: 1px solid var(--c-line-2);
     }
 
-    .cmp-side--bad .cmp-label { color: var(--bad); }
-    .cmp-side--good .cmp-label { color: var(--emerald); }
+    #compare .cmp-side--good {
+      background: var(--c-emerald-bg);
+      border: 1px solid var(--c-emerald-line);
+      /* Chromium floors border-width to whole CSS px; the 0.5px inset brings the hairline to 1.5px */
+      box-shadow: inset 0 0 0 0.5px var(--c-emerald-line);
+    }
 
-    .cmp-value {
-      font-size: 1.02rem;
-      font-weight: 900;
-      line-height: 1.2;
-      letter-spacing: -0.03em;
+    #compare .cmp-label {
+      color: var(--c-muted);
+      font-size: 0.73rem;
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+    }
+
+    #compare .cmp-side--good .cmp-label { color: var(--c-emerald); }
+
+    #compare .cmp-label-sub {
+      font-weight: 500;
+      color: var(--c-soft);
+      opacity: 1;
+    }
+
+    #compare .cmp-side--good .cmp-label-sub {
+      color: var(--c-emerald);
+      opacity: 0.72;
+    }
+
+    #compare .cmp-value {
+      color: var(--c-ink);
+      font-size: 1.06rem;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.035em;
       white-space: nowrap;
     }
 
-    .cmp-side--bad .cmp-value { color: var(--bad); }
-    .cmp-side--good .cmp-value { color: var(--ink); }
+    #compare .cmp-value--loss { color: var(--c-loss); }
 
-    .cmp-dir { display: inline-block; margin-left: 3px; font-size: 0.66rem; vertical-align: 1px; }
-    .cmp-side--bad .cmp-dir { color: var(--bad); }
-    .cmp-side--good .cmp-dir { color: var(--emerald); }
+    #compare .cmp-dir { display: inline-block; margin-left: 3px; font-size: 0.6em; vertical-align: 0.12em; }
+    #compare .cmp-side--bad .cmp-dir { color: var(--c-loss); opacity: 0.82; }
+    #compare .cmp-side--good .cmp-dir { color: var(--c-emerald); }
 
-    .cmp-bar {
+    #compare .cmp-bar {
       display: flex;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--line);
+      height: 3px;
+      border-radius: 2px;
+      background: var(--c-loss-track);
       overflow: hidden;
-      margin-top: 6px;
+      margin-top: 7px;
     }
 
-    .cmp-bar i { display: block; height: 100%; }
-    .b-loss { background: linear-gradient(90deg, #e8998f, #cf5a50); }
-    .b-gap { background: repeating-linear-gradient(135deg, rgba(201, 82, 74, 0.36) 0 4px, transparent 4px 8px); }
-    .b-keep { background: linear-gradient(90deg, #e8998f, #cf5a50); opacity: 0.5; }
-    .b-tax { background: #cf3f34; }
-    .b-gain { background: linear-gradient(90deg, #0ba376, #2be3ab); }
+    #compare .cmp-side--good .cmp-bar { background: var(--c-emerald-track); }
+    #compare .cmp-bar i { display: block; height: 100%; }
+    #compare .b-loss { background: var(--c-loss-bar); }
+    #compare .b-gap { background: transparent; }
+    #compare .b-keep { background: var(--c-keep); }
+    #compare .b-tax { background: var(--c-loss); }
+    #compare .b-gain { background: var(--c-emerald); }
 
-    .cmp-note {
-      margin-top: 10px;
-      font-size: 0.7rem;
-      line-height: 1.5;
-      color: var(--muted);
-    }
-
-    /* Inflation loss card: clean 10-year side-by-side comparison */
-    .cmp-head-tag {
-      margin-left: auto;
+    #compare .cmp-note {
+      margin-top: clamp(10px, 1.6svh, 14px);
+      padding-top: 10px;
+      border-top: 1px solid var(--c-line);
+      color: var(--c-muted);
       font-size: 0.68rem;
-      font-weight: 800;
+      line-height: 1.55;
       letter-spacing: -0.01em;
-      color: var(--muted);
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 3px 9px;
-      white-space: nowrap;
     }
 
-    .cmp-row--infl .cmp-side { gap: 0; }
+    /* Inflation row: crisp editorial split numerals */
+    #compare .cmp-row--infl .cmp-side { gap: 0; }
+    #compare .cmp-row--infl .cmp-label { font-size: 0.74rem; }
 
-    .cmp-row--infl .cmp-label {
-      font-size: 0.74rem;
-      font-weight: 800;
-    }
-
-    .cmp-label-sub {
-      font-weight: 700;
-      opacity: 0.82;
-    }
-
-    .cmp-flow {
+    #compare .cmp-flow {
       display: flex;
       align-items: baseline;
       gap: clamp(3px, 1vw, 6px);
-      margin-top: 7px;
+      margin-top: 8px;
       white-space: nowrap;
       line-height: 1.12;
     }
 
-    .cmp-from,
-    .cmp-big {
-      font-size: clamp(16.5px, 4.8vw, 21.5px);
-      font-weight: 900;
+    #compare .cmp-from,
+    #compare .cmp-big {
+      color: var(--c-ink);
+      font-size: clamp(16.5px, 4.65vw, 21px);
+      font-weight: 800;
       line-height: 1.1;
       letter-spacing: -0.04em;
       white-space: nowrap;
     }
 
-    .cmp-from {
-      color: var(--ink);
-    }
+    #compare .cmp-from { font-weight: 700; }
 
-    .cmp-arrow {
-      font-size: clamp(12px, 3.3vw, 16px);
-      font-weight: 800;
+    #compare .cmp-arrow {
+      color: var(--c-soft);
+      font-size: clamp(11px, 3vw, 14px);
+      font-weight: 500;
       line-height: 1;
-      color: var(--muted);
       white-space: nowrap;
     }
 
-    .cmp-side--bad .cmp-big { color: var(--ink); }
-    .cmp-side--good .cmp-big { color: var(--ink); }
-
-    .cmp-delta {
-      margin-top: 3px;
-      margin-bottom: 9px;
-      font-size: 0.95rem;
-      font-weight: 900;
+    #compare .cmp-delta {
+      margin-top: 5px;
+      margin-bottom: 11px;
+      color: var(--c-loss);
+      font-size: 0.93rem;
+      font-weight: 700;
       line-height: 1.2;
       letter-spacing: -0.02em;
       white-space: nowrap;
     }
 
-    .cmp-side--bad .cmp-delta { color: var(--bad); }
-    .cmp-side--good .cmp-delta { color: var(--emerald); }
+    #compare .cmp-side--good .cmp-delta { color: var(--c-emerald); }
+    #compare .cmp-row--infl .cmp-bar { margin-top: auto; }
 
-    .cmp-row--infl .cmp-bar { margin-top: auto; }
-
-    /* Style #1 — 물가상승 손실 카드: 제목·손실 포인트 강조 */
-    .cmp-row--infl .cmp-ico {
-      background: #fde9e8;
-      color: #dc2626;
-      box-shadow: inset 0 0 0 1px rgba(220, 38, 38, 0.18);
-    }
-
-    .cmp-row--infl .cmp-head h3 {
-      color: #b91c1c;
-      font-weight: 900;
-    }
-
-    .cmp-row--infl .cmp-side--bad .cmp-delta {
-      display: inline-block;
-      align-self: flex-start;
-      padding: 2px 7px;
-      border-radius: 8px;
-      background: linear-gradient(180deg, #fdeceb 0%, #fbdcdc 100%);
-      border: 1px solid rgba(220, 38, 38, 0.26);
-      color: #b91c1c;
-      font-size: 1.03rem;
-      font-weight: 900;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      box-shadow: 0 1px 3px rgba(220, 38, 38, 0.1);
-    }
-
-    .cmp-row--infl .cmp-side--bad .cmp-delta .cmp-dir {
-      font-size: 0.72rem;
-      margin-left: 3px;
-      vertical-align: 1px;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      .cmp-row--infl .cmp-ico {
-        background: rgba(255, 154, 144, 0.16);
-        color: #ff9a90;
-        box-shadow: inset 0 0 0 1px rgba(255, 154, 144, 0.34);
-      }
-      .cmp-row--infl .cmp-head h3 { color: #ff9a90; }
-      .cmp-row--infl .cmp-side--bad .cmp-delta {
-        background: rgba(255, 154, 144, 0.16);
-        border-color: rgba(255, 154, 144, 0.4);
-        color: #ffb4ab;
-      }
-    }
+    /* Non-inflation rows: give the bars a touch more air */
+    #compare .cmp-row:not(.cmp-row--infl) .cmp-bar { margin-top: 9px; }
 
     /* Final CTA — large, substantial card filling the last screen */
     .snap-cta .wrap {
@@ -1740,11 +1822,6 @@
         grid-template-columns: 1fr;
       }
 
-      .cmp-row { padding: 11px; }
-      .cmp-side { padding: 9px 9px 10px; }
-      .cmp-vs { width: 22px; height: 22px; font-size: 0.54rem; }
-      .cmp-duel { gap: 5px; }
-
       .hero-cta-row .btn-glow {
         width: 100%;
         justify-content: center;
@@ -1991,21 +2068,22 @@
 
   <section id="compare" class="snap-screen">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-kicker">한눈에 보는 차이</span>
-        <h2 class="sec-title">현금 유지 vs 자산 방어</h2>
-      </div>
-
-      <div class="cmp-legend">
-        <span class="cmp-leg cmp-leg--bad"><span class="cmp-dot"></span>현금 유지·세금 부담</span>
-        <span class="cmp-leg cmp-leg--good"><span class="cmp-dot"></span>S&amp;P 500 자산 방어</span>
+      <div class="cmp-top">
+        <div class="sec-head">
+          <span class="sec-kicker">한눈에 보는 차이</span>
+          <h2 class="sec-title">현금 유지 <span class="cmp-vs-word">vs</span> 자산 방어</h2>
+        </div>
+        <div class="cmp-legend">
+          <span class="cmp-leg cmp-leg--bad"><span class="cmp-dot"></span>현금 유지·세금 부담</span>
+          <span class="cmp-leg cmp-leg--good"><span class="cmp-dot"></span>S&amp;P 500 자산 방어</span>
+        </div>
       </div>
 
       <div class="cmp-list">
         <article class="cmp-row cmp-row--infl">
           <div class="cmp-head">
             <span class="cmp-ico" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 17v-6h-6"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 17v-6h-6"/></svg>
             </span>
             <h3>물가 상승 손실</h3>
             <span class="cmp-head-tag">1억 · 10년 비교</span>
@@ -2017,7 +2095,7 @@
               <div class="cmp-delta mono">-2,600만<span class="cmp-dir">▼</span></div>
               <div class="cmp-bar"><i class="b-loss" style="width:74%"></i><i class="b-gap" style="width:26%"></i></div>
             </div>
-            <span class="cmp-vs mono" aria-hidden="true">VS</span>
+            <span class="cmp-vs mono" aria-hidden="true">vs</span>
             <div class="cmp-side cmp-side--good">
               <div class="cmp-label">S&amp;P 500 <span class="cmp-label-sub">(연 12.2%)</span></div>
               <div class="cmp-flow"><span class="cmp-from"><span class="mono">1</span>억</span><span class="cmp-arrow" aria-hidden="true">→</span><span class="cmp-big"><span class="mono">3.16</span>억</span></div>
@@ -2030,7 +2108,7 @@
         <article class="cmp-row">
           <div class="cmp-head">
             <span class="cmp-ico" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             </span>
             <h3>노후 현금흐름</h3>
           </div>
@@ -2040,7 +2118,7 @@
               <div class="cmp-value mono">20~30년<span class="cmp-dir">▼</span></div>
               <div class="cmp-bar"><i class="b-loss" style="width:40%"></i><i class="b-gap" style="width:60%"></i></div>
             </div>
-            <span class="cmp-vs mono" aria-hidden="true">VS</span>
+            <span class="cmp-vs mono" aria-hidden="true">vs</span>
             <div class="cmp-side cmp-side--good">
               <div class="cmp-label">비과세 연금 인출 구조</div>
               <div class="cmp-value mono">연금 인출<span class="cmp-dir">▲</span></div>
@@ -2052,17 +2130,17 @@
         <article class="cmp-row">
           <div class="cmp-head">
             <span class="cmp-ico" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
             </span>
             <h3>세금·건보료</h3>
           </div>
           <div class="cmp-duel">
             <div class="cmp-side cmp-side--bad">
               <div class="cmp-label">매년 배당·이자 과세</div>
-              <div class="cmp-value mono">−15.4%<span class="cmp-dir">▼</span></div>
+              <div class="cmp-value cmp-value--loss mono">−15.4%<span class="cmp-dir">▼</span></div>
               <div class="cmp-bar"><i class="b-keep" style="width:84.6%"></i><i class="b-tax" style="width:15.4%"></i></div>
             </div>
-            <span class="cmp-vs mono" aria-hidden="true">VS</span>
+            <span class="cmp-vs mono" aria-hidden="true">vs</span>
             <div class="cmp-side cmp-side--good">
               <div class="cmp-label">10년+ 세법 요건</div>
               <div class="cmp-value mono">비과세 0%<span class="cmp-dir">▲</span></div>
