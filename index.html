@@ -2431,12 +2431,23 @@
 
     /* ===== Fast snappy full-page transition controller =====
        Native scroll-snap waits for the browser's slow touch momentum deceleration
-       (~500–700ms). Instead: swipe / wheel / key / anchor -> one 240–250ms ease-out
-       cubic rAF scroll, with CSS scroll-snap suspended for the duration and restored
-       on landing. CSS scroll-snap stays as the no-JS fallback. */
+       (~500–700ms). Instead:
+       - Touch (mobile): the page follows the finger 1:1 in real time during the drag
+         (CSS scroll-snap suspended, native momentum/rubber-band suppressed via
+         preventDefault), then on release snaps to the next/prev screen in 200ms
+         ease-out cubic — or glides back to the start screen in 160ms for a tiny drag.
+       - Wheel / key / anchor: one 250ms ease-out cubic rAF scroll.
+       CSS scroll-snap is suspended during motion and restored on landing; it stays
+       as the no-JS fallback. */
     (function () {
       const NAV_H = 64;
-      const TOUCH_MS = 240;
+      const TOUCH_MS = 200;            // snap completion after a swipe/flick
+      const TOUCH_RETURN_MS = 160;     // glide back after a tiny accidental drag
+      const TOUCH_SLOP = 6;            // px of vertical drag before the page starts following the finger
+      const SWIPE_MIN = 28;            // px drag needed for a screen advance
+      const FLICK_MIN = 14;            // px drag needed for a fast flick
+      const FLICK_MS = 200;            // a flick must finish within this time
+      const TAP_GUARD = 24;            // drags under this that start on a control stay taps
       const WHEEL_MS = 250;
       const KEY_MS = 250;
       const WHEEL_COOLDOWN_MS = 300;   // ignore the rest of one wheel/trackpad flick
@@ -2527,23 +2538,45 @@
         goToIndex(base + dir, duration);
       }
 
-      /* --- Touch swipe (mobile): one swipe = one screen in 240ms --- */
+      /* --- Touch (mobile): live 1:1 finger-follow drag + 200ms snap on release --- */
       const INTERACTIVE_SEL = "a, button, input, select, textarea, label, summary, [role='button'], [tabindex]";
       let touch = null;
       let touchBlocked = false;
       let swipeEndedAt = -1e9;
+      const maxScrollY = () => Math.max(0, root.scrollHeight - window.innerHeight);
+      const clampY = (y) => Math.max(0, Math.min(maxScrollY(), y));
 
       window.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) {
+          // Pinch / second finger mid-drag: cancel the active drag and settle back cleanly
+          if (touch && touch.dragging) {
+            const st = touch;
+            activeIndex = st.startIndex;
+            animateTo(snapPositions()[st.startIndex], TOUCH_RETURN_MS);
+          }
+          touch = null;
+          return;                                    // pinch / multi-touch: leave to the browser
+        }
         touch = null;
         touchBlocked = isDrawerOpen() || isModalOpen();
         if (touchBlocked) return;                    // drawer/menu touches: no page swipe, no page scroll behind
-        if (e.touches.length !== 1) return;          // pinch / multi-touch: leave to the browser
+        // A new touch takes over from any running snap animation
+        const interrupted = !!animRaf;
+        if (animRaf) { animId++; cancelAnimationFrame(animRaf); animRaf = 0; }
+        animating = false;
         const t = e.touches[0];
         const el = e.target && e.target.closest ? e.target : null;
+        const startScrollY = window.scrollY;
         touch = {
           x: t.clientX,
-          y: t.clientY,
-          t: e.timeStamp || performance.now(),
+          y: t.clientY,                               // startY
+          lastX: t.clientX,
+          lastY: t.clientY,
+          startScrollY: startScrollY,
+          startIndex: interrupted ? activeIndex : nearestIndex(startScrollY),
+          startTime: performance.now(),
+          dragging: false,
+          horizontal: false,
           interactive: !!(el && el.closest(INTERACTIVE_SEL))
         };
       }, { passive: true });
@@ -2556,33 +2589,71 @@
         }
         if (!touch || e.touches.length !== 1) return;
         const t = e.touches[0];
-        const dy = t.clientY - touch.y;
+        touch.lastX = t.clientX;
+        touch.lastY = t.clientY;
+        if (touch.horizontal) return;
+        const dy = touch.y - t.clientY;              // > 0: finger up -> next screen
         const dx = t.clientX - touch.x;
-        // Vertical drag: cancel native pan/momentum so only our 240ms animation moves the page
-        if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 6) {
-          if (e.cancelable) e.preventDefault();
+        if (!touch.dragging) {
+          if (Math.abs(dy) <= TOUCH_SLOP) return;    // still inside the tap slop
+          if (Math.abs(dy) <= Math.abs(dx)) { touch.horizontal = true; return; } // horizontal gesture: leave to the browser
+          touch.dragging = true;
+          // Suspend CSS snap so scrollTo follows the finger with zero lag and nothing re-snaps mid-drag
+          root.style.scrollSnapType = "none";
         }
+        if (e.cancelable) e.preventDefault();        // kill native pan / momentum / rubber-band lag
+        // Live 1:1 finger-follow: the page moves under the finger in real time.
+        // Clamp to [0, maxScroll] and (gently) within ~1 screen of the start position.
+        const avail = Math.max(1, window.innerHeight - NAV_H);
+        let d = dy;
+        if (Math.abs(d) > avail) d = Math.sign(d) * (avail + (Math.abs(d) - avail) * 0.2);
+        window.scrollTo(0, clampY(touch.startScrollY + d));
       }, { passive: false });
+
+      function endTouch(clientX, clientY) {
+        const st = touch;
+        touch = null;
+        if (!st) return;
+        if (!st.dragging) {
+          // Tap: browser handles the click. If it interrupted a running snap animation,
+          // finish settling to the interrupted target so CSS snap is restored.
+          if (root.style.scrollSnapType === "none") {
+            activeIndex = st.startIndex;
+            animateTo(snapPositions()[st.startIndex], TOUCH_RETURN_MS);
+          }
+          return;
+        }
+        const dy = st.y - clientY;                   // > 0: finger moved up -> next screen
+        const dx = clientX - st.x;
+        const ay = Math.abs(dy), ax = Math.abs(dx);
+        const elapsed = performance.now() - st.startTime;
+        const tapOnControl = st.interactive && ay < TAP_GUARD;
+        const swipe = !tapOnControl && ay > ax &&
+          (ay >= SWIPE_MIN || (ay >= FLICK_MIN && elapsed < FLICK_MS));
+        if (swipe) {
+          swipeEndedAt = performance.now();
+          goToIndex(st.startIndex + (dy > 0 ? 1 : -1), TOUCH_MS);
+        } else {
+          // Tiny accidental drag / tap that drifted: glide back to the start screen in 160ms
+          activeIndex = st.startIndex;
+          animateTo(snapPositions()[st.startIndex], TOUCH_RETURN_MS);
+        }
+      }
 
       window.addEventListener("touchend", (e) => {
         if (touchBlocked) { touchBlocked = false; return; }
         if (!touch) return;
-        const st = touch;
-        touch = null;
-        if (e.changedTouches.length !== 1) return;
+        if (e.changedTouches.length !== 1) { touch = null; return; }
         const t = e.changedTouches[0];
-        const dy = st.y - t.clientY;    // > 0: finger moved up -> next screen
-        const dx = t.clientX - st.x;
-        const ay = Math.abs(dy), ax = Math.abs(dx);
-        const dt = Math.max(0, (e.timeStamp || performance.now()) - st.t);
-        if (ay <= ax) return;                       // horizontal gesture or tap
-        if (st.interactive && ay < 24) return;      // tap on a button/link: let it through
-        if (ay < 28 && !(ay >= 16 && dt < 180)) return; // need >=28px drag or >=16px fast flick
-        swipeEndedAt = performance.now();
-        step(dy > 0 ? 1 : -1, TOUCH_MS);
+        endTouch(t.clientX, t.clientY);
       }, { passive: true });
 
-      window.addEventListener("touchcancel", () => { touch = null; touchBlocked = false; }, { passive: true });
+      window.addEventListener("touchcancel", () => {
+        touchBlocked = false;
+        if (!touch) return;
+        const st = touch;
+        endTouch(st.lastX, st.lastY);
+      }, { passive: true });
 
       // A swipe that began on a control must not also toggle that control
       document.addEventListener("click", (e) => {
