@@ -321,7 +321,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: hgGoldShimmer 4.5s 0.25s infinite;
+      animation: hgGoldShimmer 3.8s 0.25s infinite;
     }
 
     /* the sweep stays within 0%..100% so the 220%-wide gradient always covers every glyph */
@@ -368,18 +368,19 @@
       font-weight: 700;
     }
 
-    /* Entrance motion: bars grow upward 1년차→5년차, trend line draws left→right in sync with the 850ms count-up */
+    /* Entrance motion: bars grow upward 1년차→5년차 one after another (850ms grow, 150→630ms stagger),
+       trend line draws left→right, synced to the 1300ms count-up (which starts after a 180ms settle delay) */
     .hg-bars .hg-bar {
       transform-box: fill-box;
       transform-origin: bottom center;
-      animation: hgBarGrow 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: hgBarGrow 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .hg-bars .hg-bar-1 { animation-delay: 0ms; }
-    .hg-bars .hg-bar-2 { animation-delay: 60ms; }
-    .hg-bars .hg-bar-3 { animation-delay: 120ms; }
-    .hg-bars .hg-bar-4 { animation-delay: 180ms; }
-    .hg-bars .hg-bar-5 { animation-delay: 240ms; }
+    .hg-bars .hg-bar-1 { animation-delay: 150ms; }
+    .hg-bars .hg-bar-2 { animation-delay: 270ms; }
+    .hg-bars .hg-bar-3 { animation-delay: 390ms; }
+    .hg-bars .hg-bar-4 { animation-delay: 510ms; }
+    .hg-bars .hg-bar-5 { animation-delay: 630ms; }
 
     @keyframes hgBarGrow {
       from { transform: scaleY(0); }
@@ -389,7 +390,7 @@
     .hg-bars .hg-trend {
       stroke-dasharray: 1;
       stroke-dashoffset: 0;
-      animation: hgTrendDraw 750ms ease-out both;
+      animation: hgTrendDraw 1150ms ease-out 200ms both;
     }
 
     @keyframes hgTrendDraw {
@@ -397,16 +398,37 @@
       to { stroke-dashoffset: 0; }
     }
 
+    /* Peak dot: pops in as the trend line arrives, then breathes calmly with a soft champagne ring every 2.6s */
     .hg-bars .hg-peak-dot {
       transform-box: fill-box;
       transform-origin: center;
-      animation: hgPeakPop 360ms cubic-bezier(0.22, 1, 0.36, 1) 650ms both;
+      animation:
+        hgPeakPop 360ms cubic-bezier(0.22, 1, 0.36, 1) 1200ms both,
+        hgPeakPulse 2.6s ease-in-out 1600ms infinite;
     }
 
     @keyframes hgPeakPop {
       0% { opacity: 0; transform: scale(0.3); }
       65% { opacity: 1; transform: scale(1.3); }
       100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes hgPeakPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+    }
+
+    .hg-bars .hg-peak-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      animation: hgPeakRing 2.6s ease-out 1600ms infinite;
+    }
+
+    @keyframes hgPeakRing {
+      0% { transform: scale(1); opacity: 0.55; }
+      50% { transform: scale(2.4); opacity: 0; }
+      100% { transform: scale(2.4); opacity: 0; }
     }
 
     .hero-gain-sub {
@@ -429,7 +451,8 @@
       }
       .hg-bars .hg-bar,
       .hg-bars .hg-trend,
-      .hg-bars .hg-peak-dot {
+      .hg-bars .hg-peak-dot,
+      .hg-bars .hg-peak-ring {
         animation: none;
       }
       .hg-bars .hg-trend {
@@ -1883,6 +1906,7 @@
                   <path class="hg-bar hg-bar-5" d="M 254 66 V 10 Q 254 6 258 6 H 282 Q 286 6 286 10 V 66 Z" fill="url(#hgBarGold)"/>
                 </g>
                 <path class="hg-trend" pathLength="1" d="M 30 54 C 50 51.3, 70 48.7, 90 46 C 110 42.7, 130 39.3, 150 36 C 170 31.3, 190 26.7, 210 22 C 230 16.7, 250 11.3, 270 6" fill="none" stroke="url(#hgTrendGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle class="hg-peak-ring" cx="270" cy="6" r="3.4" fill="none" stroke="#f5e0a0" stroke-width="1.2"/>
                 <circle class="hg-peak-dot" cx="270" cy="6" r="3.4" fill="#f9e9ba" stroke="#0c1626" stroke-width="1.5" paint-order="stroke"/>
                 <g class="hg-bar-labels">
                   <text x="30" y="80" text-anchor="middle">1년차</text>
@@ -2493,8 +2517,10 @@
       });
     })();
 
-    /* ===== Hero count-up: 3.00억 → 17.31억 and +0.0% → +477.2% in 850ms ease-out cubic ===== */
+    /* ===== Hero count-up: 3.00억 → 17.31억 and +0.0% → +477.2% in 1300ms ease-out cubic,
+       starting after a 180ms settle delay so the climb is clearly visible. ===== */
     (function heroCountUp() {
+      const card = document.querySelector(".hero-gain");
       const toEl = document.querySelector(".hero-gain-flow .hg-to");
       const bigEl = document.querySelector(".hv-numbers .big");
       if (!toEl || !bigEl) return;
@@ -2506,30 +2532,52 @@
         bigEl.textContent = FINAL_BIG;
         return;
       }
-      const DURATION = 850;
+      const DELAY = 180;
+      const DURATION = 1300;
       const FROM_VALUE = 3.00, TO_VALUE = 17.31, GAIN_VALUE = 477.2;
       const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
       const render = (p) => {
         toEl.textContent = (FROM_VALUE + (TO_VALUE - FROM_VALUE) * p).toFixed(2) + "억";
         bigEl.textContent = "+" + (GAIN_VALUE * p).toFixed(1) + "%";
       };
-      render(0);
-      let start = null;
-      const tick = () => {
-        // Measure with performance.now(): the first rAF timestamp can be stale when the
-        // main thread stalls on first paint, which would jump the count ahead of its start.
-        const now = performance.now();
-        if (start === null) start = now;
-        const t = Math.max(0, Math.min(1, (now - start) / DURATION));
-        if (t < 1) {
-          render(easeOutCubic(t));
+      let runId = 0;
+      let timer = 0;
+      function play() {
+        const myId = ++runId;
+        if (timer) { clearTimeout(timer); timer = 0; }
+        render(0);
+        timer = setTimeout(() => {
+          timer = 0;
+          if (myId !== runId) return;
+          let start = null;
+          const tick = () => {
+            if (myId !== runId) return;
+            // Measure with performance.now(): the first rAF timestamp can be stale when the
+            // main thread stalls on first paint, which would jump the count ahead of its start.
+            const now = performance.now();
+            if (start === null) start = now;
+            const t = Math.max(0, Math.min(1, (now - start) / DURATION));
+            if (t < 1) {
+              render(easeOutCubic(t));
+              requestAnimationFrame(tick);
+            } else {
+              toEl.textContent = FINAL_TO;
+              bigEl.textContent = FINAL_BIG;
+            }
+          };
           requestAnimationFrame(tick);
-        } else {
-          toEl.textContent = FINAL_TO;
-          bigEl.textContent = FINAL_BIG;
-        }
+        }, DELAY);
+      }
+      // Replay the whole card entrance (bars + line + peak dot + count-up) when the hero is re-entered
+      window.__heroCardReplay = function () {
+        if (!card) { play(); return; }
+        const els = card.querySelectorAll(".hg-bar, .hg-trend, .hg-peak-dot, .hg-peak-ring");
+        els.forEach((el) => { el.style.animation = "none"; });
+        void card.offsetWidth; // force reflow so the CSS entrance animations restart cleanly
+        els.forEach((el) => { el.style.animation = ""; });
+        play();
       };
-      requestAnimationFrame(tick);
+      play();
     })();
 
     (function startLiveSp500() {
@@ -2601,27 +2649,28 @@
       } catch (e) {}
     })();
 
-    /* ===== Fast snappy full-page transition controller =====
+    /* ===== Smooth full-page transition controller =====
        Native scroll-snap waits for the browser's slow touch momentum deceleration
        (~500–700ms). Instead:
        - Touch (mobile): the page follows the finger 1:1 in real time during the drag
          (CSS scroll-snap suspended, native momentum/rubber-band suppressed via
-         preventDefault), then on release snaps to the next/prev screen in 200ms
-         ease-out cubic — or glides back to the start screen in 160ms for a tiny drag.
-       - Wheel / key / anchor: one 250ms ease-out cubic rAF scroll.
+         preventDefault), then on release snaps to the next/prev screen in 380ms
+         easeOutQuart — or glides back to the start screen in 260ms for a tiny drag.
+       - Wheel / key / anchor: one 400ms easeOutQuart rAF scroll.
+       - Returning to the Hero (section 0) from another section replays the hero card entrance.
        CSS scroll-snap is suspended during motion and restored on landing; it stays
        as the no-JS fallback. */
     (function () {
       const NAV_H = 64;
-      const TOUCH_MS = 200;            // snap completion after a swipe/flick
-      const TOUCH_RETURN_MS = 160;     // glide back after a tiny accidental drag
+      const TOUCH_MS = 380;            // snap completion after a swipe/flick (easeOutQuart glide)
+      const TOUCH_RETURN_MS = 260;     // glide back after a tiny accidental drag
       const TOUCH_SLOP = 6;            // px of vertical drag before the page starts following the finger
       const SWIPE_MIN = 28;            // px drag needed for a screen advance
       const FLICK_MIN = 14;            // px drag needed for a fast flick
       const FLICK_MS = 200;            // a flick must finish within this time
       const TAP_GUARD = 24;            // drags under this that start on a control stay taps
-      const WHEEL_MS = 250;
-      const KEY_MS = 250;
+      const WHEEL_MS = 400;
+      const KEY_MS = 400;
       const WHEEL_COOLDOWN_MS = 300;   // ignore the rest of one wheel/trackpad flick
       const WHEEL_GAP_MS = 160;        // events closer than this belong to the same flick
       const SNAP_ON = "y mandatory";
@@ -2660,7 +2709,7 @@
       let animating = false;
       let activeIndex = 0;
 
-      function animateTo(y, duration) {
+      function animateTo(y, duration, onDone) {
         const myId = ++animId;
         if (animRaf) { cancelAnimationFrame(animRaf); animRaf = 0; }
         const maxY = Math.max(0, root.scrollHeight - window.innerHeight);
@@ -2672,6 +2721,7 @@
           animating = false;
           window.scrollTo(0, target);
           root.style.scrollSnapType = SNAP_ON;
+          if (onDone) onDone();
           return;
         }
 
@@ -2679,12 +2729,12 @@
         // Let CSS snap never fight or slow the scripted motion; restored on completion
         root.style.scrollSnapType = "none";
         const t0 = performance.now();
-        const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+        const easeOutQuart = (t) => 1 - Math.pow(1 - t, 4);
 
         const tick = (now) => {
           if (myId !== animId) return;
           const t = Math.max(0, Math.min(1, (now - t0) / duration));
-          window.scrollTo(0, Math.round((startY + dist * easeOutCubic(t)) * 100) / 100);
+          window.scrollTo(0, Math.round((startY + dist * easeOutQuart(t)) * 100) / 100);
           if (t < 1) {
             animRaf = requestAnimationFrame(tick);
           } else {
@@ -2692,16 +2742,25 @@
             animating = false;
             window.scrollTo(0, target);
             root.style.scrollSnapType = SNAP_ON;
+            if (onDone) onDone();
           }
         };
         animRaf = requestAnimationFrame(tick);
       }
 
-      function goToIndex(i, duration) {
+      function replayHeroCard() {
+        if (reduceMotion) return;
+        if (typeof window.__heroCardReplay === "function") window.__heroCardReplay();
+      }
+
+      function goToIndex(i, duration, fromIdx) {
         const pos = snapPositions();
         const clamped = Math.max(0, Math.min(pos.length - 1, i));
+        const from = (fromIdx !== undefined) ? fromIdx : (animating ? activeIndex : nearestIndex(window.scrollY));
         activeIndex = clamped;
-        animateTo(pos[clamped], duration);
+        // Scrolling back up to the Hero from another screen: replay the card entrance on landing
+        const replay = clamped === 0 && from !== 0;
+        animateTo(pos[clamped], duration, replay ? replayHeroCard : null);
       }
 
       function step(dir, duration) {
@@ -2710,7 +2769,7 @@
         goToIndex(base + dir, duration);
       }
 
-      /* --- Touch (mobile): live 1:1 finger-follow drag + 200ms snap on release --- */
+      /* --- Touch (mobile): live 1:1 finger-follow drag + 380ms easeOutQuart snap on release --- */
       const INTERACTIVE_SEL = "a, button, input, select, textarea, label, summary, [role='button'], [tabindex]";
       let touch = null;
       let touchBlocked = false;
@@ -2804,9 +2863,9 @@
           (ay >= SWIPE_MIN || (ay >= FLICK_MIN && elapsed < FLICK_MS));
         if (swipe) {
           swipeEndedAt = performance.now();
-          goToIndex(st.startIndex + (dy > 0 ? 1 : -1), TOUCH_MS);
+          goToIndex(st.startIndex + (dy > 0 ? 1 : -1), TOUCH_MS, st.startIndex);
         } else {
-          // Tiny accidental drag / tap that drifted: glide back to the start screen in 160ms
+          // Tiny accidental drag / tap that drifted: glide back to the start screen in 260ms
           activeIndex = st.startIndex;
           animateTo(snapPositions()[st.startIndex], TOUCH_RETURN_MS);
         }
@@ -2835,7 +2894,7 @@
         }
       }, true);
 
-      /* --- Desktop wheel / trackpad: one flick = one screen in 250ms --- */
+      /* --- Desktop wheel / trackpad: one flick = one screen in 400ms --- */
       let wheelLockedUntil = 0;
       let lastWheelAt = -1e9;
 
@@ -2854,7 +2913,7 @@
         step(dy > 0 ? 1 : -1, WHEEL_MS);
       }, { passive: false });
 
-      /* --- Keyboard: ArrowUp/Down, PageUp/Down, Home/End -> 250ms --- */
+      /* --- Keyboard: ArrowUp/Down, PageUp/Down, Home/End -> 400ms --- */
       window.addEventListener("keydown", (e) => {
         if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
         if (isDrawerOpen() || isModalOpen()) return;
@@ -2873,7 +2932,7 @@
         else step(dir, KEY_MS);
       });
 
-      /* --- Anchor links: same 250ms animation to the exact target screen --- */
+      /* --- Anchor links: same 400ms animation to the exact target screen --- */
       document.querySelectorAll('a[href^="#"]').forEach((link) => {
         link.addEventListener("click", (e) => {
           const href = link.getAttribute("href");
