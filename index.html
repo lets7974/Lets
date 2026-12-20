@@ -168,11 +168,16 @@
       margin-bottom: 16px;
     }
 
-    .hero h1 span {
+    .hero h1 > span:not(.hero-em) {
       display: block;
       background: linear-gradient(90deg, #5ff5c8, #ffd67c);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+    }
+
+    .hero h1 .hero-em {
+      font-size: calc(1em + 2px);
+      line-height: 1;
     }
 
     /* Hero: 물가에 꺾이는 원금 vs S&P 500으로 지키면 */
@@ -1084,7 +1089,7 @@
         <div>
           <div class="hero-eyebrow">고생하는 당신에게도,</div>
           <h1>
-            이젠, 자신을 지키는 자산을<br />
+            이젠, <span class="hero-em">자신을 지키는 자산을</span><br />
             <span>미국 S&amp;P 500 비과세 연금</span>
           </h1>
           <div class="hero-vs" role="group" aria-label="물가에 꺾이는 원금과 S&amp;P 500으로 지키면 비교">
