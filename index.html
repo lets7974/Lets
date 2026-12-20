@@ -930,6 +930,53 @@
 
     .cmp-row--infl .cmp-bar { margin-top: auto; }
 
+    /* Style #1 — 물가상승 손실 카드: 제목·손실 포인트 강조 */
+    .cmp-row--infl .cmp-ico {
+      background: #fde9e8;
+      color: #dc2626;
+      box-shadow: inset 0 0 0 1px rgba(220, 38, 38, 0.18);
+    }
+
+    .cmp-row--infl .cmp-head h3 {
+      color: #b91c1c;
+      font-weight: 900;
+    }
+
+    .cmp-row--infl .cmp-side--bad .cmp-delta {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 2px 7px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #fdeceb 0%, #fbdcdc 100%);
+      border: 1px solid rgba(220, 38, 38, 0.26);
+      color: #b91c1c;
+      font-size: 1.03rem;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      box-shadow: 0 1px 3px rgba(220, 38, 38, 0.1);
+    }
+
+    .cmp-row--infl .cmp-side--bad .cmp-delta .cmp-dir {
+      font-size: 0.72rem;
+      margin-left: 3px;
+      vertical-align: 1px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .cmp-row--infl .cmp-ico {
+        background: rgba(255, 154, 144, 0.16);
+        color: #ff9a90;
+        box-shadow: inset 0 0 0 1px rgba(255, 154, 144, 0.34);
+      }
+      .cmp-row--infl .cmp-head h3 { color: #ff9a90; }
+      .cmp-row--infl .cmp-side--bad .cmp-delta {
+        background: rgba(255, 154, 144, 0.16);
+        border-color: rgba(255, 154, 144, 0.4);
+        color: #ffb4ab;
+      }
+    }
+
     /* Final CTA */
     .cta-banner {
       background: linear-gradient(135deg, #0b1c34 0%, #10383a 100%);
@@ -1188,7 +1235,7 @@
             <span class="cmp-ico" aria-hidden="true">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 17v-6h-6"/></svg>
             </span>
-            <h3>물가상승 손실</h3>
+            <h3>물가 상승 손실</h3>
             <span class="cmp-head-tag">1억 · 10년 비교</span>
           </div>
           <div class="cmp-duel">
