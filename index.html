@@ -310,7 +310,33 @@
 
     .hero-gain-flow .hg-from { color: #f5f2e8; font-weight: 900; }
     .hero-gain-flow .hg-arrow { color: rgba(203, 178, 121, 0.8); font-weight: 700; padding: 0 0.06em; }
-    .hero-gain-flow .hg-to { color: #f5e0a0; font-weight: 900; }
+    .hero-gain-flow .hg-to {
+      color: #f5e0a0;
+      font-weight: 900;
+      /* brushed champagne-gold sheen sweeping across the final figure (no neon glow) */
+      background-image: linear-gradient(105deg, #f5e0a0 0%, #f5e0a0 38%, #fff6d6 50%, #f5e0a0 62%, #f5e0a0 100%);
+      background-size: 220% 100%;
+      background-position: 100% 0;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: hgGoldShimmer 4.5s 0.25s infinite;
+    }
+
+    /* the sweep stays within 0%..100% so the 220%-wide gradient always covers every glyph */
+    @keyframes hgGoldShimmer {
+      0%   { background-position: 100% 0; animation-timing-function: ease-in-out; }
+      30%  { background-position: 0% 0; }
+      100% { background-position: 0% 0; }
+    }
+
+    .hero-gain-top,
+    .hero-gain-flow,
+    .hero-gain-sub {
+      position: relative;
+      z-index: 1;
+    }
 
     .hero-gain-sub {
       font-size: clamp(0.72rem, 3.1vw, 0.82rem);
@@ -320,6 +346,16 @@
       color: #8fa2b8;
       white-space: nowrap;
       text-align: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-gain-flow .hg-to {
+        animation: none;
+        background-image: none;
+        -webkit-background-clip: border-box;
+        background-clip: border-box;
+        -webkit-text-fill-color: #f5e0a0;
+      }
     }
 
     .hero-cta-row {
@@ -2292,6 +2328,45 @@
       document.querySelectorAll(".js-today").forEach(el => {
         el.textContent = todayStr;
       });
+    })();
+
+    /* ===== Hero count-up: 3.00억 → 17.31억 and +0.0% → +477.2% in 850ms ease-out cubic ===== */
+    (function heroCountUp() {
+      const toEl = document.querySelector(".hero-gain-flow .hg-to");
+      const bigEl = document.querySelector(".hv-numbers .big");
+      if (!toEl || !bigEl) return;
+      const FINAL_TO = "17.31억";
+      const FINAL_BIG = "+477.2%";
+      const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      if (reduce) {
+        toEl.textContent = FINAL_TO;
+        bigEl.textContent = FINAL_BIG;
+        return;
+      }
+      const DURATION = 850;
+      const FROM_VALUE = 3.00, TO_VALUE = 17.31, GAIN_VALUE = 477.2;
+      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+      const render = (p) => {
+        toEl.textContent = (FROM_VALUE + (TO_VALUE - FROM_VALUE) * p).toFixed(2) + "억";
+        bigEl.textContent = "+" + (GAIN_VALUE * p).toFixed(1) + "%";
+      };
+      render(0);
+      let start = null;
+      const tick = () => {
+        // Measure with performance.now(): the first rAF timestamp can be stale when the
+        // main thread stalls on first paint, which would jump the count ahead of its start.
+        const now = performance.now();
+        if (start === null) start = now;
+        const t = Math.max(0, Math.min(1, (now - start) / DURATION));
+        if (t < 1) {
+          render(easeOutCubic(t));
+          requestAnimationFrame(tick);
+        } else {
+          toEl.textContent = FINAL_TO;
+          bigEl.textContent = FINAL_BIG;
+        }
+      };
+      requestAnimationFrame(tick);
     })();
 
     (function startLiveSp500() {
