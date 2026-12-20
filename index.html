@@ -2649,23 +2649,23 @@
        (~500–700ms). Instead:
        - Touch (mobile): the page follows the finger 1:1 in real time during the drag
          (CSS scroll-snap suspended, native momentum/rubber-band suppressed via
-         preventDefault), then on release snaps to the next/prev screen in 380ms
-         easeOutQuart — or glides back to the start screen in 260ms for a tiny drag.
-       - Wheel / key / anchor: one 400ms easeOutQuart rAF scroll.
+         preventDefault), then on release snaps to the next/prev screen in 520ms
+         easeOutQuint — or glides back to the start screen in 340ms for a tiny drag.
+       - Wheel / key / anchor: one 540ms/500ms easeOutQuint rAF scroll.
        - Returning to the Hero (section 0) from another section replays the hero card entrance.
        CSS scroll-snap is suspended during motion and restored on landing; it stays
        as the no-JS fallback. */
     (function () {
       const NAV_H = 64;
-      const TOUCH_MS = 380;            // snap completion after a swipe/flick (easeOutQuart glide)
-      const TOUCH_RETURN_MS = 260;     // glide back after a tiny accidental drag
+      const TOUCH_MS = 520;            // snap completion after a swipe/flick (easeOutQuint glide)
+      const TOUCH_RETURN_MS = 340;     // glide back after a tiny accidental drag
       const TOUCH_SLOP = 6;            // px of vertical drag before the page starts following the finger
       const SWIPE_MIN = 28;            // px drag needed for a screen advance
       const FLICK_MIN = 14;            // px drag needed for a fast flick
       const FLICK_MS = 200;            // a flick must finish within this time
       const TAP_GUARD = 24;            // drags under this that start on a control stay taps
-      const WHEEL_MS = 400;
-      const KEY_MS = 400;
+      const WHEEL_MS = 540;
+      const KEY_MS = 500;
       const WHEEL_COOLDOWN_MS = 300;   // ignore the rest of one wheel/trackpad flick
       const WHEEL_GAP_MS = 160;        // events closer than this belong to the same flick
       const SNAP_ON = "y mandatory";
@@ -2724,12 +2724,12 @@
         // Let CSS snap never fight or slow the scripted motion; restored on completion
         root.style.scrollSnapType = "none";
         const t0 = performance.now();
-        const easeOutQuart = (t) => 1 - Math.pow(1 - t, 4);
+        const easeOutQuint = (t) => 1 - Math.pow(1 - t, 5);
 
         const tick = (now) => {
           if (myId !== animId) return;
           const t = Math.max(0, Math.min(1, (now - t0) / duration));
-          window.scrollTo(0, Math.round((startY + dist * easeOutQuart(t)) * 100) / 100);
+          window.scrollTo(0, Math.round((startY + dist * easeOutQuint(t)) * 100) / 100);
           if (t < 1) {
             animRaf = requestAnimationFrame(tick);
           } else {
@@ -2763,7 +2763,7 @@
         goToIndex(base + dir, duration);
       }
 
-      /* --- Touch (mobile): live 1:1 finger-follow drag + 380ms easeOutQuart snap on release --- */
+      /* --- Touch (mobile): live 1:1 finger-follow drag + 520ms easeOutQuint snap on release --- */
       const INTERACTIVE_SEL = "a, button, input, select, textarea, label, summary, [role='button'], [tabindex]";
       let touch = null;
       let touchBlocked = false;
@@ -2859,7 +2859,7 @@
           swipeEndedAt = performance.now();
           goToIndex(st.startIndex + (dy > 0 ? 1 : -1), TOUCH_MS, st.startIndex);
         } else {
-          // Tiny accidental drag / tap that drifted: glide back to the start screen in 260ms
+          // Tiny accidental drag / tap that drifted: glide back to the start screen in 340ms
           activeIndex = st.startIndex;
           animateTo(snapPositions()[st.startIndex], TOUCH_RETURN_MS);
         }
@@ -2888,7 +2888,7 @@
         }
       }, true);
 
-      /* --- Desktop wheel / trackpad: one flick = one screen in 400ms --- */
+      /* --- Desktop wheel / trackpad: one flick = one screen in 540ms --- */
       let wheelLockedUntil = 0;
       let lastWheelAt = -1e9;
 
@@ -2907,7 +2907,7 @@
         step(dy > 0 ? 1 : -1, WHEEL_MS);
       }, { passive: false });
 
-      /* --- Keyboard: ArrowUp/Down, PageUp/Down, Home/End -> 400ms --- */
+      /* --- Keyboard: ArrowUp/Down, PageUp/Down, Home/End -> 500ms --- */
       window.addEventListener("keydown", (e) => {
         if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
         if (isDrawerOpen() || isModalOpen()) return;
@@ -2926,7 +2926,7 @@
         else step(dir, KEY_MS);
       });
 
-      /* --- Anchor links: same 400ms animation to the exact target screen --- */
+      /* --- Anchor links: same 500ms animation to the exact target screen --- */
       document.querySelectorAll('a[href^="#"]').forEach((link) => {
         link.addEventListener("click", (e) => {
           const href = link.getAttribute("href");
