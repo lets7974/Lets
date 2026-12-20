@@ -323,7 +323,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: hgGoldShimmer 5.4s 0.25s infinite;
+      animation: hgGoldShimmer 6.2s 0.25s infinite;
     }
 
     /* the sweep stays within 0%..100% so the 220%-wide gradient always covers every glyph */
@@ -370,19 +370,19 @@
       font-weight: 700;
     }
 
-    /* Entrance motion: bars grow upward 1년차→5년차 one after another (1500ms grow, 250→1170ms stagger),
-       trend line draws left→right, synced to the 2400ms count-up (which starts after a 180ms settle delay) */
+    /* Entrance motion: bars grow upward 1년차→5년차 one after another (1900ms grow, 300→1420ms stagger),
+       trend line draws left→right, synced to the 3000ms count-up (which starts after a 180ms settle delay) */
     .hg-bars .hg-bar {
       transform-box: fill-box;
       transform-origin: bottom center;
-      animation: hgBarGrow 1500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: hgBarGrow 1900ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .hg-bars .hg-bar-1 { animation-delay: 250ms; }
-    .hg-bars .hg-bar-2 { animation-delay: 480ms; }
-    .hg-bars .hg-bar-3 { animation-delay: 710ms; }
-    .hg-bars .hg-bar-4 { animation-delay: 940ms; }
-    .hg-bars .hg-bar-5 { animation-delay: 1170ms; }
+    .hg-bars .hg-bar-1 { animation-delay: 300ms; }
+    .hg-bars .hg-bar-2 { animation-delay: 580ms; }
+    .hg-bars .hg-bar-3 { animation-delay: 860ms; }
+    .hg-bars .hg-bar-4 { animation-delay: 1140ms; }
+    .hg-bars .hg-bar-5 { animation-delay: 1420ms; }
 
     @keyframes hgBarGrow {
       from { transform: scaleY(0); }
@@ -392,7 +392,7 @@
     .hg-bars .hg-trend {
       stroke-dasharray: 1;
       stroke-dashoffset: 0;
-      animation: hgTrendDraw 2100ms ease-out 300ms both;
+      animation: hgTrendDraw 2600ms ease-out 350ms both;
     }
 
     @keyframes hgTrendDraw {
@@ -400,13 +400,13 @@
       to { stroke-dashoffset: 0; }
     }
 
-    /* Peak dot: pops in as the trend line arrives, then breathes calmly with a soft champagne ring every 3.4s */
+    /* Peak dot: pops in as the trend line arrives, then breathes calmly with a soft champagne ring every 3.8s */
     .hg-bars .hg-peak-dot {
       transform-box: fill-box;
       transform-origin: center;
       animation:
-        hgPeakPop 360ms cubic-bezier(0.22, 1, 0.36, 1) 2200ms both,
-        hgPeakPulse 3.4s ease-in-out 2600ms infinite;
+        hgPeakPop 360ms cubic-bezier(0.22, 1, 0.36, 1) 2750ms both,
+        hgPeakPulse 3.8s ease-in-out 3200ms infinite;
     }
 
     @keyframes hgPeakPop {
@@ -424,7 +424,7 @@
       transform-box: fill-box;
       transform-origin: center;
       opacity: 0;
-      animation: hgPeakRing 3.4s ease-out 2600ms infinite;
+      animation: hgPeakRing 3.8s ease-out 3200ms infinite;
     }
 
     @keyframes hgPeakRing {
@@ -2511,7 +2511,7 @@
       });
     })();
 
-    /* ===== Hero count-up: 3.00억 → 17.31억 and +0.0% → +477.2% in 2400ms ease-out cubic,
+    /* ===== Hero count-up: 3.00억 → 17.31억 and +0.0% → +477.2% in 3000ms ease-out cubic,
        starting after a 180ms settle delay so the climb is clearly visible. ===== */
     (function heroCountUp() {
       const card = document.querySelector(".hero-gain");
@@ -2522,7 +2522,7 @@
       const FINAL_BIG = "+477.2%";
       // Always animate the count-up, even when prefers-reduced-motion is set (Android reduced animations / Battery Saver).
       const DELAY = 180;
-      const DURATION = 2400;
+      const DURATION = 3000;
       const FROM_VALUE = 3.00, TO_VALUE = 17.31, GAIN_VALUE = 477.2;
       const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
       const render = (p) => {
