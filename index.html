@@ -184,7 +184,7 @@
       line-height: 1;
     }
 
-    /* Hero: 물가에 꺾이는 원금 vs S&P 500으로 지키면 */
+    /* Hero: 물가상승 vs S&P 500으로 지키면 */
     .hero-vs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -231,16 +231,16 @@
       gap: 5px;
       white-space: nowrap;
       line-height: 1.15;
+      font-size: clamp(0.72rem, 3.8vw, 1.18rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
     }
 
     .hv-from {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.58);
+      color: rgba(255, 255, 255, 0.62);
     }
 
     .hv-to {
-      font-size: 1.18rem;
       font-weight: 900;
       letter-spacing: -0.03em;
     }
@@ -274,8 +274,6 @@
       line-height: 1.45;
       color: rgba(255, 255, 255, 0.55);
     }
-
-    .hv-to--real { font-size: 1.12rem; }
 
     .hv-badge {
       align-self: flex-start;
@@ -1118,10 +1116,10 @@
             이젠, <span class="hero-em">자신을 지키는 자산을</span><br />
             <span>미국 S&amp;P 500 비과세 연금</span>
           </h1>
-          <div class="hero-vs" role="group" aria-label="물가에 꺾이는 원금과 S&amp;P 500으로 지키면 비교">
+          <div class="hero-vs" role="group" aria-label="물가상승과 S&amp;P 500으로 지키면 비교">
             <div class="hv-box hv-box--loss">
-              <div class="hv-box-label">물가에 꺾이는 원금 <span class="hv-dir">▼</span></div>
-              <div class="hv-flow mono"><span class="hv-from">1억 →</span><span class="hv-to hv-to--real">실질 7,400만</span></div>
+              <div class="hv-box-label">물가상승 <span class="hv-dir">▼</span></div>
+              <div class="hv-flow mono"><span class="hv-from">1억 →</span><span class="hv-to">실질 7,400만</span></div>
               <div class="hv-track"><i class="hv-fill-loss" style="width:74%"></i><i class="hv-lost" style="width:26%"></i></div>
               <div class="hv-badge hv-badge--loss mono">-2,600만 원 증발</div>
               <div class="hv-note">매년 약 260만 원씩<br>구매력 하락 (물가 3%)</div>
