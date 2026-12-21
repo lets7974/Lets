@@ -418,23 +418,23 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 18px;
+      padding: 7px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 241, 202, 0.7);
-      background: linear-gradient(135deg, #f5e1a4 0%, #e0bf72 100%);
-      color: #08101d;
+      border: 1px solid rgba(230, 207, 153, 0.72);
+      background: rgba(230, 207, 153, 0.16);
+      color: #f7e6b2;
       font-family: inherit;
-      font-size: clamp(0.8rem, 3.35vw, 0.9rem);
-      font-weight: 800;
+      font-size: clamp(0.78rem, 3.25vw, 0.88rem);
+      font-weight: 700;
       letter-spacing: -0.015em;
-      box-shadow: 0 6px 18px rgba(230, 207, 153, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 0 1px rgba(230, 207, 153, 0.1), 0 4px 14px rgba(0, 0, 0, 0.28);
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
     }
 
     .hero-proof-btn:hover {
-      filter: brightness(1.05);
-      box-shadow: 0 8px 22px rgba(230, 207, 153, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      background: rgba(230, 207, 153, 0.24);
+      border-color: rgba(247, 230, 178, 0.9);
       transform: translateY(-1px);
     }
 
@@ -523,11 +523,11 @@
 
     .proof-modal-box {
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       background: #0d182b;
       border: 1px solid rgba(230, 207, 153, 0.35);
-      border-radius: 18px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 10px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
 
@@ -535,15 +535,34 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
     .proof-modal-title {
-      font-size: 0.92rem;
+      font-size: 0.84rem;
       font-weight: 800;
       color: #f5e0a0;
       margin: 0;
+    }
+
+    .proof-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .proof-modal-zoom {
+      border: 1px solid rgba(230, 207, 153, 0.45);
+      background: rgba(230, 207, 153, 0.12);
+      color: #f5e0a0;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .proof-modal-close {
@@ -551,17 +570,19 @@
       background: #13223a;
       color: var(--ink);
       border-radius: 999px;
-      padding: 5px 12px;
+      padding: 5px 11px;
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     .proof-modal-img-wrap {
-      max-height: 76vh;
-      overflow-y: auto;
-      border-radius: 12px;
+      max-height: 80vh;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y pinch-zoom;
+      border-radius: 10px;
       background: #ffffff;
     }
 
@@ -569,6 +590,14 @@
       display: block;
       width: 100%;
       height: auto;
+      cursor: zoom-in;
+      transition: width 0.2s ease;
+    }
+
+    .proof-modal-img-wrap.is-zoomed img {
+      width: 165%;
+      max-width: none;
+      cursor: zoom-out;
     }
 
     /* Card entrance motion stays active even when the device reports prefers-reduced-motion
@@ -2145,7 +2174,7 @@
               </svg>
             </div>
             <div class="hero-proof-wrap">
-              <button type="button" class="hero-proof-btn" id="openHeroProofBtn">✓ 실제 계좌 내역서 확인 →</button>
+              <button type="button" class="hero-proof-btn" id="openHeroProofBtn">실제 계좌 내역서 확인 →</button>
             </div>
             <div class="hero-gain-note">과거 실제 운용 사례 · 시장 변동에 따라 원금 손실 가능</div>
           </div>
@@ -2637,14 +2666,17 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" id="proofModal" role="dialog" aria-modal="true" aria-labelledby="proofModalTitle">
+  <div class="modal-backdrop" id="proofModal" role="dialog" aria-modal="true" aria-labelledby="proofModalTitle" style="padding:8px;">
     <div class="proof-modal-box">
       <div class="proof-modal-head">
-        <h3 class="proof-modal-title" id="proofModalTitle">실제 운용 계좌 적립금 변동내역 (개인정보 마스킹)</h3>
-        <button type="button" class="proof-modal-close" id="closeProofModalBtn">닫기 ✕</button>
+        <h3 class="proof-modal-title" id="proofModalTitle">실제 계좌 적립금 변동내역 (마스킹)</h3>
+        <div class="proof-modal-actions">
+          <button type="button" class="proof-modal-zoom" id="toggleProofZoomBtn">크게 보기 +</button>
+          <button type="button" class="proof-modal-close" id="closeProofModalBtn">닫기 ✕</button>
+        </div>
       </div>
-      <div class="proof-modal-img-wrap">
-        <img src="/kb-account-proof.jpg" alt="실제 연금 계좌 적립금 변동내역" loading="lazy" />
+      <div class="proof-modal-img-wrap" id="proofImgWrap">
+        <img src="/kb-account-proof.jpg" alt="실제 연금 계좌 적립금 변동내역" id="proofImg" loading="lazy" />
       </div>
     </div>
   </div>
@@ -2932,16 +2964,37 @@
       const openProofModalBtn = document.getElementById("openProofModalBtn");
       const openHeroProofBtn = document.getElementById("openHeroProofBtn");
       const closeProofModalBtn = document.getElementById("closeProofModalBtn");
+      const toggleProofZoomBtn = document.getElementById("toggleProofZoomBtn");
+      const proofImgWrap = document.getElementById("proofImgWrap");
+      const proofImg = document.getElementById("proofImg");
+
+      const setProofZoom = (zoomed) => {
+        if (!proofImgWrap || !toggleProofZoomBtn) return;
+        proofImgWrap.classList.toggle("is-zoomed", zoomed);
+        toggleProofZoomBtn.textContent = zoomed ? "원래 크기 -" : "크게 보기 +";
+      };
 
       if (openProofModalBtn && proofModal) {
         openProofModalBtn.addEventListener("click", () => {
+          setProofZoom(false);
           proofModal.classList.add("open");
         });
       }
       if (openHeroProofBtn && proofModal) {
         openHeroProofBtn.addEventListener("click", (e) => {
           e.stopPropagation();
+          setProofZoom(false);
           proofModal.classList.add("open");
+        });
+      }
+      if (toggleProofZoomBtn && proofImgWrap) {
+        toggleProofZoomBtn.addEventListener("click", () => {
+          setProofZoom(!proofImgWrap.classList.contains("is-zoomed"));
+        });
+      }
+      if (proofImg && proofImgWrap) {
+        proofImg.addEventListener("click", () => {
+          setProofZoom(!proofImgWrap.classList.contains("is-zoomed"));
         });
       }
       if (closeProofModalBtn && proofModal) {
