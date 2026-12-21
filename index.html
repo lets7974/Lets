@@ -460,7 +460,7 @@
     @media (max-width: 768px) {
       .sec-kicker-row { margin-bottom: 12px; gap: 6px; }
       #klia-proof .sec-kicker-row .sec-kicker { font-size: clamp(0.68rem, 2.85vw, 0.78rem); padding: 0 10px; height: 27px; margin-bottom: 0; }
-      .klia-verify-link { padding: 0 10px; height: 27px; margin-right: 8px; }
+      .klia-verify-link { padding: 0 10px; height: 27px; margin-right: 0; }
     }
 
     .klia-verify-link:hover {
@@ -2227,18 +2227,18 @@
   <section id="klia-proof" class="snap-screen">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-kicker-row">
-          <span class="sec-kicker">공시실 검증 · M사 미국주식형</span>
-          <a href="https://pub.insure.or.kr/" target="_blank" rel="noopener" class="klia-verify-link">생명보험협회 공시실 직접 확인 →</a>
-        </div>
+        <span class="sec-kicker">공시실 검증 · M사 미국주식형</span>
         <h2 class="sec-title">생명보험협회 공시가 증명하는 10년+ 장기 수익률</h2>
         <p class="sec-sub">시간이 쌓일수록 복리 효과가 어떻게 커지는지 실제 공시 수치로 확인하세요. (생명보험협회 공시실 · <span class="js-today">2026.12.14</span> 기준)</p>
       </div>
 
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:16px;">
-          <div>
-            <div style="font-size:clamp(0.76rem, 3.4vw, 0.92rem); color:var(--gold); font-weight:800; letter-spacing:-0.02em; margin-bottom:2px; white-space:nowrap;">생명보험협회 공시 · M사 미국주식형 (2005.07 설정)</div>
+          <div style="width:100%;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px;">
+              <a href="https://pub.insure.or.kr/" target="_blank" rel="noopener" class="klia-verify-link">생명보험협회 공시실 직접 확인 →</a>
+              <span style="font-size:clamp(0.72rem, 3vw, 0.84rem); color:var(--gold); font-weight:700; letter-spacing:-0.015em; white-space:nowrap;">M사 미국주식형 (2005.07 설정)</span>
+            </div>
             <div style="font-size:1.75rem; font-weight:900; color:var(--emerald);" class="mono" id="kliaCumHeadline">21년 누적 +780.91%</div>
           </div>
           <span id="kliaSpBadge" style="background:var(--gold-soft); color:var(--gold); font-size:0.78rem; font-weight:800; padding:5px 11px; border-radius:999px;">S&amp;P 500 26년(+435.2%)과 비슷한 장기 성과</span>
