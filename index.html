@@ -1361,8 +1361,8 @@
       z-index: 70;
       height: var(--nav-h);
       background: rgba(244, 247, 251, 0.98);
-      border-top: 2px solid #158089;
-      border-bottom: 2px solid #158089;
+      border-top: 1px solid #18293c;
+      border-bottom: 1px solid #18293c;
       box-shadow: 0 6px 20px rgba(4, 10, 20, 0.14);
       color: #18293c;
       transition: background 0.26s ease;
@@ -1395,28 +1395,6 @@
       display: block;
       height: 32px;
       width: auto;
-    }
-
-    .site-brand-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .site-brand-divider {
-      width: 1px;
-      height: 22px;
-      background: #c3d0e0;
-      flex-shrink: 0;
-    }
-
-    .site-brand-tag {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #2e445c;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
     }
 
     .site-nav-links {
@@ -1734,10 +1712,7 @@
       .site-nav-links { display: none; }
       .site-nav-burger { display: inline-flex; }
       .site-nav-inner { padding: 0 14px; gap: 8px; }
-      .site-brand-wrap { gap: 9px; }
-      .site-brand-svg { height: 27px; }
-      .site-brand-divider { height: 18px; }
-      .site-brand-tag { font-size: 0.78rem; }
+      .site-brand-svg { height: 28px; }
       .site-nav-cta { padding: 8px 13px; font-size: 0.82rem; }
       .site-nav-actions { margin-left: auto; }
     }
@@ -1753,13 +1728,9 @@
     }
 
     @media (max-width: 400px) {
-      .site-nav-inner { padding: 0 12px; gap: 6px; }
-      .site-brand-wrap { gap: 7px; }
-      .site-brand-svg { height: 24px; }
-      .site-brand-divider { height: 16px; }
-      .site-brand-tag { font-size: 0.74rem; }
+      .site-brand-svg { height: 26px; }
       .site-nav-cta { padding: 7px 11px; font-size: 0.78rem; }
-      .site-nav-burger { width: 38px; height: 38px; }
+      .site-nav-burger { width: 40px; height: 40px; }
       section.snap-screen { padding-top: 20px; padding-bottom: 20px; }
       #faq.snap-screen { padding-top: 14px; padding-bottom: 14px; }
       .faq-q { padding: 13px 13px; gap: 9px; }
@@ -1880,9 +1851,8 @@
 <body>
   <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
     <div class="site-nav-inner">
-      <div class="site-brand-wrap">
-        <a class="site-brand" href="#top" aria-label="SIMWON ASSET MANAGEMENT 홈으로">
-          <svg class="site-brand-svg" viewBox="106 141 1206 285" role="img" aria-label="SIMWON ASSET MANAGEMENT">
+      <a class="site-brand" href="#top" aria-label="SIMWON ASSET MANAGEMENT 홈으로">
+        <svg class="site-brand-svg" viewBox="106 141 1206 285" role="img" aria-label="SIMWON ASSET MANAGEMENT">
           <path transform="matrix(1,0,0,-1,448.9963,387.35005)" d="M0 0 5.711 15.906 11.426 0ZM.84 27.946-16.856-17.697H-6.328L-3.136-8.848H14.564L17.755-17.697H29.122L11.426 27.946Z" fill="#18293c"/>
           <path transform="matrix(1,0,0,-1,515.1909,377.8869)" d="M0 0C-8.905 1.851-12.431 3.027-12.431 6.443-12.431 9.188-9.802 11.089-5.041 11.089-.167 11.089 2.799 8.684 3.416 4.707H13.944C13.44 13.387 5.826 19.605-4.37 19.605-14.672 19.605-22.849 14.673-22.849 6.443-22.849-2.126-17.474-6.215-7.561-8.062 .558-9.574 3.638-11.032 3.638-14.673 3.638-17.639 .558-19.712-3.583-19.712-9.409-19.712-13.218-16.8-13.779-12.433H-24.25C-23.804-22.178-15.571-28.281-4.313-28.281 5.879-28.281 14.113-22.961 14.113-14.223 14.113-7.39 10.528-2.183 0 0" fill="#18293c"/>
           <path transform="matrix(1,0,0,-1,568.6135,377.8869)" d="M0 0C-8.905 1.851-12.433 3.027-12.433 6.443-12.433 9.188-9.802 11.089-5.043 11.089-.167 11.089 2.799 8.684 3.416 4.707H13.944C13.44 13.387 5.826 19.605-4.37 19.605-14.672 19.605-22.849 14.673-22.849 6.443-22.849-2.126-17.474-6.215-7.561-8.062 .558-9.574 3.638-11.032 3.638-14.673 3.638-17.639 .558-19.712-3.585-19.712-9.409-19.712-13.219-16.8-13.78-12.433H-24.25C-23.804-22.178-15.571-28.281-4.313-28.281 5.879-28.281 14.111-22.961 14.111-14.223 14.111-7.39 10.528-2.183 0 0" fill="#18293c"/>
@@ -1906,11 +1876,8 @@
           <path transform="matrix(1,0,0,-1,1276.8589,179.16062)" d="M0 0V-88.739L-72.234-1.776H-99.205V-146.419H-66.906V-57.68L5.325-144.643H32.302V0Z" fill="#18293c"/>
           <path transform="matrix(1,0,0,-1,254.6705,296.027)" d="M0 0C9.56 9.845 19.006 19.801 28.694 29.518 37.679 38.529 47.804 45.604 60.824 47.686 70.971 49.308 79.983 47.666 87.134 43.334 74.175 82.682 37.095 111.175-6.536 111.175-60.91 111.175-105.148 66.938-105.148 12.563-105.148 11.84-105.109 11.127-105.092 10.408-102.257-4.057-89.631-10.473-74.783-3.365-68.265-.245-62.374 4.662-57.021 9.634-49.714 16.418-43.407 24.263-36.32 31.3-20.107 47.402-3.818 50.878 18.859 43.042 17.171 42.711 15.749 42.204 14.744 41.977 3.47 39.426-5.271 33.335-13.242 25.125-22.802 15.281-32.248 5.324-41.938-4.393-50.922-13.403-61.047-20.478-74.068-22.56-84.113-24.166-93.045-22.572-100.16-18.338-87.163-57.618-50.118-86.049-6.536-86.049 47.84-86.049 92.076-41.812 92.076 12.563 92.076 12.855 92.056 13.143 92.055 13.435 89.725 28.789 76.816 35.803 61.541 28.49 55.023 25.37 49.132 20.464 43.777 15.492 36.471 8.707 30.163 .862 23.078-6.175 6.863-22.276-9.424-25.753-32.103-17.917-30.413-17.586-28.993-17.079-27.986-16.851-16.714-14.301-7.973-8.21 0 0" fill="#18293c"/>
           <path transform="matrix(1,0,0,-1,248.1346,394.20375)" d="M0 0C-61.063 0-110.74 49.677-110.74 110.74-110.74 171.802-61.063 221.479 0 221.479 61.063 221.479 110.74 171.802 110.74 110.74 110.74 49.677 61.063 0 0 0M0 250.712C-77.305 250.712-139.973 188.044-139.973 110.74-139.973 33.435-77.305-29.233 0-29.233 77.305-29.233 139.973 33.435 139.973 110.74 139.973 188.044 77.305 250.712 0 250.712" fill="#18293c"/>
-          </svg>
-        </a>
-        <span class="site-brand-divider" aria-hidden="true"></span>
-        <span class="site-brand-tag">미국 S&amp;P 500</span>
-      </div>
+        </svg>
+      </a>
 
       <div class="site-nav-links">
         <a href="#compare">자산 방어</a>
