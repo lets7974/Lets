@@ -615,6 +615,108 @@
       cursor: zoom-out;
     }
 
+    .proof-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .proof-tab-btn {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #13223a;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .proof-tab-btn.is-active {
+      background: rgba(230, 207, 153, 0.16);
+      border-color: rgba(230, 207, 153, 0.65);
+      color: #f7e6b2;
+    }
+
+    .proof-table-wrap {
+      display: none;
+      max-height: 72vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #091322;
+    }
+
+    .proof-table-wrap.is-active {
+      display: block;
+    }
+
+    .proof-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.74rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .proof-table thead th {
+      position: sticky;
+      top: 0;
+      background: #101e35;
+      color: #cbd8ea;
+      font-weight: 700;
+      padding: 9px 6px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .proof-table thead th:first-child {
+      text-align: left;
+      padding-left: 10px;
+    }
+
+    .proof-table thead th:last-child {
+      padding-right: 10px;
+    }
+
+    .proof-table tbody td {
+      padding: 7px 6px;
+      border-bottom: 1px solid rgba(30, 49, 77, 0.55);
+      color: var(--ink);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .proof-table tbody td:first-child {
+      text-align: left;
+      padding-left: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .proof-table tbody td:last-child {
+      padding-right: 10px;
+      color: #f5e0a0;
+      font-weight: 700;
+    }
+
+    .proof-mom-up { color: #3bc495; font-weight: 700; }
+    .proof-mom-dn { color: #6ba5e6; font-weight: 700; }
+    .proof-mom-flat { color: var(--muted); }
+
+    .proof-table-note {
+      padding: 8px 10px;
+      font-size: 0.69rem;
+      color: var(--muted);
+      line-height: 1.45;
+      border-top: 1px solid var(--line);
+    }
+
     /* Card entrance motion stays active even when the device reports prefers-reduced-motion
        (Android "애니메이션 줄이기/삭제" or Battery Saver) — the showcase card must always animate. */
 
@@ -2693,8 +2795,26 @@
           <button type="button" class="proof-modal-close" id="closeProofModalBtn">닫기 ✕</button>
         </div>
       </div>
+      <div class="proof-tabs" role="tablist">
+        <button type="button" class="proof-tab-btn is-active" id="proofTabImgBtn" role="tab" aria-selected="true">원본 캡처</button>
+        <button type="button" class="proof-tab-btn" id="proofTabTableBtn" role="tab" aria-selected="false">월별 수익률 표 (%)</button>
+      </div>
       <div class="proof-modal-img-wrap" id="proofImgWrap">
         <img src="/kb-account-proof.jpg" alt="실제 연금 계좌 적립금 변동내역" id="proofImg" loading="lazy" />
+      </div>
+      <div class="proof-table-wrap" id="proofTableWrap">
+        <table class="proof-table">
+          <thead>
+            <tr>
+              <th>기준월</th>
+              <th>적립액</th>
+              <th>전월 대비</th>
+              <th>3억 대비</th>
+            </tr>
+          </thead>
+          <tbody id="proofTableBody"></tbody>
+        </table>
+        <div class="proof-table-note">* 원금 3억 원 대비 누적 비율 (추가납입·중도인출 포함 실제 계좌 기준)</div>
       </div>
     </div>
   </div>
@@ -2986,6 +3106,61 @@
       const proofImgWrap = document.getElementById("proofImgWrap");
       const proofImg = document.getElementById("proofImg");
 
+      const proofTabImgBtn = document.getElementById("proofTabImgBtn");
+      const proofTabTableBtn = document.getElementById("proofTabTableBtn");
+      const proofTableWrap = document.getElementById("proofTableWrap");
+      const proofTableBody = document.getElementById("proofTableBody");
+
+      const proofMonthlyRows = [
+        ["2026.10", 1666773429], ["2026.09", 1613577328], ["2026.08", 1571382704],
+        ["2026.07", 1501282147], ["2026.06", 1521343863], ["2026.05", 1463843856],
+        ["2026.04", 1415725190], ["2026.03", 1335180162], ["2026.02", 1309830750],
+        ["2026.01", 1313975467], ["2025.12", 1279146981], ["2025.11", 1259598028],
+        ["2025.10", 1253742318], ["2025.09", 1231198096], ["2025.08", 1214179779],
+        ["2025.07", 1203894019], ["2025.06", 1190124000], ["2025.05", 1176033759],
+        ["2025.04", 1155738146], ["2025.03", 1108899686], ["2025.02", 1113058874],
+        ["2025.01", 1107860734], ["2024.12", 1081132890], ["2024.11", 1064101513],
+        ["2024.10", 1040610665], ["2024.09", 1029127243], ["2024.08", 1009056931],
+        ["2024.07", 982552466],  ["2024.06", 974354741],  ["2024.05", 963437106],
+        ["2024.04", 938138936],  ["2024.03", 932956798],  ["2024.02", 929117589],
+        ["2024.01", 895100895],  ["2023.12", 885484550],  ["2023.11", 858248533]
+      ];
+
+      if (proofTableBody && proofTableBody.children.length === 0) {
+        const base = 300000000;
+        proofTableBody.innerHTML = proofMonthlyRows.map(([ym, val], idx) => {
+          const prev = idx + 1 < proofMonthlyRows.length ? proofMonthlyRows[idx + 1][1] : null;
+          let momHtml = '<span class="proof-mom-flat">-</span>';
+          if (prev !== null) {
+            const mom = ((val - prev) / prev) * 100;
+            const cls = mom > 0.005 ? "proof-mom-up" : (mom < -0.005 ? "proof-mom-dn" : "proof-mom-flat");
+            const sign = mom > 0 ? "+" : "";
+            momHtml = `<span class="${cls}">${sign}${mom.toFixed(2)}%</span>`;
+          }
+          const cum = ((val - base) / base) * 100;
+          const eok = (val / 100000000).toFixed(2) + "억";
+          return `<tr><td>${ym}</td><td>${eok}</td><td>${momHtml}</td><td>+${cum.toFixed(1)}%</td></tr>`;
+        }).join("");
+      }
+
+      const setProofTab = (mode) => {
+        const isImg = mode === "img";
+        if (proofTabImgBtn) {
+          proofTabImgBtn.classList.toggle("is-active", isImg);
+          proofTabImgBtn.setAttribute("aria-selected", String(isImg));
+        }
+        if (proofTabTableBtn) {
+          proofTabTableBtn.classList.toggle("is-active", !isImg);
+          proofTabTableBtn.setAttribute("aria-selected", String(!isImg));
+        }
+        if (proofImgWrap) proofImgWrap.style.display = isImg ? "block" : "none";
+        if (proofTableWrap) proofTableWrap.classList.toggle("is-active", !isImg);
+        if (toggleProofZoomBtn) toggleProofZoomBtn.style.display = isImg ? "inline-block" : "none";
+      };
+
+      if (proofTabImgBtn) proofTabImgBtn.addEventListener("click", () => setProofTab("img"));
+      if (proofTabTableBtn) proofTabTableBtn.addEventListener("click", () => setProofTab("table"));
+
       let proofZoomPct = 100;
       const applyProofZoom = (pct) => {
         if (!proofImgWrap || !proofImg || !toggleProofZoomBtn) return;
@@ -2999,6 +3174,7 @@
 
       if (openProofModalBtn && proofModal) {
         openProofModalBtn.addEventListener("click", () => {
+          setProofTab("img");
           applyProofZoom(100);
           proofModal.classList.add("open");
         });
@@ -3006,6 +3182,7 @@
       if (openHeroProofBtn && proofModal) {
         openHeroProofBtn.addEventListener("click", (e) => {
           e.stopPropagation();
+          setProofTab("img");
           applyProofZoom(100);
           proofModal.classList.add("open");
         });
@@ -3200,8 +3377,8 @@
 
       window.addEventListener("touchmove", (e) => {
         if (touchBlocked) {
-          // Allow native scroll/pan/pinch inside the account proof modal image
-          if (e.target && e.target.closest && e.target.closest("#proofImgWrap")) return;
+          // Allow native scroll/pan/pinch inside the account proof modal image or monthly table
+          if (e.target && e.target.closest && e.target.closest("#proofImgWrap, #proofTableWrap")) return;
           // keep the page behind an open drawer/modal still
           if (e.cancelable) e.preventDefault();
           return;
