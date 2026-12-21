@@ -2818,13 +2818,10 @@
         </div>
       </div>
       <div class="proof-tabs" role="tablist">
-        <button type="button" class="proof-tab-btn is-active" id="proofTabImgBtn" role="tab" aria-selected="true"><span class="proof-tab-dot" aria-hidden="true"></span>원본 캡처</button>
-        <button type="button" class="proof-tab-btn" id="proofTabTableBtn" role="tab" aria-selected="false"><span class="proof-tab-dot" aria-hidden="true"></span>월별 수익률 표 (%)</button>
+        <button type="button" class="proof-tab-btn is-active" id="proofTabTableBtn" role="tab" aria-selected="true"><span class="proof-tab-dot" aria-hidden="true"></span>월별 수익률 표 (%)</button>
+        <button type="button" class="proof-tab-btn" id="proofTabImgBtn" role="tab" aria-selected="false"><span class="proof-tab-dot" aria-hidden="true"></span>원본 캡처</button>
       </div>
-      <div class="proof-modal-img-wrap" id="proofImgWrap">
-        <img src="/kb-account-proof.jpg" alt="실제 연금 계좌 적립금 변동내역" id="proofImg" loading="lazy" />
-      </div>
-      <div class="proof-table-wrap" id="proofTableWrap">
+      <div class="proof-table-wrap is-active" id="proofTableWrap">
         <table class="proof-table">
           <thead>
             <tr>
@@ -2837,6 +2834,9 @@
           <tbody id="proofTableBody"></tbody>
         </table>
         <div class="proof-table-note">* 원금 3억 원 대비 누적 비율 (추가납입·중도인출 포함 실제 계좌 기준)</div>
+      </div>
+      <div class="proof-modal-img-wrap" id="proofImgWrap" style="display:none;">
+        <img src="/kb-account-proof.jpg" alt="실제 연금 계좌 적립금 변동내역" id="proofImg" loading="lazy" />
       </div>
     </div>
   </div>
@@ -3196,7 +3196,7 @@
 
       if (openProofModalBtn && proofModal) {
         openProofModalBtn.addEventListener("click", () => {
-          setProofTab("img");
+          setProofTab("table");
           applyProofZoom(100);
           proofModal.classList.add("open");
         });
@@ -3204,7 +3204,7 @@
       if (openHeroProofBtn && proofModal) {
         openHeroProofBtn.addEventListener("click", (e) => {
           e.stopPropagation();
-          setProofTab("img");
+          setProofTab("table");
           applyProofZoom(100);
           proofModal.classList.add("open");
         });
