@@ -580,6 +580,7 @@
     .proof-modal-img-wrap {
       max-height: 80vh;
       overflow: auto;
+      overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-x pan-y pinch-zoom;
       border-radius: 10px;
@@ -590,13 +591,18 @@
       display: block;
       width: 100%;
       height: auto;
+      touch-action: pan-x pan-y pinch-zoom;
+      user-select: none;
+      -webkit-user-select: none;
       cursor: zoom-in;
-      transition: width 0.2s ease;
+      transition: width 0.16s ease;
+    }
+
+    .proof-modal-img-wrap.is-pinching img {
+      transition: none;
     }
 
     .proof-modal-img-wrap.is-zoomed img {
-      width: 165%;
-      max-width: none;
       cursor: zoom-out;
     }
 
@@ -2968,33 +2974,73 @@
       const proofImgWrap = document.getElementById("proofImgWrap");
       const proofImg = document.getElementById("proofImg");
 
-      const setProofZoom = (zoomed) => {
-        if (!proofImgWrap || !toggleProofZoomBtn) return;
+      let proofZoomPct = 100;
+      const applyProofZoom = (pct) => {
+        if (!proofImgWrap || !proofImg || !toggleProofZoomBtn) return;
+        proofZoomPct = Math.max(100, Math.min(280, Math.round(pct)));
+        proofImg.style.width = proofZoomPct + "%";
+        proofImg.style.maxWidth = proofZoomPct > 100 ? "none" : "100%";
+        const zoomed = proofZoomPct > 105;
         proofImgWrap.classList.toggle("is-zoomed", zoomed);
         toggleProofZoomBtn.textContent = zoomed ? "원래 크기 -" : "크게 보기 +";
       };
 
       if (openProofModalBtn && proofModal) {
         openProofModalBtn.addEventListener("click", () => {
-          setProofZoom(false);
+          applyProofZoom(100);
           proofModal.classList.add("open");
         });
       }
       if (openHeroProofBtn && proofModal) {
         openHeroProofBtn.addEventListener("click", (e) => {
           e.stopPropagation();
-          setProofZoom(false);
+          applyProofZoom(100);
           proofModal.classList.add("open");
         });
       }
       if (toggleProofZoomBtn && proofImgWrap) {
         toggleProofZoomBtn.addEventListener("click", () => {
-          setProofZoom(!proofImgWrap.classList.contains("is-zoomed"));
+          applyProofZoom(proofZoomPct > 105 ? 100 : 180);
         });
       }
       if (proofImg && proofImgWrap) {
+        let tapStart = null;
+        let pinchStartDist = 0;
+        let pinchStartPct = 100;
+        const getTouchDist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+
+        proofImgWrap.addEventListener("touchstart", (e) => {
+          if (e.touches.length === 2) {
+            tapStart = null;
+            pinchStartDist = getTouchDist(e.touches);
+            pinchStartPct = proofZoomPct;
+            proofImgWrap.classList.add("is-pinching");
+          } else if (e.touches.length === 1) {
+            tapStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, moved: false };
+          }
+        }, { passive: true });
+
+        proofImgWrap.addEventListener("touchmove", (e) => {
+          if (e.touches.length === 2 && pinchStartDist > 0) {
+            if (e.cancelable) e.preventDefault();
+            const ratio = getTouchDist(e.touches) / pinchStartDist;
+            applyProofZoom(pinchStartPct * ratio);
+          } else if (e.touches.length === 1 && tapStart) {
+            const dx = Math.abs(e.touches[0].clientX - tapStart.x);
+            const dy = Math.abs(e.touches[0].clientY - tapStart.y);
+            if (dx > 8 || dy > 8) tapStart.moved = true;
+          }
+        }, { passive: false });
+
+        proofImgWrap.addEventListener("touchend", () => {
+          pinchStartDist = 0;
+          proofImgWrap.classList.remove("is-pinching");
+        }, { passive: true });
+
         proofImg.addEventListener("click", () => {
-          setProofZoom(!proofImgWrap.classList.contains("is-zoomed"));
+          if (tapStart && tapStart.moved) { tapStart = null; return; }
+          tapStart = null;
+          applyProofZoom(proofZoomPct > 105 ? 100 : 180);
         });
       }
       if (closeProofModalBtn && proofModal) {
@@ -3142,6 +3188,8 @@
 
       window.addEventListener("touchmove", (e) => {
         if (touchBlocked) {
+          // Allow native scroll/pan/pinch inside the account proof modal image
+          if (e.target && e.target.closest && e.target.closest("#proofImgWrap")) return;
           // keep the page behind an open drawer/modal still
           if (e.cancelable) e.preventDefault();
           return;
