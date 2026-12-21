@@ -417,29 +417,40 @@
       margin-top: -6px;
     }
 
-    .klia-verify-row {
+    .sec-kicker-row {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-top: 12px;
+      margin-bottom: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .sec-kicker-row .sec-kicker {
+      margin-bottom: 0;
+      white-space: nowrap;
     }
 
     .klia-verify-link {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 6px 12px;
+      gap: 4px;
+      padding: 5px 11px;
       border-radius: 999px;
-      border: 1px solid rgba(230, 207, 153, 0.38);
+      border: 1px solid rgba(230, 207, 153, 0.42);
       background: rgba(230, 207, 153, 0.08);
       color: #f5e0a0;
-      font-size: 0.76rem;
+      font-size: clamp(0.68rem, 2.85vw, 0.78rem);
       font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
       transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    @media (max-width: 768px) {
+      .sec-kicker-row { margin-bottom: 5px; gap: 6px; }
+      .sec-kicker-row .sec-kicker { font-size: clamp(0.68rem, 2.85vw, 0.78rem); padding: 5px 9px; }
+      .klia-verify-link { padding: 5px 9px; }
     }
 
     .klia-verify-link:hover {
@@ -2206,7 +2217,10 @@
   <section id="klia-proof" class="snap-screen">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-kicker">공시실 검증 · M사 미국주식형</span>
+        <div class="sec-kicker-row">
+          <span class="sec-kicker">공시실 검증 · M사 미국주식형</span>
+          <a href="https://pub.insure.or.kr/" target="_blank" rel="noopener" class="klia-verify-link">생명보험협회 공시실 직접 확인 →</a>
+        </div>
         <h2 class="sec-title">생명보험협회 공시가 증명하는 10년+ 장기 수익률</h2>
         <p class="sec-sub">시간이 쌓일수록 복리 효과가 어떻게 커지는지 실제 공시 수치로 확인하세요. (생명보험협회 공시실 · <span class="js-today">2026.12.14</span> 기준)</p>
       </div>
@@ -2265,12 +2279,9 @@
           </div>
         </div>
 
-        <div class="klia-verify-row">
-          <p style="font-size:0.76rem; color:var(--muted); margin:0;">
-            * 출처: 생명보험협회 공시실 (<span class="js-today">2026.12.14</span> 기준). 10년 이상 유지 시 관련 세법 요건에 따라 비과세 혜택까지 결합됩니다.
-          </p>
-          <a href="https://pub.insure.or.kr/" target="_blank" rel="noopener" class="klia-verify-link">생명보험협회 공시실 직접 확인 →</a>
-        </div>
+        <p style="font-size:0.76rem; color:var(--muted); margin-top:12px;">
+          * 출처: 생명보험협회 공시실 (<span class="js-today">2026.12.14</span> 기준). 10년 이상 유지 시 관련 세법 요건에 따라 비과세 혜택까지 결합됩니다.
+        </p>
       </div>
     </div>
   </section>
