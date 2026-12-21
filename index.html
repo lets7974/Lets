@@ -407,6 +407,35 @@
       text-align: center;
     }
 
+    .hero-proof-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-proof-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 207, 153, 0.48);
+      background: rgba(230, 207, 153, 0.1);
+      color: #f7e6ad;
+      font-family: inherit;
+      font-size: clamp(0.74rem, 3.1vw, 0.84rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .hero-proof-btn:hover {
+      background: rgba(230, 207, 153, 0.18);
+      border-color: rgba(230, 207, 153, 0.72);
+    }
+
     .hero-gain-note {
       font-size: clamp(0.67rem, 2.7vw, 0.74rem);
       font-weight: 500;
@@ -2113,7 +2142,9 @@
                 </g>
               </svg>
             </div>
-            <div class="hero-gain-sub">실제 연금 계좌 5년 차</div>
+            <div class="hero-proof-wrap">
+              <button type="button" class="hero-proof-btn" id="openHeroProofBtn">실제 계좌 내역서 확인 →</button>
+            </div>
             <div class="hero-gain-note">과거 실제 운용 사례 · 시장 변동에 따라 원금 손실 가능</div>
           </div>
           <div class="hero-cta-row">
@@ -2897,10 +2928,17 @@
       const modal = document.getElementById("formModal");
       const proofModal = document.getElementById("proofModal");
       const openProofModalBtn = document.getElementById("openProofModalBtn");
+      const openHeroProofBtn = document.getElementById("openHeroProofBtn");
       const closeProofModalBtn = document.getElementById("closeProofModalBtn");
 
       if (openProofModalBtn && proofModal) {
         openProofModalBtn.addEventListener("click", () => {
+          proofModal.classList.add("open");
+        });
+      }
+      if (openHeroProofBtn && proofModal) {
+        openHeroProofBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
           proofModal.classList.add("open");
         });
       }
