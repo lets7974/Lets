@@ -623,34 +623,43 @@
 
     .proof-tab-btn {
       flex: 1;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(148, 175, 212, 0.36);
-      background: #172a47;
-      color: #e2ecf8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 207, 153, 0.34);
+      background: #14243d;
+      color: #c5d4e8;
       font-family: inherit;
       font-size: 0.79rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .proof-tab-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(197, 212, 232, 0.55);
+      background: transparent;
+      flex-shrink: 0;
+      transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .proof-tab-btn.is-active {
-      background: rgba(230, 207, 153, 0.22);
-      border-color: rgba(230, 207, 153, 0.8);
+      background: rgba(230, 207, 153, 0.18);
+      border-color: rgba(230, 207, 153, 0.78);
       color: #faecc2;
+      box-shadow: 0 2px 10px rgba(230, 207, 153, 0.14);
     }
 
-    #proofTabTableBtn {
-      border-color: rgba(59, 196, 149, 0.48);
-      background: rgba(59, 196, 149, 0.12);
-      color: #7ee3be;
-    }
-
-    #proofTabTableBtn.is-active {
-      background: rgba(59, 196, 149, 0.24);
-      border-color: rgba(59, 196, 149, 0.88);
-      color: #c2f8e3;
+    .proof-tab-btn.is-active .proof-tab-dot {
+      border-color: #f7e6b2;
+      background: #f7e6b2;
+      box-shadow: 0 0 8px rgba(247, 230, 178, 0.9), 0 0 14px rgba(230, 207, 153, 0.55);
     }
 
     .proof-table-wrap {
@@ -2808,8 +2817,8 @@
         </div>
       </div>
       <div class="proof-tabs" role="tablist">
-        <button type="button" class="proof-tab-btn is-active" id="proofTabImgBtn" role="tab" aria-selected="true">원본 캡처</button>
-        <button type="button" class="proof-tab-btn" id="proofTabTableBtn" role="tab" aria-selected="false">월별 수익률 표 (%)</button>
+        <button type="button" class="proof-tab-btn is-active" id="proofTabImgBtn" role="tab" aria-selected="true"><span class="proof-tab-dot" aria-hidden="true"></span>원본 캡처</button>
+        <button type="button" class="proof-tab-btn" id="proofTabTableBtn" role="tab" aria-selected="false"><span class="proof-tab-dot" aria-hidden="true"></span>월별 수익률 표 (%)</button>
       </div>
       <div class="proof-modal-img-wrap" id="proofImgWrap">
         <img src="/kb-account-proof.jpg" alt="실제 연금 계좌 적립금 변동내역" id="proofImg" loading="lazy" />
