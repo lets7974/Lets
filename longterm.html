@@ -1,0 +1,3510 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>10억을 만든 연금의 공통점 · 미국 S&amp;P 500 장기 적립 연금</title>
+  <meta name="description" content="매달 작은 금액을 미국 S&amp;P 500에 꾸준히 적립하고 장기 보유한 시간의 힘. 생명보험협회 공시 장기 수익률과 비과세 연금 구조를 확인하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lets-navy.vercel.app/longterm.html" />
+  <meta property="og:title" content="10억을 만든 연금의 공통점 · 미국 S&amp;P 500 장기 적립 연금" />
+  <meta property="og:description" content="매달 작은 금액을 미국에 적립한 뒤, 조급함을 내려놓은 시간이 만들었습니다. 생명보험협회 공시 수익률과 미국 S&amp;P 500 26년 장기 흐름을 확인해 보세요." />
+  <style>
+    @font-face{font-family:Pretendard;font-style:normal;font-weight:400;font-display:block;src:url(assets/fonts/Pretendard-Regular.woff2) format('woff2')}
+    @font-face{font-family:Pretendard;font-style:normal;font-weight:500;font-display:block;src:url(assets/fonts/Pretendard-Medium.woff2) format('woff2')}
+    @font-face{font-family:Pretendard;font-style:normal;font-weight:600;font-display:block;src:url(assets/fonts/Pretendard-SemiBold.woff2) format('woff2')}
+    @font-face{font-family:Pretendard;font-style:normal;font-weight:700;font-display:block;src:url(assets/fonts/Pretendard-Bold.woff2) format('woff2')}
+    @font-face{font-family:Pretendard;font-style:normal;font-weight:800;font-display:block;src:url(assets/fonts/Pretendard-ExtraBold.woff2) format('woff2')}
+    @font-face{font-family:Pretendard;font-style:normal;font-weight:900;font-display:block;src:url(assets/fonts/Pretendard-ExtraBold.woff2) format('woff2')}
+    @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:block;src:url(assets/fonts/jbmono.woff2) format('woff2')}
+    @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:block;src:url(assets/fonts/jbmono700.woff2) format('woff2')}
+
+    :root {
+      --nav-h: 52px;
+      --bg: #08101d;
+      --surface: #0d182b;
+      --surface-2: #13223a;
+      --ink: #eef4fc;
+      --muted: #96a8c0;
+      --line: #1e314d;
+      --navy: #08101d;
+      --navy-2: #13294b;
+      --emerald: #3bc495;
+      --emerald-bright: #5ec79d;
+      --emerald-soft: rgba(59, 196, 149, 0.14);
+      --gold: #e6cf99;
+      --gold-soft: rgba(230, 207, 153, 0.14);
+      --bad: #3b82f6;
+      --bad-soft: rgba(59, 130, 246, 0.12);
+      --bad-line: rgba(59, 130, 246, 0.35);
+      --good-line: rgba(59, 196, 149, 0.38);
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-snap-type: y mandatory;
+      scroll-padding-top: 64px;
+      overflow-x: clip;
+      overscroll-behavior-y: none;
+      touch-action: pan-y;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      overscroll-behavior-y: none;
+      touch-action: pan-y;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Visual Hero — calm private-banking / family-office tone */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse 90% 70% at 88% 0%, rgba(203, 178, 121, 0.05) 0%, transparent 62%),
+        linear-gradient(168deg, #08101d 0%, #0b1524 48%, #0d1829 100%);
+      color: #f8fafc;
+      padding: 28px 0 42px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 50% at 78% 4%, rgba(203, 178, 121, 0.055) 0%, transparent 70%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, transparent 18%, transparent 78%, rgba(0, 0, 0, 0.26) 100%);
+    }
+
+    .hero::after { content: none; display: none; }
+
+    .hero-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 12px var(--emerald-bright);
+    }
+
+    .nav-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #cbb279;
+      text-shadow: none;
+      margin-bottom: 8px;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 20px;
+      height: 1px;
+      border-radius: 1px;
+      background: linear-gradient(90deg, rgba(203, 178, 121, 0.2), #cbb279);
+      box-shadow: none;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.72rem, 8.2vw, 2.32rem);
+      line-height: 1.16;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      margin-bottom: 16px;
+      color: #f8fafc;
+      text-shadow: none;
+    }
+
+    .hero h1 > .hero-main {
+      display: block;
+      white-space: nowrap;
+      color: #f8fafc;
+    }
+
+    .hero h1 > .hero-sub {
+      display: block;
+      font-size: 0.74em;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin-top: 0.05em;
+      background: none;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+      color: #5ec79d;
+      -webkit-text-fill-color: #5ec79d;
+      text-shadow: none;
+      filter: none;
+    }
+
+    .hero h1 .hero-em {
+      position: relative;
+      display: inline-block;
+      font-size: 1em;
+      line-height: 1.05;
+      padding-bottom: 0;
+      background: none;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+      color: #e6cf99;
+      -webkit-text-fill-color: #e6cf99;
+      text-shadow: none;
+      filter: none;
+    }
+
+    .hero h1 .hero-em::after { content: none; display: none; }
+
+    @media (min-width: 741px) {
+      .hero h1 {
+        font-size: clamp(2.2rem, 4.85vw, 2.7rem);
+      }
+    }
+
+    /* Hero: 실제 연금 운용 성과 — 단독 쇼케이스 카드 (calm luxury, matte navy + champagne/emerald hairline) */
+    .hero-gain {
+      position: relative;
+      margin-bottom: 18px;
+      padding: clamp(22px, 3.8svh, 32px) 20px;
+      gap: clamp(13px, 2.2svh, 20px);
+      border: 1.5px solid transparent;
+      border-radius: 20px;
+      background:
+        linear-gradient(155deg, #101c30 0%, #0c1626 56%, #0d192a 100%) padding-box,
+        linear-gradient(118deg, rgba(245, 224, 160, 0.65) 0%, rgba(94, 199, 157, 0.58) 100%) border-box;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 12px 28px rgba(2, 8, 16, 0.26);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+      text-shadow: none;
+      filter: none;
+      container-type: inline-size;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hero-gain-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hero-gain-label {
+      font-size: clamp(1.06rem, 4.7vw, 1.24rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      color: #f7e6ad;
+      white-space: nowrap;
+    }
+
+    .hero-gain-pill {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(86, 156, 128, 0.18);
+      border: 1px solid rgba(118, 184, 156, 0.32);
+      color: #9fd8bf;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      text-shadow: none;
+      box-shadow: none;
+    }
+
+    .hero-gain-flow {
+      display: block;
+      font-size: clamp(1.65rem, 12.6cqw, 3.75rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      white-space: nowrap;
+      text-align: center;
+      color: #e65866;
+      text-shadow: none;
+      filter: none;
+    }
+
+    .hero-gain-flow .hg-from { color: #f5f2e8; font-weight: 900; }
+    .hero-gain-flow .hg-arrow { color: rgba(203, 178, 121, 0.8); font-weight: 700; padding: 0 0.06em; }
+    .hero-gain-flow .hg-to {
+      color: #e86472;
+      -webkit-text-fill-color: #e86472;
+      font-weight: 900;
+      background: none;
+      animation: none;
+    }
+
+    .hero-gain-top,
+    .hero-gain-flow,
+    .hero-gain-sub {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 5-bar upward progression + crisp champagne trend line (calm private-banking, zero glow) */
+    .hero-gain-bars {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 348px;
+      margin: 0 auto;
+      line-height: 0;
+    }
+
+    .hg-bars {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .hg-bars text {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      fill: #8094ac;
+    }
+
+    .hg-bars .hg-bar-label--peak {
+      fill: #e65866;
+      font-weight: 700;
+    }
+
+    /* Entrance motion: bars grow upward 1년차→5년차 one after another (1900ms grow, 300→1420ms stagger),
+       trend line draws left→right, synced to the 3000ms count-up (which starts after a 180ms settle delay) */
+    .hg-bars .hg-bar {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: hgBarGrow 1900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hg-bars .hg-bar-1 { animation-delay: 300ms; }
+    .hg-bars .hg-bar-2 { animation-delay: 580ms; }
+    .hg-bars .hg-bar-3 { animation-delay: 860ms; }
+    .hg-bars .hg-bar-4 { animation-delay: 1140ms; }
+    .hg-bars .hg-bar-5 { animation-delay: 1420ms; }
+
+    @keyframes hgBarGrow {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+
+    .hg-bars .hg-trend {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+      animation: hgTrendDraw 2600ms ease-out 350ms both;
+    }
+
+    @keyframes hgTrendDraw {
+      from { stroke-dashoffset: 1; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Peak dot: pops in as the trend line arrives, then breathes calmly with a soft champagne ring every 3.8s */
+    .hg-bars .hg-peak-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation:
+        hgPeakPop 360ms cubic-bezier(0.22, 1, 0.36, 1) 2750ms both,
+        hgPeakPulse 3.8s ease-in-out 3200ms infinite;
+    }
+
+    @keyframes hgPeakPop {
+      0% { opacity: 0; transform: scale(0.3); }
+      65% { opacity: 1; transform: scale(1.3); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes hgPeakPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+    }
+
+    .hg-bars .hg-peak-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      animation: hgPeakRing 3.8s ease-out 3200ms infinite;
+    }
+
+    @keyframes hgPeakRing {
+      0% { transform: scale(1); opacity: 0.55; }
+      50% { transform: scale(2.4); opacity: 0; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+
+    .hero-gain-sub {
+      font-size: clamp(0.72rem, 3.1vw, 0.82rem);
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: #8fa2b8;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .hero-proof-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-proof-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 207, 153, 0.72);
+      background: rgba(230, 207, 153, 0.16);
+      color: #f7e6b2;
+      font-family: inherit;
+      font-size: clamp(0.78rem, 3.25vw, 0.88rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      box-shadow: 0 0 0 1px rgba(230, 207, 153, 0.1), 0 4px 14px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .hero-proof-btn:hover {
+      background: rgba(230, 207, 153, 0.24);
+      border-color: rgba(247, 230, 178, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .hero-gain-note {
+      font-size: clamp(0.67rem, 2.7vw, 0.74rem);
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: #7c90a8;
+      text-align: center;
+      margin-top: -6px;
+    }
+
+    .sec-kicker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: nowrap;
+    }
+
+    .sec-kicker-row .sec-kicker,
+    #klia-proof .sec-kicker-row .sec-kicker {
+      display: inline-flex;
+      align-items: center;
+      height: 28px;
+      padding: 0 11px;
+      margin-bottom: 0;
+      line-height: 1;
+      white-space: nowrap;
+      box-sizing: border-box;
+    }
+
+    .klia-verify-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 28px;
+      padding: 0 11px;
+      line-height: 1;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 207, 153, 0.42);
+      background: rgba(230, 207, 153, 0.08);
+      color: #f5e0a0;
+      font-size: clamp(0.68rem, 2.85vw, 0.78rem);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      box-sizing: border-box;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    @media (max-width: 768px) {
+      .sec-kicker-row { margin-bottom: 12px; gap: 6px; }
+      #klia-proof .sec-kicker-row .sec-kicker { font-size: clamp(0.68rem, 2.85vw, 0.78rem); padding: 0 10px; height: 27px; margin-bottom: 0; }
+      .klia-verify-link { padding: 0 10px; height: 27px; margin-right: 0; }
+    }
+
+    .klia-verify-link:hover {
+      background: rgba(230, 207, 153, 0.16);
+      border-color: rgba(230, 207, 153, 0.65);
+    }
+
+    .acct-proof-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 207, 153, 0.42);
+      background: rgba(230, 207, 153, 0.08);
+      color: #f5e0a0;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .acct-proof-btn:hover {
+      background: rgba(230, 207, 153, 0.16);
+      border-color: rgba(230, 207, 153, 0.65);
+    }
+
+    .proof-modal-box {
+      width: 100%;
+      max-width: 720px;
+      background: #0d182b;
+      border: 1px solid rgba(230, 207, 153, 0.35);
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .proof-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .proof-modal-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #f5e0a0;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .proof-modal-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    .proof-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .proof-modal-zoom {
+      border: 1px solid rgba(230, 207, 153, 0.45);
+      background: rgba(230, 207, 153, 0.12);
+      color: #f5e0a0;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .proof-modal-close {
+      border: 1px solid var(--line);
+      background: #13223a;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .proof-modal-img-wrap {
+      max-height: 80vh;
+      overflow: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y pinch-zoom;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .proof-modal-img-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: pan-x pan-y pinch-zoom;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: zoom-in;
+      transition: width 0.16s ease;
+    }
+
+    .proof-modal-img-wrap.is-pinching img {
+      transition: none;
+    }
+
+    .proof-modal-img-wrap.is-zoomed img {
+      cursor: zoom-out;
+    }
+
+    .proof-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .proof-tab-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 207, 153, 0.34);
+      background: #14243d;
+      color: #c5d4e8;
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .proof-tab-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(197, 212, 232, 0.55);
+      background: transparent;
+      flex-shrink: 0;
+      transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .proof-tab-btn.is-active {
+      background: rgba(230, 207, 153, 0.14);
+      border-color: rgba(230, 207, 153, 0.62);
+      color: #e6cf99;
+      box-shadow: none;
+    }
+
+    .proof-tab-btn.is-active .proof-tab-dot {
+      border-color: #cbb279;
+      background: #cbb279;
+      box-shadow: 0 0 3px rgba(203, 178, 121, 0.35);
+    }
+
+    .proof-table-wrap {
+      display: none;
+      max-height: 72vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #091322;
+    }
+
+    .proof-table-wrap.is-active {
+      display: block;
+    }
+
+    .proof-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.74rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .proof-table thead th {
+      position: sticky;
+      top: 0;
+      background: #101e35;
+      color: #cbd8ea;
+      font-weight: 700;
+      padding: 9px 6px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .proof-table thead th:first-child {
+      text-align: left;
+      padding-left: 10px;
+    }
+
+    .proof-table thead th:last-child {
+      padding-right: 10px;
+    }
+
+    .proof-table tbody td {
+      padding: 7px 6px;
+      border-bottom: 1px solid rgba(30, 49, 77, 0.55);
+      color: var(--ink);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .proof-table tbody td:first-child {
+      text-align: left;
+      padding-left: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .proof-table tbody td:last-child {
+      padding-right: 10px;
+      color: #e86472;
+      font-weight: 700;
+    }
+
+    .proof-mom-up { color: #e86472; font-weight: 700; }
+    .proof-mom-dn { color: #3b82f6; font-weight: 700; }
+    .proof-mom-flat { color: var(--muted); }
+
+    .proof-table-note {
+      padding: 8px 10px;
+      font-size: 0.69rem;
+      color: var(--muted);
+      line-height: 1.45;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Card entrance motion stays active even when the device reports prefers-reduced-motion
+       (Android "애니메이션 줄이기/삭제" or Battery Saver) — the showcase card must always animate. */
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-glow {
+      background: linear-gradient(180deg, #169868, #117c54);
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top-color: rgba(190, 240, 218, 0.28);
+      border-radius: 14px;
+      padding: 15px 22px;
+      font-size: 1.02rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      text-shadow: none;
+      cursor: pointer;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 12px 26px rgba(2, 8, 16, 0.42);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-glow:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Hero Visual Gauge Card */
+    .hero-visual {
+      position: relative;
+      background: #111c2e;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 18px 40px rgba(0, 0, 0, 0.32);
+      overflow: hidden;
+    }
+
+    .hero-visual::before { content: none; display: none; }
+
+    .hv-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #9fb2c8;
+      margin-bottom: 12px;
+    }
+
+    .hv-tag {
+      background: rgba(52, 183, 130, 0.12);
+      border: 1px solid rgba(52, 183, 130, 0.26);
+      color: #8be0bc;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .hv-gauge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .hv-ring-track { stroke: rgba(255, 255, 255, 0.10); }
+
+    /* 112px SVG box with negative margin so it keeps the old 88px layout footprint */
+    .hv-gauge {
+      flex: none;
+      margin: -12px;
+      overflow: visible;
+    }
+
+    .hv-numbers .big {
+      font-size: 2.15rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      background: none;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+      color: #86d9b9;
+      -webkit-text-fill-color: #86d9b9;
+      filter: none;
+      text-shadow: none;
+    }
+
+    .hv-numbers .desc {
+      font-size: 0.8rem;
+      color: #a9bdd4;
+      margin-top: 4px;
+    }
+
+    .hv-mini-bars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hv-mini {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      border-radius: 12px;
+      padding: 11px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .hv-mini-k {
+      font-size: clamp(0.68rem, 2.6vw, 0.75rem);
+      color: #93a6bd;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hv-mini-v {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #f4f7f6;
+      line-height: 1.1;
+    }
+
+    /* Section Header */
+    section {
+      padding: 34px 0 6px;
+    }
+
+    .sec-head {
+      margin-bottom: 16px;
+    }
+
+    .sec-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .sec-title {
+      font-size: clamp(1.3rem, 3.2vw, 1.75rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      margin-bottom: 5px;
+    }
+
+    .sec-sub {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    /* S&P 500 Interactive Chart */
+    .chart-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .chart-stat-val {
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .chart-stat-sub {
+      font-size: 0.84rem;
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    svg.chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .milestone-chips {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--ink);
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 0;
+      height: 100%;
+    }
+
+    .chip.active {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    .chip-yr {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+
+    .chip-tt {
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--ink);
+      margin: 2px 0;
+    }
+
+    .chip-ds {
+      font-size: 0.76rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* Visual Comparison: Idle vs Managed */
+    .vs-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .leg {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .leg-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* KB Life Infographic Bars */
+    .kb-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .kb-bar-card {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .kb-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .kb-bar-date {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .kb-bar-val {
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .track {
+      height: 12px;
+      background: var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3a6b6e, #66a395);
+    }
+
+    .fill.peak {
+      background: linear-gradient(90deg, #0b7a53, #1cb37d);
+    }
+
+    /* 3-Step Visual Process */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      position: relative;
+    }
+
+    .flow-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 18px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .flow-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .flow-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .flow-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--emerald);
+      display: grid;
+      place-items: center;
+    }
+
+    .flow-step-badge {
+      flex-shrink: 0;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .flow-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .flow-card p {
+      font-size: 0.855rem;
+      line-height: 1.58;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .flow-tag {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 2px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .flow-tag-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    /* One-Glance Comparison — private-banking comparison sheet */
+    #compare {
+      background: linear-gradient(180deg, #08101d 0%, #0a1526 100%);
+      color: #eef4fc;
+      --c-ink: #eef4fc;
+      --c-title: #f4f7fb;
+      --c-muted: #96a8c0;
+      --c-soft: #71849e;
+      --c-line: #1e314d;
+      --c-line-2: #172740;
+      --c-card: #0d182b;
+      --c-slate-bg: #0a1220;
+      --c-loss: #3b82f6;
+      --c-loss-bar: #3b82f6;
+      --c-loss-track: #182840;
+      --c-keep: #334866;
+      --c-emerald: #5ec79d;
+      --c-emerald-line: rgba(94, 199, 157, 0.36);
+      --c-emerald-bg: #0c1f2c;
+      --c-emerald-track: #163637;
+      --c-tag-bg: #0a1220;
+      --c-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 18px 38px -26px rgba(0, 0, 0, 0.72);
+    }
+
+    #compare .cmp-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-bottom: clamp(11px, 1.7svh, 15px);
+    }
+
+    #compare .sec-head { margin-bottom: 0; }
+
+    #compare .sec-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+      color: var(--c-emerald);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    #compare .sec-kicker::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--c-emerald);
+      opacity: 0.8;
+    }
+
+    #compare .sec-title {
+      color: var(--c-title);
+      font-size: clamp(1.34rem, 4.6vw, 1.72rem);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.035em;
+      margin-bottom: 0;
+    }
+
+    #compare .cmp-vs-word {
+      font-size: 0.82em;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--c-soft);
+      padding: 0 1px;
+    }
+
+    #compare .cmp-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      margin-bottom: 0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.5;
+      color: var(--c-muted);
+    }
+
+    #compare .cmp-leg { display: inline-flex; align-items: center; gap: 6px; }
+    #compare .cmp-dot { width: 7px; height: 7px; border-radius: 2px; background: currentColor; flex-shrink: 0; }
+    #compare .cmp-leg--bad .cmp-dot { background: var(--c-loss-bar); }
+    #compare .cmp-leg--good .cmp-dot { background: var(--c-emerald); }
+
+    #compare .cmp-list { display: flex; flex-direction: column; gap: clamp(9px, 1.5svh, 13px); }
+
+    #compare .cmp-row {
+      background: var(--c-card);
+      border: 1px solid var(--c-line);
+      border-radius: 16px;
+      padding: clamp(12px, 2svh, 18px);
+      box-shadow: var(--c-shadow);
+    }
+
+    #compare .cmp-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: clamp(9px, 1.4svh, 12px);
+    }
+
+    #compare .cmp-ico {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--c-slate-bg);
+      border: 1px solid var(--c-line-2);
+      color: var(--c-muted);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    #compare .cmp-head h3 {
+      color: var(--c-title);
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+    }
+
+    #compare .cmp-head-tag {
+      margin-left: auto;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--c-line-2);
+      background: var(--c-tag-bg);
+      color: var(--c-muted);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    #compare .cmp-duel {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr);
+      align-items: stretch;
+      gap: 0;
+    }
+
+    #compare .cmp-duel::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 4px;
+      bottom: 4px;
+      width: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, transparent 0%, var(--c-line) 18%, var(--c-line) 82%, transparent 100%);
+    }
+
+    #compare .cmp-vs {
+      position: relative;
+      z-index: 1;
+      align-self: center;
+      justify-self: center;
+      width: 22px;
+      padding: 3px 0;
+      background: var(--c-card);
+      color: var(--c-soft);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      text-transform: lowercase;
+      text-align: center;
+    }
+
+    #compare .cmp-side {
+      min-width: 0;
+      border-radius: 12px;
+      padding: clamp(10px, 1.5svh, 14px);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    #compare .cmp-side--bad {
+      background: var(--c-slate-bg);
+      border: 1px solid var(--c-line-2);
+    }
+
+    #compare .cmp-side--good {
+      background: var(--c-emerald-bg);
+      border: 1px solid var(--c-emerald-line);
+      /* Chromium floors border-width to whole CSS px; the 0.5px inset brings the hairline to 1.5px */
+      box-shadow: inset 0 0 0 0.5px var(--c-emerald-line);
+    }
+
+    #compare .cmp-label {
+      color: var(--c-muted);
+      font-size: 0.73rem;
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+    }
+
+    #compare .cmp-side--good .cmp-label { color: var(--c-emerald); }
+
+    #compare .cmp-label-sub {
+      font-weight: 500;
+      color: var(--c-soft);
+      opacity: 1;
+    }
+
+    #compare .cmp-side--good .cmp-label-sub {
+      color: var(--c-emerald);
+      opacity: 0.72;
+    }
+
+    #compare .cmp-value {
+      color: var(--c-ink);
+      font-size: 1.06rem;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.035em;
+      white-space: nowrap;
+    }
+
+    #compare .cmp-value--loss { color: var(--c-loss); }
+
+    #compare .cmp-dir { display: inline-block; margin-left: 3px; font-size: 0.6em; vertical-align: 0.12em; }
+    #compare .cmp-side--bad .cmp-dir { color: var(--c-loss); opacity: 0.82; }
+    #compare .cmp-side--good .cmp-dir { color: var(--c-emerald); }
+
+    #compare .cmp-bar {
+      display: flex;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--c-loss-track);
+      overflow: hidden;
+      margin-top: 7px;
+    }
+
+    #compare .cmp-side--good .cmp-bar { background: var(--c-emerald-track); }
+    #compare .cmp-bar i { display: block; height: 100%; }
+    #compare .b-loss { background: var(--c-loss-bar); }
+    #compare .b-gap { background: transparent; }
+    #compare .b-keep { background: var(--c-keep); }
+    #compare .b-tax { background: var(--c-loss); }
+    #compare .b-gain { background: var(--c-emerald); }
+
+    #compare .cmp-note {
+      margin-top: clamp(10px, 1.6svh, 14px);
+      padding-top: 10px;
+      border-top: 1px solid var(--c-line);
+      color: var(--c-muted);
+      font-size: 0.68rem;
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+    }
+
+    /* Inflation row: crisp editorial split numerals */
+    #compare .cmp-row--infl .cmp-side { gap: 0; }
+    #compare .cmp-row--infl .cmp-label { font-size: 0.74rem; }
+
+    #compare .cmp-flow {
+      display: flex;
+      align-items: baseline;
+      gap: clamp(3px, 1vw, 6px);
+      margin-top: 8px;
+      white-space: nowrap;
+      line-height: 1.12;
+    }
+
+    #compare .cmp-from,
+    #compare .cmp-big {
+      color: var(--c-ink);
+      font-size: clamp(16.5px, 4.65vw, 21px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+    }
+
+    #compare .cmp-from { font-weight: 700; }
+
+    #compare .cmp-arrow {
+      color: var(--c-soft);
+      font-size: clamp(11px, 3vw, 14px);
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    #compare .cmp-delta {
+      margin-top: 5px;
+      margin-bottom: 11px;
+      color: var(--c-loss);
+      font-size: 0.93rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    #compare .cmp-side--good .cmp-delta { color: var(--c-emerald); }
+    #compare .cmp-row--infl .cmp-bar { margin-top: auto; }
+
+    /* Non-inflation rows: give the bars a touch more air */
+    #compare .cmp-row:not(.cmp-row--infl) .cmp-bar { margin-top: 9px; }
+
+    /* Final CTA — large, substantial card filling the last screen */
+    .snap-cta .wrap {
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .cta-banner {
+      width: 100%;
+      background: linear-gradient(155deg, #0d182b 0%, #091220 55%, #0a1728 100%);
+      color: #ffffff;
+      border: 1px solid rgba(230, 207, 153, 0.24);
+      border-radius: 28px;
+      padding: clamp(52px, 9svh, 84px) clamp(24px, 5vw, 48px);
+      text-align: center;
+      box-shadow: 0 22px 54px rgba(11, 28, 52, 0.22);
+    }
+
+    .cta-eyebrow {
+      display: inline-block;
+      background: rgba(94, 199, 157, 0.08);
+      border: 1px solid rgba(94, 199, 157, 0.28);
+      color: #8be0bc;
+      font-size: clamp(0.84rem, 3.2vw, 0.98rem);
+      font-weight: 800;
+      letter-spacing: 0.005em;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: clamp(14px, 2svh, 20px);
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.65rem, 6.2vw, 2.5rem);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin-bottom: clamp(12px, 1.8svh, 18px);
+      color: #f4f7fb;
+    }
+
+    .cta-banner h2 .hl {
+      background: none;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+      color: #e6cf99;
+      -webkit-text-fill-color: #e6cf99;
+      text-shadow: none;
+    }
+
+    .cta-banner p {
+      color: #cfe3ee;
+      font-size: clamp(0.98rem, 3.8vw, 1.15rem);
+      line-height: 1.55;
+      max-width: 560px;
+      margin: 0 auto clamp(22px, 3svh, 30px);
+    }
+
+    .cta-big-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0e9f6e;
+      color: #ffffff;
+      text-decoration: none;
+      border: none;
+      border-radius: 16px;
+      padding: 14px 20px;
+      min-height: 58px;
+      font-size: clamp(0.94rem, 3.8vw, 1.08rem);
+      font-weight: 900;
+      white-space: nowrap;
+      cursor: pointer;
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto;
+      box-shadow: 0 10px 26px rgba(14, 159, 110, 0.28);
+    }
+
+    .cta-foot {
+      font-size: clamp(0.8rem, 2.9vw, 0.9rem);
+      color: #a8c7d4;
+      margin-top: clamp(12px, 1.8svh, 16px);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 14, 26, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .modal-box h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; }
+    .modal-box p { font-size: 0.87rem; color: var(--muted); margin-bottom: 14px; }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+    .btn-ghost {
+      background: var(--surface-2); color: var(--ink); border: 1px solid var(--line);
+      padding: 9px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-send {
+      background: var(--emerald); color: #ffffff; border: none;
+      padding: 9px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 800; text-decoration: none;
+    }
+
+    footer {
+      padding: 24px 0 10px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Full-page scroll snap: 한 화면씩 멈추는 스크롤 */
+    .snap-screen {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      min-height: calc(100vh - var(--nav-h));
+      min-height: calc(100svh - var(--nav-h));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Hero fills the first screen under the 64px sticky nav (nav replaces the old inline hero-nav) */
+    .hero.snap-screen {
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: calc(var(--nav-h) + clamp(10px, 2.2svh, 26px)) 0 clamp(10px, 2.2svh, 26px);
+      overflow: clip;
+    }
+
+    section.snap-screen {
+      padding: clamp(28px, 5svh, 56px) 0;
+    }
+
+    section.snap-screen > .wrap {
+      width: 100%;
+    }
+
+    /* 마지막 화면: 하단 CTA + 유의사항(푸터)을 한 화면으로 묶음 */
+    .snap-cta {
+      padding: 0;
+    }
+
+    .snap-cta > #consult {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(28px, 5svh, 56px) 0 14px;
+    }
+
+    .snap-cta footer {
+      padding: 12px 0 calc(34px + env(safe-area-inset-bottom));
+    }
+
+    /* ============================================================
+       Homepage expansion — sticky nav · FAQ · Footer
+       ============================================================ */
+
+    /* --- Sticky Top Navigation --- */
+    .site-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 70;
+      height: var(--nav-h);
+      background: rgba(244, 247, 251, 0.98);
+      border-bottom: 1px solid #18293c;
+      box-shadow: 0 6px 20px rgba(4, 10, 20, 0.14);
+      color: #18293c;
+      transition: background 0.26s ease;
+    }
+
+    .site-nav.menu-open { background: #f4f7fb; }
+
+    .site-nav-inner {
+      max-width: 1120px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .site-brand {
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+      color: #ffffff;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .site-brand-svg {
+      display: block;
+      height: 34px;
+      width: auto;
+    }
+
+    .site-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: auto;
+      margin-right: 10px;
+    }
+
+    .site-nav-links a {
+      position: relative;
+      padding: 8px 13px;
+      border-radius: 9px;
+      color: #3e5166;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    .site-nav-links a:hover { color: #18293c; background: rgba(24, 41, 60, 0.06); }
+    .site-nav-links a.active { color: #18293c; }
+
+    .site-nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 13px; right: 13px; bottom: 1px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--emerald-bright), var(--gold));
+    }
+
+    .site-nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .site-nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #169868, #117c54);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top-color: rgba(190, 240, 218, 0.28);
+      white-space: nowrap;
+      text-shadow: none;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 4px 12px rgba(2, 8, 16, 0.36);
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .site-nav-cta:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 5px 14px rgba(2, 8, 16, 0.40);
+    }
+
+    .site-nav-burger {
+      display: none;
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(24, 41, 60, 0.16);
+      background: rgba(24, 41, 60, 0.05);
+      cursor: pointer;
+      padding: 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .site-nav-burger span {
+      display: block;
+      width: 16px; height: 2px;
+      border-radius: 2px;
+      background: #18293c;
+      transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .site-nav.menu-open .site-nav-burger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .site-nav.menu-open .site-nav-burger span:nth-child(2) { opacity: 0; }
+    .site-nav.menu-open .site-nav-burger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* Slide-down drawer (mobile) */
+    .nav-drawer {
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      background: #07111f;
+      border-bottom: 0 solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 26px 48px rgba(0, 0, 0, 0.38);
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: max-height 0.42s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.26s ease, visibility 0s linear 0.42s;
+    }
+
+    .site-nav.menu-open .nav-drawer {
+      max-height: 600px;
+      opacity: 1;
+      visibility: visible;
+      border-bottom-width: 1px;
+      transition: max-height 0.42s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.26s ease, visibility 0s linear 0s;
+    }
+
+    .nav-drawer-inner {
+      padding: 8px 20px calc(18px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-drawer a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      color: #e7f0fb;
+      text-decoration: none;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      transform: translateY(-6px);
+      opacity: 0;
+      transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.28s ease, color 0.16s ease;
+    }
+
+    .nav-drawer a:last-child { border-bottom: none; }
+
+    .site-nav.menu-open .nav-drawer a { transform: translateY(0); opacity: 1; }
+    .site-nav.menu-open .nav-drawer a:nth-child(1) { transition-delay: 0.04s; }
+    .site-nav.menu-open .nav-drawer a:nth-child(2) { transition-delay: 0.08s; }
+    .site-nav.menu-open .nav-drawer a:nth-child(3) { transition-delay: 0.12s; }
+    .site-nav.menu-open .nav-drawer a:nth-child(4) { transition-delay: 0.16s; }
+    .site-nav.menu-open .nav-drawer a:nth-child(5) { transition-delay: 0.2s; }
+    .site-nav.menu-open .nav-drawer a:nth-child(6) { transition-delay: 0.24s; }
+    .site-nav.menu-open .nav-drawer a:nth-child(7) { transition-delay: 0.28s; }
+
+    .nav-drawer .nd-idx {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #6f8fb0;
+    }
+
+    .nav-drawer a.active { color: #7bf5cf; }
+    .nav-drawer a.active .nd-idx { color: var(--emerald-bright); }
+
+    .nav-drawer a.nav-drawer-cta {
+      margin-top: 12px;
+      padding: 14px 16px;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #19d39a, #0ba376);
+      color: #04231a;
+      font-weight: 900;
+      box-shadow: 0 10px 24px rgba(25, 211, 154, 0.3);
+    }
+
+    .nav-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background: rgba(4, 10, 20, 0.5);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0s linear 0.28s;
+    }
+
+    .nav-scrim.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.28s ease, visibility 0s linear 0s;
+    }
+
+    /* --- FAQ Accordion --- */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(11, 28, 52, 0.045);
+      overflow: hidden;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .faq-item.is-open {
+      border-color: rgba(11, 163, 118, 0.55);
+      box-shadow: 0 12px 28px rgba(11, 28, 52, 0.09);
+    }
+
+    .faq-q {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 14px 15px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      color: var(--ink);
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .faq-num {
+      flex-shrink: 0;
+      width: 30px; height: 26px;
+      border-radius: 8px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .faq-item.is-open .faq-num {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: var(--good-line);
+    }
+
+    .faq-q-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.94rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.4;
+    }
+
+    .faq-chev {
+      flex-shrink: 0;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface-2);
+      color: var(--muted);
+      transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), background 0.22s ease, color 0.22s ease;
+    }
+
+    .faq-item.is-open .faq-chev {
+      transform: rotate(180deg);
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    .faq-a {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.34s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .faq-item.is-open .faq-a { grid-template-rows: 1fr; }
+
+    .faq-a-inner {
+      min-height: 0;
+      overflow: hidden;
+      visibility: hidden;
+      transition: visibility 0s linear 0.34s;
+    }
+
+    .faq-item.is-open .faq-a-inner {
+      visibility: visible;
+      transition: visibility 0s linear 0s;
+    }
+
+    .faq-a-body {
+      padding: 0 16px 15px 56px;
+      font-size: 0.85rem;
+      line-height: 1.68;
+      letter-spacing: -0.015em;
+      color: var(--muted);
+    }
+
+    .faq-a-body strong { color: var(--ink); font-weight: 800; }
+
+    .faq-a-body .faq-hl { color: var(--emerald); font-weight: 800; }
+
+    .site-footer .footer-legal {
+      font-size: 0.73rem;
+      line-height: 1.62;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+
+    .site-footer .footer-divider {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 12px 0;
+    }
+
+    .site-footer .footer-entity {
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+      color: #c2d0e0;
+      margin: 0;
+    }
+
+    /* --- Homepage responsive --- */
+    @media (min-width: 769px) {
+      .nav-drawer { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .site-nav-links { display: none; }
+      .site-nav-burger { display: inline-flex; }
+      .site-nav-inner { padding: 0 14px; gap: 8px; }
+      .site-brand-svg { height: 30px; }
+      .site-nav-cta { padding: 6px 12px; font-size: 0.78rem; }
+      .site-nav-actions { margin-left: auto; }
+    }
+
+    /* Desktop short viewports: keep dense sections on one screen under the 64px nav */
+    @media (min-width: 769px) and (max-height: 950px) {
+      #klia-proof.snap-screen,
+      #sp500.snap-screen { padding-top: 14px; padding-bottom: 14px; }
+      #klia-proof .kb-bars { gap: 6px; }
+      #klia-proof .kb-bar-card { padding: 8px 12px; }
+      #klia-proof .kb-bar-top { margin-bottom: 4px; line-height: 1.25; }
+      #klia-proof .track { height: 8px; }
+    }
+
+    @media (max-width: 400px) {
+      .site-brand-svg { height: 28px; }
+      .site-nav-cta { padding: 6px 10px; font-size: 0.76rem; }
+      .site-nav-burger { width: 34px; height: 34px; }
+      section.snap-screen { padding-top: 20px; padding-bottom: 20px; }
+      #faq.snap-screen { padding-top: 14px; padding-bottom: 14px; }
+      .faq-q { padding: 13px 13px; gap: 9px; }
+      .faq-a-body { padding: 0 14px 14px 14px; }
+    }
+
+    @media (max-width: 740px) {
+      /* Final CTA: let the enlarged card use nearly the full phone width */
+      .snap-cta .wrap { padding-left: 12px; padding-right: 12px; }
+
+      .hero-grid,
+      .vs-grid,
+      .flow-grid,
+      .milestone-chips {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-cta-row .btn-glow {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    /* Short phones (e.g. 360x640, 320x568): keep the enlarged final CTA + disclaimer inside 100svh */
+    @media (max-width: 740px) and (max-height: 680px) {
+      .snap-cta > #consult { padding-top: 14px; }
+      .cta-banner { padding: clamp(26px, 5.6svh, 42px) 22px; border-radius: 24px; }
+      .cta-eyebrow { font-size: 0.8rem; padding: 4px 13px; margin-bottom: 10px; }
+      .cta-banner h2 { font-size: clamp(1.32rem, 6vw, 1.65rem); margin-bottom: 8px; }
+      .cta-banner p { font-size: 0.94rem; margin-bottom: 16px; }
+      .cta-big-btn { min-height: 52px; font-size: 1.04rem; }
+      .cta-foot { font-size: 0.78rem; margin-top: 10px; }
+    }
+
+    /* Short mobile screens (e.g. 360x740): keep the whole hero inside 100svh with the larger gain bars */
+    @media (max-width: 740px) and (max-height: 780px) {
+      .hero.snap-screen {
+        padding: calc(var(--nav-h) + 2px) 0 4px;
+      }
+      .hero-eyebrow { margin-bottom: 4px; }
+      .hero h1 { margin-bottom: 4px; }
+      .hero-grid { gap: 8px; }
+      .hero-gain {
+        padding: 14px 16px;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .hero-gain-bars { max-width: 260px; }
+    }
+
+    /* Compact-but-not-tiny phones (781–799px tall): same idea with a touch more air */
+    @media (max-width: 740px) and (min-height: 781px) and (max-height: 799px) {
+      .hero.snap-screen { padding: calc(var(--nav-h) + 2px) 0 4px; }
+      .hero-eyebrow { margin-bottom: 4px; }
+      .hero h1 { margin-bottom: 8px; }
+      .hero-grid { gap: 10px; }
+      .hero-gain { padding: 16px 16px; gap: 10px; margin-bottom: 8px; }
+      .hero-gain-bars { max-width: 300px; }
+    }
+
+    /* Medium phones (e.g. 375x812): trim outer hero spacing only, keeping the card's generous padding and the larger bars */
+    @media (max-width: 740px) and (min-height: 800px) and (max-height: 890px) {
+      .hero.snap-screen { padding: calc(var(--nav-h) + 4px) 0 4px; }
+      .hero-eyebrow { margin-bottom: 2px; }
+      .hero h1 { margin-bottom: 6px; }
+      .hero-grid { gap: 10px; }
+      .hero-gain {
+        padding: clamp(14px, 2.8svh, 30px) 18px;
+        gap: clamp(10px, 1.8svh, 18px);
+        margin-bottom: 8px;
+      }
+    }
+
+    /* Wide single-column (500–740px wide, 800–890px tall): cap the bars and tighten the card so the taller 300x108 SVG still fits 100svh */
+    @media (max-width: 740px) and (min-width: 500px) and (min-height: 800px) and (max-height: 890px) {
+      .hero-eyebrow { margin-bottom: 2px; }
+      .hero h1 { margin-bottom: 6px; }
+      .hero-grid { gap: 8px; }
+      .hero-gain { padding: 20px 18px; gap: 12px; }
+      .hero-gain-bars { max-width: 286px; }
+    }
+
+    /* Mobile scroll-snap fit: compact #klia-proof & #performance so every section fits one screen (100svh - 64px) */
+    @media (max-width: 768px) {
+      section.snap-screen { padding-top: 12px; padding-bottom: 12px; }
+      #faq.snap-screen { padding-top: 12px; padding-bottom: 12px; }
+
+      #klia-proof .sec-head,
+      #performance .sec-head { margin-bottom: 8px; }
+      #klia-proof .sec-kicker,
+      #performance .sec-kicker { margin-bottom: 5px; }
+      #klia-proof .sec-title,
+      #performance .sec-title { font-size: clamp(1.12rem, 4.8vw, 1.35rem); line-height: 1.28; margin-bottom: 4px; }
+      #klia-proof .sec-sub,
+      #performance .sec-sub { font-size: 0.84rem; line-height: 1.42; }
+
+      #klia-proof .card,
+      #performance .card { padding: 12px; border-radius: 16px; }
+
+      #klia-proof .kb-bars,
+      #performance .kb-bars { gap: 6px; }
+      #klia-proof .kb-bar-card,
+      #performance .kb-bar-card { padding: 8px 10px; border-radius: 10px; }
+      #klia-proof .kb-bar-top,
+      #performance .kb-bar-top { margin-bottom: 4px; line-height: 1.25; }
+      #klia-proof .kb-bar-date,
+      #performance .kb-bar-date { font-size: 0.78rem; }
+      #klia-proof .kb-bar-val,
+      #performance .kb-bar-val { font-size: 0.95rem; }
+      #klia-proof .track,
+      #performance .track { height: 8px; }
+
+      #performance .vs-grid { gap: 8px; }
+      #performance .legend-row { margin-bottom: 6px; font-size: 0.76rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+    <div class="site-nav-inner">
+      <a class="site-brand" href="#top" aria-label="SIMWON ASSET MANAGEMENT 홈으로">
+        <svg class="site-brand-svg" viewBox="106 141 1206 285" role="img" aria-label="SIMWON ASSET MANAGEMENT">
+          <path transform="matrix(1,0,0,-1,448.9963,387.35005)" d="M0 0 5.711 15.906 11.426 0ZM.84 27.946-16.856-17.697H-6.328L-3.136-8.848H14.564L17.755-17.697H29.122L11.426 27.946Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,515.1909,377.8869)" d="M0 0C-8.905 1.851-12.431 3.027-12.431 6.443-12.431 9.188-9.802 11.089-5.041 11.089-.167 11.089 2.799 8.684 3.416 4.707H13.944C13.44 13.387 5.826 19.605-4.37 19.605-14.672 19.605-22.849 14.673-22.849 6.443-22.849-2.126-17.474-6.215-7.561-8.062 .558-9.574 3.638-11.032 3.638-14.673 3.638-17.639 .558-19.712-3.583-19.712-9.409-19.712-13.218-16.8-13.779-12.433H-24.25C-23.804-22.178-15.571-28.281-4.313-28.281 5.879-28.281 14.113-22.961 14.113-14.223 14.113-7.39 10.528-2.183 0 0" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,568.6135,377.8869)" d="M0 0C-8.905 1.851-12.433 3.027-12.433 6.443-12.433 9.188-9.802 11.089-5.043 11.089-.167 11.089 2.799 8.684 3.416 4.707H13.944C13.44 13.387 5.826 19.605-4.37 19.605-14.672 19.605-22.849 14.673-22.849 6.443-22.849-2.126-17.474-6.215-7.561-8.062 .558-9.574 3.638-11.032 3.638-14.673 3.638-17.639 .558-19.712-3.585-19.712-9.409-19.712-13.219-16.8-13.78-12.433H-24.25C-23.804-22.178-15.571-28.281-4.313-28.281 5.879-28.281 14.111-22.961 14.111-14.223 14.111-7.39 10.528-2.183 0 0" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,610.1106,386.39903)" d="M0 0H21.785V8.848H0V18.147H23.747V26.995H-10.196V-18.648H24.25V-9.799H0Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,649.8094,368.42033)" d="M0 0H14.846V-36.626H25.038V0H39.879V9.016H0Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,757.1119,384.9413)" d="M0 0-15.739 25.537H-23.861V-20.105H-13.665V4.928L-3.081-12.6H3.081L13.665 4.928V-20.105H23.858V25.537H15.734Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,813.6136,387.35005)" d="M0 0 5.711 15.906 11.426 0ZM.84 27.946-16.856-17.697H-6.328L-3.137-8.848H14.562L17.755-17.697H29.122L11.426 27.946Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,889.8318,386.84614)" d="M0 0-22.796 27.442H-31.308V-18.2H-21.113V9.799L1.68-17.643H10.192V28.003H0Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,932.6698,387.35005)" d="M0 0 5.711 15.906 11.425 0ZM.84 27.946-16.856-17.697H-6.33L-3.139-8.848H14.564L17.755-17.697H29.121L11.425 27.946Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,997.131,388.13603)" d="M0 0H13.944C12.877-4.478 7.951-8.848 .84-8.848-7.452-8.848-13.613-2.63-13.613 5.939-13.613 14.452-7.452 20.555 .84 20.555 6.382 20.555 10.695 17.979 12.599 14.62H23.799C21.169 23.189 12.543 29.908 .613 29.908-13.445 29.908-23.806 19.773-23.806 5.939-23.806-7.894-13.445-18.032 .613-18.032 14.447-18.032 24.808-7.894 24.808 5.939V8.627H0Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,1049.3766,386.39903)" d="M0 0H21.785V8.848H0V18.147H23.747V26.995H-10.196V-18.648H24.25V-9.799H0Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,1115.5144,384.9413)" d="M0 0-15.738 25.537H-23.861V-20.105H-13.665V4.928L-3.081-12.6H3.081L13.665 4.928V-20.105H23.858V25.537H15.734Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,1168.8235,386.39903)" d="M0 0H21.785V8.848H0V18.147H23.747V26.995H-10.196V-18.648H24.253V-9.799H0Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,1242.41,386.84614)" d="M0 0-22.794 27.442H-31.31V-18.2H-21.114V9.799L1.68-17.643H10.192V28.003H0Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,1269.2836,368.42033)" d="M0 0H14.846V-36.626H25.038V0H39.877V9.016H0Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,508.989,239.50223)" d="M0 0C-28.221 5.855-39.402 9.582-39.402 20.408-39.402 29.105-31.06 35.138-15.974 35.138-.533 35.138 8.874 27.506 10.825 14.908H44.19C42.595 42.417 18.457 62.115-13.844 62.115-46.501 62.115-72.411 46.496-72.411 20.408-72.411-6.743-55.375-19.7-23.961-25.559 1.772-30.348 11.535-34.963 11.535-46.499 11.535-55.907 1.772-62.473-11.36-62.473-29.816-62.473-41.885-53.243-43.662-39.401H-76.849C-75.427-70.282-49.34-89.627-13.669-89.627 18.633-89.627 44.722-72.765 44.722-45.078 44.722-23.427 33.364-6.921 0 0" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,0,566.929)" d="M572.691 241.349H604.99V385.992H572.691Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,706.1442,261.86363)" d="M0 0-49.868 80.927H-75.605V-63.716H-43.303V15.618L-9.761-39.934H9.763L43.305 15.618V-63.716H75.604V80.927H49.87Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,796.9973,180.93683)" d="M0 0 41.706-144.643H74.363L100.275-53.95 126.186-144.643H158.839L200.546 0H167.537L142.515-94.239 117.843 0H84.301L59.453-94.595 34.608 0Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,1080.4105,283.46464)" d="M0 0C-16.733 0-30.295 13.564-30.295 30.295-30.295 47.027-16.733 60.59 0 60.59 16.73 60.59 30.295 47.027 30.295 30.295 30.295 13.564 16.73 0 0 0M0 106.255C-44.9 106.255-78.091 74.133-78.091 30.295-78.091-13.54-44.9-45.665 0-45.665 44.901-45.665 78.088-13.54 78.088 30.295 78.088 74.133 44.901 106.255 0 106.255" fill="#158089"/>
+          <path transform="matrix(1,0,0,-1,1276.8589,179.16062)" d="M0 0V-88.739L-72.234-1.776H-99.205V-146.419H-66.906V-57.68L5.325-144.643H32.302V0Z" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,254.6705,296.027)" d="M0 0C9.56 9.845 19.006 19.801 28.694 29.518 37.679 38.529 47.804 45.604 60.824 47.686 70.971 49.308 79.983 47.666 87.134 43.334 74.175 82.682 37.095 111.175-6.536 111.175-60.91 111.175-105.148 66.938-105.148 12.563-105.148 11.84-105.109 11.127-105.092 10.408-102.257-4.057-89.631-10.473-74.783-3.365-68.265-.245-62.374 4.662-57.021 9.634-49.714 16.418-43.407 24.263-36.32 31.3-20.107 47.402-3.818 50.878 18.859 43.042 17.171 42.711 15.749 42.204 14.744 41.977 3.47 39.426-5.271 33.335-13.242 25.125-22.802 15.281-32.248 5.324-41.938-4.393-50.922-13.403-61.047-20.478-74.068-22.56-84.113-24.166-93.045-22.572-100.16-18.338-87.163-57.618-50.118-86.049-6.536-86.049 47.84-86.049 92.076-41.812 92.076 12.563 92.076 12.855 92.056 13.143 92.055 13.435 89.725 28.789 76.816 35.803 61.541 28.49 55.023 25.37 49.132 20.464 43.777 15.492 36.471 8.707 30.163 .862 23.078-6.175 6.863-22.276-9.424-25.753-32.103-17.917-30.413-17.586-28.993-17.079-27.986-16.851-16.714-14.301-7.973-8.21 0 0" fill="#18293c"/>
+          <path transform="matrix(1,0,0,-1,248.1346,394.20375)" d="M0 0C-61.063 0-110.74 49.677-110.74 110.74-110.74 171.802-61.063 221.479 0 221.479 61.063 221.479 110.74 171.802 110.74 110.74 110.74 49.677 61.063 0 0 0M0 250.712C-77.305 250.712-139.973 188.044-139.973 110.74-139.973 33.435-77.305-29.233 0-29.233 77.305-29.233 139.973 33.435 139.973 110.74 139.973 188.044 77.305 250.712 0 250.712" fill="#18293c"/>
+        </svg>
+      </a>
+
+      <div class="site-nav-links">
+        <a href="#compare">자산 방어</a>
+        <a href="#klia-proof">실적·공시</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="site-nav-actions">
+        <a href="#consult" class="site-nav-cta">상담 신청</a>
+        <button type="button" class="site-nav-burger" id="navToggle" aria-label="메뉴 열기" aria-controls="navDrawer" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-drawer" id="navDrawer">
+      <div class="nav-drawer-inner">
+        <a href="#top"><span>홈</span><span class="nd-idx mono" aria-hidden="true">01</span></a>
+        <a href="#compare"><span>현금 유지 vs 자산 방어</span><span class="nd-idx mono" aria-hidden="true">02</span></a>
+        <a href="#sp500"><span>S&amp;P 500 &amp; 공시 수익률</span><span class="nd-idx mono" aria-hidden="true">03</span></a>
+        <a href="#process"><span>관리 프로세스</span><span class="nd-idx mono" aria-hidden="true">04</span></a>
+        <a href="#faq"><span>자주 묻는 질문</span><span class="nd-idx mono" aria-hidden="true">05</span></a>
+        <a href="#consult" class="nav-drawer-cta"><span>상담 신청</span><span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-scrim" id="navScrim" aria-hidden="true"></div>
+
+  <header class="hero snap-screen" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">미국주식 장기 적립 연금</div>
+          <h1>
+            <span class="hero-main">10억을 만든 <span class="hero-em">연금의 공통점</span></span>
+            <span class="hero-sub" style="font-size:clamp(0.95rem, 3.6vw, 1.15rem); line-height:1.5;">매달 작은 금액을 미국에 적립한 뒤,<br/>조급함을 내려놓은 시간이 만들었습니다.</span>
+          </h1>
+          <div class="hero-gain" role="group" aria-label="꾸준한 적립에서 장기 보유로 이어지는 10억+ 자산 개념">
+            <div class="hero-gain-top">
+              <span class="hero-gain-label">시간이 쌓아 올린 자산</span>
+              <span class="hero-gain-pill mono">장기 유지 구조</span>
+            </div>
+            <div class="hero-gain-flow mono" style="font-size:clamp(1.22rem, 5.2vw, 1.95rem); gap:0.22em;">
+              <span class="hg-from">꾸준한 적립</span>
+              <span class="hg-arrow">→</span>
+              <span class="hg-from" style="opacity:0.78;">장기 보유</span>
+              <span class="hg-arrow">→</span>
+              <span class="hg-to" style="color:var(--gold);">10억+</span>
+            </div>
+            <div class="hero-gain-bars">
+              <svg class="hg-bars" viewBox="0 0 300 108" role="img" aria-label="시작부터 장기까지 꾸준히 쌓이는 복리 개념 그래프" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <linearGradient id="hgBarSlate" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#7db3a3"/>
+                    <stop offset="55%" stop-color="#4d7f7f"/>
+                    <stop offset="100%" stop-color="#294750"/>
+                  </linearGradient>
+                  <linearGradient id="hgBarGold" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f2dfa8"/>
+                    <stop offset="55%" stop-color="#cbb279"/>
+                    <stop offset="100%" stop-color="#8c7442"/>
+                  </linearGradient>
+                  <linearGradient id="hgTrendGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#3bc495" stop-opacity="0.45"/>
+                    <stop offset="60%" stop-color="#3bc495" stop-opacity="0.9"/>
+                    <stop offset="100%" stop-color="#e6cf99" stop-opacity="1"/>
+                  </linearGradient>
+                  <linearGradient id="hgBarBase" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+                    <stop offset="18%" stop-color="#ffffff" stop-opacity="0.12"/>
+                    <stop offset="82%" stop-color="#ffffff" stop-opacity="0.12"/>
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <line x1="8" y1="88" x2="292" y2="88" stroke="url(#hgBarBase)" stroke-width="1"/>
+                <g class="hg-bar-group">
+                  <path class="hg-bar hg-bar-1" d="M 14 88 V 76 Q 14 72 18 72 H 42 Q 46 72 46 76 V 88 Z" fill="url(#hgBarSlate)" opacity="0.5"/>
+                  <path class="hg-bar hg-bar-2" d="M 74 88 V 65 Q 74 61 78 61 H 102 Q 106 61 106 65 V 88 Z" fill="url(#hgBarSlate)" opacity="0.66"/>
+                  <path class="hg-bar hg-bar-3" d="M 134 88 V 52 Q 134 48 138 48 H 162 Q 166 48 166 52 V 88 Z" fill="url(#hgBarSlate)" opacity="0.82"/>
+                  <path class="hg-bar hg-bar-4" d="M 194 88 V 36 Q 194 32 198 32 H 222 Q 226 32 226 36 V 88 Z" fill="url(#hgBarSlate)" opacity="1"/>
+                  <path class="hg-bar hg-bar-5" d="M 254 88 V 16 Q 254 12 258 12 H 282 Q 286 12 286 16 V 88 Z" fill="url(#hgBarGold)"/>
+                </g>
+                <path class="hg-trend" pathLength="1" d="M 30 72 C 50 68, 70 65, 90 61 C 110 57, 130 53, 150 48 C 170 43, 190 38, 210 32 C 230 25, 250 18, 270 12" fill="none" stroke="url(#hgTrendGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle class="hg-peak-ring" cx="270" cy="12" r="3.4" fill="none" stroke="#e6cf99" stroke-width="1.2"/>
+                <circle class="hg-peak-dot" cx="270" cy="12" r="3.4" fill="#f2dfa8" stroke="#0c1626" stroke-width="1.5" paint-order="stroke"/>
+                <g class="hg-bar-labels">
+                  <text x="30" y="103" text-anchor="middle">시작</text>
+                  <text x="90" y="103" text-anchor="middle">10년</text>
+                  <text x="150" y="103" text-anchor="middle">15년</text>
+                  <text x="210" y="103" text-anchor="middle">20년</text>
+                  <text x="270" y="103" text-anchor="middle" class="hg-bar-label--peak">장기</text>
+                </g>
+              </svg>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px;">
+              <div style="padding:9px 6px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); text-align:center;">
+                <div style="font-size:0.74rem; font-weight:800; color:var(--ink);">매달 소액 적립</div>
+                <div style="font-size:0.66rem; color:var(--emerald); margin-top:2px;">부담 적은 시작</div>
+              </div>
+              <div style="padding:9px 6px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); text-align:center;">
+                <div style="font-size:0.74rem; font-weight:800; color:var(--ink);">장기 보유 원칙</div>
+                <div style="font-size:0.66rem; color:var(--emerald); margin-top:2px;">잦은 매매 지양</div>
+              </div>
+              <div style="padding:9px 6px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); text-align:center;">
+                <div style="font-size:0.74rem; font-weight:800; color:var(--ink);">10년+ 비과세</div>
+                <div style="font-size:0.66rem; color:var(--emerald); margin-top:2px;">요건 충족 시</div>
+              </div>
+            </div>
+            <div class="hero-gain-note" style="margin-top:11px;">장기 적립·복리 개념 예시 · 시장 변동에 따라 원금 손실 가능</div>
+          </div>
+          <div class="hero-cta-row">
+            <a href="https://naver.me/GO6vH2er" target="_blank" rel="noopener" class="btn-glow">연금 상담 신청 →</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hv-top">
+            <span>생명보험협회 공시·시장 지표</span>
+            <span class="hv-tag"><span class="js-today">2026.12.14</span> 기준</span>
+          </div>
+          <div class="hv-gauge-wrap">
+            <svg class="hv-gauge" width="112" height="112" viewBox="0 0 112 112" aria-hidden="true">
+              <defs>
+                <linearGradient id="hvRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#34b782" />
+                  <stop offset="65%" stop-color="#4bb893" />
+                  <stop offset="100%" stop-color="#cbb279" />
+                </linearGradient>
+              </defs>
+              <circle class="hv-ring-track" cx="56" cy="56" r="36" fill="none" stroke-width="9" />
+              <circle class="hv-ring" cx="56" cy="56" r="36" fill="none" stroke="url(#hvRingGrad)" stroke-width="9"
+                stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="38"
+                transform="rotate(-90 56 56)" />
+              <text x="56" y="60" text-anchor="middle" fill="#e9f0ee" font-size="12" font-weight="800" class="mono">장기 보유</text>
+            </svg>
+            <div class="hv-numbers">
+              <div class="big mono" style="color:var(--gold);">10년+</div>
+              <div class="desc">세법상 비과세 요건 충족 시 · 장기 적립 연금 구조</div>
+            </div>
+          </div>
+          <div class="hv-mini-bars">
+            <div class="hv-mini">
+              <div class="hv-mini-k">M사 미국주식형 (21년)</div>
+              <div class="hv-mini-v mono" id="heroKliaPct">+780.91%</div>
+            </div>
+            <div class="hv-mini">
+              <div class="hv-mini-k">S&amp;P 500 (26년 상승)</div>
+              <div class="hv-mini-v mono" id="heroSpPct">+435.2%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="compare" class="snap-screen">
+    <div class="wrap">
+      <div class="cmp-top">
+        <div class="sec-head">
+          <span class="sec-kicker">한눈에 보는 차이</span>
+          <h2 class="sec-title">현금 유지 <span class="cmp-vs-word">vs</span> 자산 방어</h2>
+        </div>
+        <div class="cmp-legend">
+          <span class="cmp-leg cmp-leg--bad"><span class="cmp-dot"></span>현금 유지·세금 부담</span>
+          <span class="cmp-leg cmp-leg--good"><span class="cmp-dot"></span>S&amp;P 500 자산 방어</span>
+        </div>
+      </div>
+
+      <div class="cmp-list">
+        <article class="cmp-row cmp-row--infl">
+          <div class="cmp-head">
+            <span class="cmp-ico" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 17v-6h-6"/></svg>
+            </span>
+            <h3>물가 상승 손실</h3>
+            <span class="cmp-head-tag">1억 · 10년 비교</span>
+          </div>
+          <div class="cmp-duel">
+            <div class="cmp-side cmp-side--bad">
+              <div class="cmp-label">현금 유지 <span class="cmp-label-sub">(물가 3%)</span></div>
+              <div class="cmp-flow"><span class="cmp-from"><span class="mono">1</span>억</span><span class="cmp-arrow" aria-hidden="true">→</span><span class="cmp-big"><span class="mono">7,400</span>만</span></div>
+              <div class="cmp-delta mono">-2,600만<span class="cmp-dir">▼</span></div>
+              <div class="cmp-bar"><i class="b-loss" style="width:74%"></i><i class="b-gap" style="width:26%"></i></div>
+            </div>
+            <span class="cmp-vs mono" aria-hidden="true">vs</span>
+            <div class="cmp-side cmp-side--good">
+              <div class="cmp-label">S&amp;P 500 <span class="cmp-label-sub">(연 12.2%)</span></div>
+              <div class="cmp-flow"><span class="cmp-from"><span class="mono">1</span>억</span><span class="cmp-arrow" aria-hidden="true">→</span><span class="cmp-big"><span class="mono">3.16</span>억</span></div>
+              <div class="cmp-delta mono">+215.6%<span class="cmp-dir">▲</span></div>
+              <div class="cmp-bar"><i class="b-gain" style="width:100%"></i></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="cmp-row">
+          <div class="cmp-head">
+            <span class="cmp-ico" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <h3>노후 현금흐름</h3>
+          </div>
+          <div class="cmp-duel">
+            <div class="cmp-side cmp-side--bad">
+              <div class="cmp-label">소득 단절 공백</div>
+              <div class="cmp-value mono">20~30년<span class="cmp-dir">▼</span></div>
+              <div class="cmp-bar"><i class="b-loss" style="width:40%"></i><i class="b-gap" style="width:60%"></i></div>
+            </div>
+            <span class="cmp-vs mono" aria-hidden="true">vs</span>
+            <div class="cmp-side cmp-side--good">
+              <div class="cmp-label">비과세 연금 인출 구조</div>
+              <div class="cmp-value mono">연금 인출<span class="cmp-dir">▲</span></div>
+              <div class="cmp-bar"><i class="b-gain" style="width:100%"></i></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="cmp-row">
+          <div class="cmp-head">
+            <span class="cmp-ico" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+            </span>
+            <h3>세금·건보료</h3>
+          </div>
+          <div class="cmp-duel">
+            <div class="cmp-side cmp-side--bad">
+              <div class="cmp-label">매년 배당·이자 과세</div>
+              <div class="cmp-value cmp-value--loss mono">−15.4%<span class="cmp-dir">▼</span></div>
+              <div class="cmp-bar"><i class="b-keep" style="width:84.6%"></i><i class="b-tax" style="width:15.4%"></i></div>
+            </div>
+            <span class="cmp-vs mono" aria-hidden="true">vs</span>
+            <div class="cmp-side cmp-side--good">
+              <div class="cmp-label">10년+ 세법 요건</div>
+              <div class="cmp-value mono">비과세 0%<span class="cmp-dir">▲</span></div>
+              <div class="cmp-bar"><i class="b-gain" style="width:100%"></i></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="cmp-note">* 10년 이상 유지 시 관련 세법 요건에 따라 비과세 · 과거 실적은 미래 수익을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <section id="sp500" class="snap-screen">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">CHART 01 · 장기투자의 근거</span>
+        <h2 class="sec-title">미국 S&amp;P 500, 장기 우상향</h2>
+        <p class="sec-sub">물가 상승을 넘어선 장기 성장. 아래 기간 버튼이나 사건 카드를 눌러 지수 흐름을 직접 확인해 보세요.</p>
+      </div>
+
+      <div class="card">
+        <div class="chart-bar">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="chart-stat-val mono" id="chartVal">7,066.17 pt</div>
+              <span style="display:inline-flex; align-items:center; gap:4px; font-size:0.7rem; font-weight:800; color:var(--emerald); background:var(--emerald-soft); padding:2px 8px; border-radius:999px;"><span style="width:6px; height:6px; border-radius:50%; background:var(--emerald);"></span>LIVE</span>
+            </div>
+            <div class="chart-stat-sub" id="chartSub">2000년 말(1,320.28) 대비 +435.2% 상승</div>
+          </div>
+          <div class="seg-group">
+            <button type="button" class="seg-btn active" data-range="all">26년 전체</button>
+            <button type="button" class="seg-btn" data-range="10y">10년</button>
+            <button type="button" class="seg-btn" data-range="5y">5년</button>
+          </div>
+        </div>
+
+        <svg class="chart-svg" id="spChart" viewBox="0 0 760 280" aria-label="S&amp;P 500 장기 차트"></svg>
+
+        <div class="milestone-chips">
+          <button type="button" class="chip" data-focus="2008">
+            <div class="chip-yr mono">2008 · 903 pt</div>
+            <div class="chip-tt">금융위기 저점 통과</div>
+            <div class="chip-ds">장기 보유 시 전고점 회복 후 7배대 성장</div>
+          </button>
+          <button type="button" class="chip" data-focus="2020">
+            <div class="chip-yr mono">2020 · 3,756 pt</div>
+            <div class="chip-tt">코로나 쇼크 &amp; 반등</div>
+            <div class="chip-ds">급락 이후 1년 만에 4,766 pt 돌파</div>
+          </button>
+          <button type="button" class="chip active" data-focus="2026" id="chipLatestBtn">
+            <div class="chip-yr mono" id="chipLatestYr">2026 · 7,066 pt</div>
+            <div class="chip-tt">장기 투자자의 시간 복리 증명</div>
+            <div class="chip-ds" id="chipLatestGrowth">2000년 말 대비 +435.2% 장기 성장</div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="klia-proof" class="snap-screen">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">공시실 검증 · M사 미국주식형</span>
+        <h2 class="sec-title">생명보험협회 공시가 증명하는 10년+ 장기 수익률</h2>
+        <p class="sec-sub">시간이 쌓일수록 복리 효과가 어떻게 커지는지 실제 공시 수치로 확인하세요. (생명보험협회 공시실 · <span class="js-today">2026.12.14</span> 기준)</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:16px;">
+          <div style="width:100%;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px;">
+              <span style="font-size:clamp(0.72rem, 3vw, 0.84rem); color:var(--gold); font-weight:700; letter-spacing:-0.015em; white-space:nowrap;">M사 미국주식형 (2005.07 설정)</span>
+              <a href="https://pub.insure.or.kr/" target="_blank" rel="noopener" class="klia-verify-link">생명보험협회 공시실 직접 확인 →</a>
+            </div>
+            <div style="font-size:1.75rem; font-weight:900; color:var(--emerald);" class="mono" id="kliaCumHeadline">21년 누적 +780.91%</div>
+          </div>
+          <span id="kliaSpBadge" style="background:var(--gold-soft); color:var(--gold); font-size:0.78rem; font-weight:800; padding:5px 11px; border-radius:999px;">S&amp;P 500 26년(+435.2%)과 비슷한 장기 성과</span>
+        </div>
+
+        <div class="kb-bars">
+          <div class="kb-bar-card">
+            <div class="kb-bar-top">
+              <span class="kb-bar-date">3년 수익률</span>
+              <span class="kb-bar-val mono" id="kliaVal3">+54.02%</span>
+            </div>
+            <div class="track"><div class="fill" id="kliaBar3" style="width: 7%;"></div></div>
+          </div>
+          <div class="kb-bar-card">
+            <div class="kb-bar-top">
+              <span class="kb-bar-date">5년 수익률</span>
+              <span class="kb-bar-val mono" id="kliaVal5">+65.02%</span>
+            </div>
+            <div class="track"><div class="fill" id="kliaBar5" style="width: 8.5%;"></div></div>
+          </div>
+          <div class="kb-bar-card">
+            <div class="kb-bar-top">
+              <span class="kb-bar-date">7년 수익률</span>
+              <span class="kb-bar-val mono" id="kliaVal7">+154.84%</span>
+            </div>
+            <div class="track"><div class="fill" id="kliaBar7" style="width: 20%;"></div></div>
+          </div>
+          <div class="kb-bar-card">
+            <div class="kb-bar-top">
+              <span class="kb-bar-date">10년 수익률 (비과세 기준 시점)</span>
+              <span class="kb-bar-val mono" id="kliaVal10" style="color:var(--emerald);">+275.21%</span>
+            </div>
+            <div class="track"><div class="fill peak" id="kliaBar10" style="width: 35.2%;"></div></div>
+          </div>
+          <div class="kb-bar-card">
+            <div class="kb-bar-top">
+              <span class="kb-bar-date">15년 수익률</span>
+              <span class="kb-bar-val mono" id="kliaVal15" style="color:var(--emerald);">+606.78%</span>
+            </div>
+            <div class="track"><div class="fill peak" id="kliaBar15" style="width: 77.7%;"></div></div>
+          </div>
+          <div class="kb-bar-card">
+            <div class="kb-bar-top">
+              <span class="kb-bar-date">설정 이후 누적 (2005.07~)</span>
+              <span class="kb-bar-val mono" id="kliaValCum" style="color:var(--emerald);">+780.91%</span>
+            </div>
+            <div class="track"><div class="fill peak" id="kliaBarCum" style="width: 100%;"></div></div>
+          </div>
+        </div>
+
+        <p style="font-size:0.76rem; color:var(--muted); margin-top:12px;">
+          * 출처: 생명보험협회 공시실 (<span class="js-today">2026.12.14</span> 기준). 10년 이상 유지 시 관련 세법 요건에 따라 비과세 혜택까지 결합됩니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="performance" class="snap-screen">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">장기 연금의 원칙</span>
+        <h2 class="sec-title">장기 계좌가 덜어낸 3가지</h2>
+        <p class="sec-sub">잦은 대응보다, 불필요한 행동을 줄인 시간이 만든 결과입니다.</p>
+      </div>
+
+      <div class="vs-grid">
+        <div class="card" style="display:flex; flex-direction:column; gap:12px; justify-content:center;">
+          <div style="padding:14px 16px; border-radius:14px; background:rgba(255,255,255,0.025); border:1px solid var(--line);">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+              <span class="mono" style="font-size:0.74rem; font-weight:800; color:#6aa0e6; background:rgba(59,130,246,0.12); border:1px solid rgba(59,130,246,0.3); padding:2px 7px; border-radius:7px;">01</span>
+              <strong style="font-size:0.96rem; color:var(--ink);">시장을 예측해 매매하지 않았습니다</strong>
+            </div>
+            <p style="margin:0; font-size:0.84rem; line-height:1.58; color:var(--muted); word-break:keep-all;">상승 추격과 하락 매도를 반복하는 대신, 매월 정해진 날 미국 대표 지수에 자동 적립했습니다.</p>
+          </div>
+          <div style="padding:14px 16px; border-radius:14px; background:rgba(255,255,255,0.025); border:1px solid var(--line);">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+              <span class="mono" style="font-size:0.74rem; font-weight:800; color:#6aa0e6; background:rgba(59,130,246,0.12); border:1px solid rgba(59,130,246,0.3); padding:2px 7px; border-radius:7px;">02</span>
+              <strong style="font-size:0.96rem; color:var(--ink);">단기 변동성에 해지하지 않았습니다</strong>
+            </div>
+            <p style="margin:0; font-size:0.84rem; line-height:1.58; color:var(--muted); word-break:keep-all;">2008 금융위기·2020 팬데믹·2022 금리인상에도 중도 해지 없이 연금 안에서 시간을 확보했습니다.</p>
+          </div>
+          <div style="padding:14px 16px; border-radius:14px; background:rgba(255,255,255,0.025); border:1px solid var(--line);">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+              <span class="mono" style="font-size:0.74rem; font-weight:800; color:#6aa0e6; background:rgba(59,130,246,0.12); border:1px solid rgba(59,130,246,0.3); padding:2px 7px; border-radius:7px;">03</span>
+              <strong style="font-size:0.96rem; color:var(--ink);">개별 종목을 쫓지 않았습니다</strong>
+            </div>
+            <p style="margin:0; font-size:0.84rem; line-height:1.58; color:var(--muted); word-break:keep-all;">유행하는 종목 대신 미국 상위 500개 기업에 넓게 분산해 장기 성장 시장 전체에 맡겼습니다.</p>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+          <div>
+            <div style="font-size:0.78rem; font-weight:800; color:var(--gold); letter-spacing:0.04em; margin-bottom:8px;">장기 복리의 본질</div>
+            <blockquote style="margin:0; font-size:1.12rem; font-weight:800; line-height:1.5; color:var(--ink); word-break:keep-all;">
+              “가장 큰 자산은 자주 거래한 사람이 아니라,<br/><span style="color:var(--gold);">미국 시장에 머문 시간이 긴 사람</span>이 만듭니다.”
+            </blockquote>
+            <p style="margin:12px 0 0; font-size:0.86rem; line-height:1.6; color:var(--muted); word-break:keep-all;">
+              복잡한 종목 분석 대신, 오래 유지할 수 있는 연금 구조를 처음에 바르게 설계하는 것이 핵심입니다.
+            </p>
+          </div>
+          <div style="padding:14px 16px; border-radius:14px; background:rgba(59,196,149,0.06); border:1px solid rgba(59,196,149,0.22);">
+            <div style="font-size:0.82rem; font-weight:800; color:var(--ink); margin-bottom:8px;">연금 안에서 챙겨야 할 핵심 두 가지</div>
+            <div style="font-size:0.83rem; font-weight:700; color:var(--emerald); line-height:1.65;">① 처음에 미국주식 중심으로 바르게 설계하고,</div>
+            <div style="font-size:0.83rem; font-weight:700; color:var(--gold); line-height:1.65;">② 세법상 비과세 요건(10년 이상)까지 꾸준히 유지하기.</div>
+            <div style="margin-top:8px; font-size:0.72rem; color:var(--muted);">* 세법 요건 충족 시 비과세 · 시장 변동에 따라 원금 손실 가능</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="snap-screen">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">PROCESS · 3단계 관리</span>
+        <h2 class="sec-title">어떻게 미래의 나를 지키나요?</h2>
+      </div>
+      <div class="flow-grid">
+        <div class="flow-card step-1">
+          <div class="flow-top">
+            <div class="flow-title-wrap">
+              <div class="flow-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+              </div>
+              <h3>미국주식형 우상향 자산 축적</h3>
+            </div>
+            <span class="flow-step-badge">STEP 01</span>
+          </div>
+          <p>장기 우상향이 검증된 S&amp;P 500 등 미국주식형 펀드를 중심으로, 매월 적립식으로 투자해 조정 구간에서도 우량 좌수를 꾸준히 모아갑니다.</p>
+          <div class="flow-tag"><span class="flow-tag-dot"></span>성장 엔진 · 월 적립식 투자</div>
+        </div>
+        <div class="flow-card step-2">
+          <div class="flow-top">
+            <div class="flow-title-wrap">
+              <div class="flow-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <h3>변동성 구간 수익 방어</h3>
+            </div>
+            <span class="flow-step-badge">STEP 02</span>
+          </div>
+          <p>과열·조정 국면에서는 국공채 및 MMF형으로 전환해 확보한 수익을 지킵니다.</p>
+          <div class="flow-tag"><span class="flow-tag-dot"></span>수익 방어 · 국공채·MMF 전환</div>
+        </div>
+        <div class="flow-card step-3">
+          <div class="flow-top">
+            <div class="flow-title-wrap">
+              <div class="flow-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              </div>
+              <h3>장기 유지 &amp; 비과세 활용</h3>
+            </div>
+            <span class="flow-step-badge">STEP 03</span>
+          </div>
+          <p>10년 이상 장기 투자로 과세이연과 비과세 혜택을 더해 실질 자산을 키웁니다.</p>
+          <div class="flow-tag"><span class="flow-tag-dot"></span>자산 완성 · 10년+ 비과세</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="snap-screen">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">FAQ · 자주 묻는 질문</span>
+        <h2 class="sec-title">가입 전에 꼭 확인하실 질문</h2>
+        <p class="sec-sub">많이 묻는 5가지를 정리했습니다. 궁금한 항목을 눌러 확인해 보세요.</p>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item is-open">
+          <button type="button" class="faq-q" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">
+            <span class="faq-num mono" aria-hidden="true">01</span>
+            <span class="faq-q-text">10년 이상 유지하면 정말 비과세인가요?</span>
+            <span class="faq-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1" aria-hidden="false">
+            <div class="faq-a-inner">
+              <p class="faq-a-body">네. 계약 형태와 관련 세법 요건을 충족하면 <strong>이자·배당소득세 15.4%</strong>가 부과되지 않는 비과세 구조를 활용할 수 있습니다. 금융소득종합과세와 건강보험료 부담에서도 비교적 자유롭습니다. 다만 실제 적용 여부는 세법과 약관에 따라 달라질 수 있으므로 가입 전 반드시 확인해 주세요.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <button type="button" class="faq-q" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
+            <span class="faq-num mono" aria-hidden="true">02</span>
+            <span class="faq-q-text">중간에 급한 돈이 필요하면 인출할 수 있나요?</span>
+            <span class="faq-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2" aria-hidden="true">
+            <div class="faq-a-inner">
+              <p class="faq-a-body"><strong>중도인출</strong>과 <strong>약관대출</strong>을 활용해 자금을 마련할 수 있습니다. 다만 중도인출은 적립금과 비과세 요건에 영향을 줄 수 있고, 약관대출은 이자가 발생하므로 필요 금액과 기간을 함께 점검해 가장 유리한 방법을 안내해 드립니다.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <button type="button" class="faq-q" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
+            <span class="faq-num mono" aria-hidden="true">03</span>
+            <span class="faq-q-text">미국 증시가 하락할 때는 어떻게 대응하나요?</span>
+            <span class="faq-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3" aria-hidden="true">
+            <div class="faq-a-inner">
+              <p class="faq-a-body">과열·조정 국면에서는 국공채·MMF형으로 비중을 옮겨 수익을 지키고, 시장이 회복되면 다시 미국주식형으로 전환하는 <span class="faq-hl">펀드변경 관리 프로세스</span>로 대응합니다. 상승장의 수익을 지키면서 회복 구간의 기회도 놓치지 않는 것이 원칙입니다.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <button type="button" class="faq-q" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
+            <span class="faq-num mono" aria-hidden="true">04</span>
+            <span class="faq-q-text">사업비 때문에 수익이 안 생기나요?</span>
+            <span class="faq-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4" aria-hidden="true">
+            <div class="faq-a-inner">
+              <p class="faq-a-body">사업비(계약체결·관리비용)는 불어난 전체 적립금이 아니라 매달 납입 보험료에서 공제되므로, <strong>금액이 커질수록 차지하는 비중이 매우 낮아지는 구조</strong>입니다. 해지 시 적용되는 해약공제 역시 유지 기간에 따라 줄어 <span class="faq-hl">3년 차 약 5%, 5년 차 약 2% 수준이며 7년 이후에는 공제되지 않는 것이 일반적</span>입니다(상품별 상이). 다만 중도 해지나 운용 실적에 따라 원금 손실이 발생할 수 있어, 가입 전 상품설명서와 약관의 환급금 예시를 함께 확인해 드립니다.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <button type="button" class="faq-q" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
+            <span class="faq-num mono" aria-hidden="true">05</span>
+            <span class="faq-q-text">연금은 언제부터 받을 수 있나요?</span>
+            <span class="faq-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5" aria-hidden="true">
+            <div class="faq-a-inner">
+              <p class="faq-a-body">만 <strong>55세 이후</strong> 연금으로 전환해 수령할 수 있습니다. 종신연금·확정기간·일시금 등 은퇴 후 현금흐름에 맞춰 수령 방식을 설계할 수 있으며, 세부 조건은 약관과 세법에 따릅니다.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="snap-screen snap-cta">
+    <section id="consult">
+      <div class="wrap">
+        <div class="cta-banner">
+          <div class="cta-eyebrow">1:1 내 계좌 점검 · 펀드 구성 관리</div>
+          <h2>미래의 나를 지키는 자산,<br /><span class="hl">지금 바로 점검</span>받아 보세요</h2>
+          <p>보유 중인 연금 계좌의 <strong>펀드</strong>를 점검하고,<br />미국 S&amp;P 500 중심의 <strong>맞춤 펀드 구성·관리</strong>를 안내해 드립니다.</p>
+          <a href="https://naver.me/GO6vH2er" target="_blank" rel="noopener" class="cta-big-btn">연금 상담 신청 →</a>
+          <div class="cta-foot">카톡/문자로 먼저 안내해 드립니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="footer-legal"><strong>안내 및 유의사항</strong> · 본 페이지의 S&amp;P 500 추이 및 실제 운용 사례는 과거 실적이며 미래 수익을 보장하지 않습니다. 해당 상품은 운용 실적에 따라 원금 손실이 발생할 수 있으므로 가입 전 상품설명서와 약관을 확인하시기 바랍니다. 세법 및 제도는 변경될 수 있으며, 세금 관련 내용은 개인의 상황에 따라 달라질 수 있습니다.</p>
+        <hr class="footer-divider">
+        <p class="footer-entity">심원에셋매니지먼트 · 주식회사 심원 | 대표이사 심재환<br>사업자등록번호 527-15-01906 | 대표번호 02-2135-1745<br>사업장주소 서울 강남구 테헤란로52길 6, 511·512호</p>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="formModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">네이버 폼 주소 연결 안내</h3>
+      <p>상담 신청을 받으실 네이버 폼 URL(예: https://naver.me/...)을 참깨에게 알려주시면 이 버튼에 바로 연결해 드립니다.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="closeModalBtn">닫기</button>
+        <a href="prompt:네이버 폼 상담 링크 연결해 줘" class="btn-send">참깨에게 링크 알려주기</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const spData = [
+      { year: 2000, close: 1320.28 }, { year: 2001, close: 1148.08 }, { year: 2002, close: 879.82 },
+      { year: 2003, close: 1111.92 }, { year: 2004, close: 1211.92 }, { year: 2005, close: 1248.29 },
+      { year: 2006, close: 1418.30 }, { year: 2007, close: 1468.36 }, { year: 2008, close: 903.25 },
+      { year: 2009, close: 1115.10 }, { year: 2010, close: 1257.64 }, { year: 2011, close: 1257.60 },
+      { year: 2012, close: 1426.19 }, { year: 2013, close: 1848.36 }, { year: 2014, close: 2058.90 },
+      { year: 2015, close: 2043.94 }, { year: 2016, close: 2238.83 }, { year: 2017, close: 2673.61 },
+      { year: 2018, close: 2506.85 }, { year: 2019, close: 3230.78 }, { year: 2020, close: 3756.07 },
+      { year: 2021, close: 4766.18 }, { year: 2022, close: 3839.50 }, { year: 2023, close: 4769.83 },
+      { year: 2024, close: 5881.63 }, { year: 2025, close: 6845.50 }, { year: 2026, close: 7066.17 }
+    ];
+
+    let currentRange = "all";
+    let focusYear = 2026;
+    const svg = document.getElementById("spChart");
+    const chartVal = document.getElementById("chartVal");
+    const chartSub = document.getElementById("chartSub");
+
+    function draw() {
+      let subset = spData;
+      if (currentRange === "10y") subset = spData.filter(d => d.year >= 2016);
+      if (currentRange === "5y") subset = spData.filter(d => d.year >= 2021);
+
+      const W = 760, H = 280;
+      const padL = 52, padR = 22, padT = 24, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const minV = Math.min(...subset.map(d => d.close)) * 0.9;
+      const maxV = Math.max(...subset.map(d => d.close)) * 1.07;
+
+      const xPos = (i) => padL + (i / (subset.length - 1)) * plotW;
+      const yPos = (v) => padT + plotH - ((v - minV) / (maxV - minV)) * plotH;
+
+      const pts = subset.map((d, i) => `${xPos(i).toFixed(1)},${yPos(d.close).toFixed(1)}`).join(" ");
+      const area = `${padL},${padT + plotH} ${pts} ${xPos(subset.length - 1).toFixed(1)},${padT + plotH}`;
+
+      const grid = [0, 0.25, 0.5, 0.75, 1].map(r => {
+        const y = padT + plotH * (1 - r);
+        const v = Math.round(minV + (maxV - minV) * r);
+        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 4" />
+                <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="currentColor" opacity="0.55" class="mono">${v.toLocaleString()}</text>`;
+      }).join("");
+
+      const step = subset.length > 15 ? 4 : 1;
+      const labels = subset.map((d, i) => (i % step === 0 || i === subset.length - 1)
+        ? `<text x="${xPos(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.6" class="mono">${d.year}</text>`
+        : "").join("");
+
+      const first = subset[0];
+      const last = subset[subset.length - 1];
+      const pct = (((last.close - first.close) / first.close) * 100).toFixed(1);
+      chartVal.textContent = `${last.close.toLocaleString()} pt`;
+      chartSub.textContent = `${first.year}년 말(${first.close.toLocaleString()}) 대비 +${pct}% 상승`;
+
+      let focusMarkup = "";
+      const fIdx = subset.findIndex(d => d.year === focusYear);
+      if (fIdx >= 0) {
+        const fx = xPos(fIdx);
+        const fy = yPos(subset[fIdx].close);
+        focusMarkup = `
+          <line x1="${fx}" y1="${padT}" x2="${fx}" y2="${padT + plotH}" stroke="#d49b28" stroke-width="1.5" stroke-dasharray="4 3" />
+          <circle cx="${fx}" cy="${fy}" r="8" fill="#d49b28" fill-opacity="0.25" />
+          <circle cx="${fx}" cy="${fy}" r="5" fill="#d49b28" stroke="#ffffff" stroke-width="2" />
+        `;
+      }
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="vizGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#19d39a" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#19d39a" stop-opacity="0.0" />
+          </linearGradient>
+        </defs>
+        ${grid}
+        <polygon points="${area}" fill="url(#vizGrad)" />
+        <polyline fill="none" stroke="#19d39a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" points="${pts}" />
+        ${focusMarkup}
+        ${labels}
+      `;
+    }
+
+    document.querySelectorAll(".seg-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".seg-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        currentRange = b.dataset.range;
+        draw();
+      });
+    });
+
+    document.querySelectorAll(".chip").forEach(c => {
+      c.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(x => x.classList.remove("active"));
+        c.classList.add("active");
+        focusYear = Number(c.dataset.focus);
+        if (focusYear < 2016 && currentRange !== "all") {
+          currentRange = "all";
+          document.querySelectorAll(".seg-btn").forEach(x => x.classList.toggle("active", x.dataset.range === "all"));
+        }
+        draw();
+      });
+    });
+
+    draw();
+
+    (function () {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      const todayStr = `${y}.${m}.${d}`;
+      document.querySelectorAll(".js-today").forEach(el => {
+        el.textContent = todayStr;
+      });
+    })();
+
+    /* Hero count-up disabled for longterm narrative page */
+
+    (function startLiveSp500() {
+      async function refreshSp500() {
+        const endpoints = ["/.netlify/functions/sp500", "./sp500.json"];
+        let payload = null;
+        for (const url of endpoints) {
+          try {
+            const res = await fetch(url, { cache: "no-store" });
+            if (res.ok) {
+              const json = await res.json();
+              if (json && typeof json.price === "number" && json.price > 0) {
+                payload = json;
+                break;
+              }
+            }
+          } catch (e) {}
+        }
+        if (!payload) return;
+        const latest = Number(payload.price);
+        const yr = Number(payload.year) || new Date().getFullYear();
+        const yrs = yr - 2000;
+        const pct = (((latest / 1320.28) - 1) * 100).toFixed(1);
+        const latestInt = Math.round(latest).toLocaleString("en-US");
+
+        spData[spData.length - 1] = { year: yr, close: latest };
+        focusYear = yr;
+        const heroSpPct = document.getElementById("heroSpPct");
+        if (heroSpPct) heroSpPct.textContent = `+${pct}%`;
+        const chipYr = document.getElementById("chipLatestYr");
+        if (chipYr) chipYr.textContent = `${yr} · ${latestInt} pt`;
+        const chipBtn = document.getElementById("chipLatestBtn");
+        if (chipBtn) chipBtn.dataset.focus = String(yr);
+        const chipGrowth = document.getElementById("chipLatestGrowth");
+        if (chipGrowth) chipGrowth.textContent = `2000년 말 대비 +${pct}% 장기 성장`;
+        const kliaBadge = document.getElementById("kliaSpBadge");
+        if (kliaBadge) kliaBadge.textContent = `S&P 500 ${yrs}년(+${pct}%)과 비슷한 장기 성과`;
+        draw();
+      }
+      refreshSp500();
+      setInterval(refreshSp500, 10000);
+    })();
+
+    (async function loadLiveKlia() {
+      try {
+        const res = await fetch("/.netlify/functions/klia", { cache: "no-store" });
+        if (!res.ok) return;
+        const d = await res.json();
+        if (!d || !d.cum) return;
+        const parseNum = (s) => Math.max(0, parseFloat(String(s).replace(/[^0-9.-]/g, "")) || 0);
+        const maxVal = Math.max(parseNum(d.cum), parseNum(d.y15), 100);
+        const setRow = (valId, barId, txt) => {
+          if (!txt) return;
+          const vEl = document.getElementById(valId);
+          if (vEl) vEl.textContent = txt;
+          const bEl = document.getElementById(barId);
+          if (bEl) bEl.style.width = `${Math.min(100, Math.max(4, (parseNum(txt) / maxVal) * 100)).toFixed(1)}%`;
+        };
+        const heroKlia = document.getElementById("heroKliaPct");
+        if (heroKlia) heroKlia.textContent = d.cum;
+        const headKlia = document.getElementById("kliaCumHeadline");
+        if (headKlia) headKlia.textContent = `21년 누적 ${d.cum}`;
+        setRow("kliaVal3", "kliaBar3", d.y3);
+        setRow("kliaVal5", "kliaBar5", d.y5);
+        setRow("kliaVal7", "kliaBar7", d.y7);
+        setRow("kliaVal10", "kliaBar10", d.y10);
+        setRow("kliaVal15", "kliaBar15", d.y15);
+        setRow("kliaValCum", "kliaBarCum", d.cum);
+      } catch (e) {}
+    })();
+
+    /* ===== Smooth full-page transition controller =====
+       Native scroll-snap waits for the browser's slow touch momentum deceleration
+       (~500–700ms). Instead:
+       - Touch (mobile): the page follows the finger 1:1 in real time during the drag
+         (CSS scroll-snap suspended, native momentum/rubber-band suppressed via
+         preventDefault), then on release snaps to the next/prev screen in 520ms
+         easeOutQuint — or glides back to the start screen in 340ms for a tiny drag.
+       - Wheel / key / anchor: one 540ms/500ms easeOutQuint rAF scroll.
+       - Returning to the Hero (section 0) from another section replays the hero card entrance.
+       CSS scroll-snap is suspended during motion and restored on landing; it stays
+       as the no-JS fallback. */
+    (function () {
+      const NAV_H = 64;
+      const TOUCH_MS = 520;            // snap completion after a swipe/flick (easeOutQuint glide)
+      const TOUCH_RETURN_MS = 340;     // glide back after a tiny accidental drag
+      const TOUCH_SLOP = 6;            // px of vertical drag before the page starts following the finger
+      const SWIPE_MIN = 28;            // px drag needed for a screen advance
+      const FLICK_MIN = 14;            // px drag needed for a fast flick
+      const FLICK_MS = 200;            // a flick must finish within this time
+      const TAP_GUARD = 24;            // drags under this that start on a control stay taps
+      const WHEEL_MS = 540;
+      const KEY_MS = 500;
+      const WHEEL_COOLDOWN_MS = 300;   // ignore the rest of one wheel/trackpad flick
+      const WHEEL_GAP_MS = 160;        // events closer than this belong to the same flick
+      const SNAP_ON = "y mandatory";
+      const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      const root = document.documentElement;
+      const nav = document.getElementById("siteNav");
+      const modal = document.getElementById("formModal");
+      const proofModal = document.getElementById("proofModal");
+      const openProofModalBtn = document.getElementById("openProofModalBtn");
+      const openHeroProofBtn = document.getElementById("openHeroProofBtn");
+      const closeProofModalBtn = document.getElementById("closeProofModalBtn");
+      const toggleProofZoomBtn = document.getElementById("toggleProofZoomBtn");
+      const proofImgWrap = document.getElementById("proofImgWrap");
+      const proofImg = document.getElementById("proofImg");
+
+      const proofTabImgBtn = document.getElementById("proofTabImgBtn");
+      const proofTabTableBtn = document.getElementById("proofTabTableBtn");
+      const proofTableWrap = document.getElementById("proofTableWrap");
+      const proofTableBody = document.getElementById("proofTableBody");
+
+      const proofMonthlyRows = [
+        ["2026.10", 1666773429], ["2026.09", 1613577328], ["2026.08", 1571382704],
+        ["2026.07", 1501282147], ["2026.06", 1521343863], ["2026.05", 1463843856],
+        ["2026.04", 1415725190], ["2026.03", 1335180162], ["2026.02", 1309830750],
+        ["2026.01", 1313975467], ["2025.12", 1279146981], ["2025.11", 1259598028],
+        ["2025.10", 1253742318], ["2025.09", 1231198096], ["2025.08", 1214179779],
+        ["2025.07", 1203894019], ["2025.06", 1190124000], ["2025.05", 1176033759],
+        ["2025.04", 1155738146], ["2025.03", 1108899686], ["2025.02", 1113058874],
+        ["2025.01", 1107860734], ["2024.12", 1081132890], ["2024.11", 1064101513],
+        ["2024.10", 1040610665], ["2024.09", 1029127243], ["2024.08", 1009056931],
+        ["2024.07", 982552466],  ["2024.06", 974354741],  ["2024.05", 963437106],
+        ["2024.04", 938138936],  ["2024.03", 932956798],  ["2024.02", 929117589],
+        ["2024.01", 895100895],  ["2023.12", 885484550],  ["2023.11", 858248533]
+      ];
+
+      if (proofTableBody && proofTableBody.children.length === 0) {
+        const base = 300000000;
+        proofTableBody.innerHTML = proofMonthlyRows.map(([ym, val], idx) => {
+          const prev = idx + 1 < proofMonthlyRows.length ? proofMonthlyRows[idx + 1][1] : null;
+          let momHtml = '<span class="proof-mom-flat">-</span>';
+          if (prev !== null) {
+            const mom = ((val - prev) / prev) * 100;
+            const cls = mom > 0.005 ? "proof-mom-up" : (mom < -0.005 ? "proof-mom-dn" : "proof-mom-flat");
+            const sign = mom > 0 ? "+" : "";
+            momHtml = `<span class="${cls}">${sign}${mom.toFixed(2)}%</span>`;
+          }
+          const cum = ((val - base) / base) * 100;
+          const eok = (val / 100000000).toFixed(2) + "억";
+          return `<tr><td>${ym}</td><td>${eok}</td><td>${momHtml}</td><td>+${cum.toFixed(1)}%</td></tr>`;
+        }).join("");
+      }
+
+      const setProofTab = (mode) => {
+        const isImg = mode === "img";
+        if (proofTabImgBtn) {
+          proofTabImgBtn.classList.toggle("is-active", isImg);
+          proofTabImgBtn.setAttribute("aria-selected", String(isImg));
+        }
+        if (proofTabTableBtn) {
+          proofTabTableBtn.classList.toggle("is-active", !isImg);
+          proofTabTableBtn.setAttribute("aria-selected", String(!isImg));
+        }
+        if (proofImgWrap) proofImgWrap.style.display = isImg ? "block" : "none";
+        if (proofTableWrap) proofTableWrap.classList.toggle("is-active", !isImg);
+        if (toggleProofZoomBtn) toggleProofZoomBtn.style.display = isImg ? "inline-block" : "none";
+      };
+
+      if (proofTabImgBtn) proofTabImgBtn.addEventListener("click", () => setProofTab("img"));
+      if (proofTabTableBtn) proofTabTableBtn.addEventListener("click", () => setProofTab("table"));
+
+      let proofZoomPct = 100;
+      const applyProofZoom = (pct) => {
+        if (!proofImgWrap || !proofImg || !toggleProofZoomBtn) return;
+        proofZoomPct = Math.max(100, Math.min(280, Math.round(pct)));
+        proofImg.style.width = proofZoomPct + "%";
+        proofImg.style.maxWidth = proofZoomPct > 100 ? "none" : "100%";
+        const zoomed = proofZoomPct > 105;
+        proofImgWrap.classList.toggle("is-zoomed", zoomed);
+        toggleProofZoomBtn.textContent = zoomed ? "원래 크기 -" : "크게 보기 +";
+      };
+
+      if (openProofModalBtn && proofModal) {
+        openProofModalBtn.addEventListener("click", () => {
+          setProofTab("table");
+          applyProofZoom(100);
+          proofModal.classList.add("open");
+        });
+      }
+      if (openHeroProofBtn && proofModal) {
+        openHeroProofBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setProofTab("table");
+          applyProofZoom(100);
+          proofModal.classList.add("open");
+        });
+      }
+      if (toggleProofZoomBtn && proofImgWrap) {
+        toggleProofZoomBtn.addEventListener("click", () => {
+          applyProofZoom(proofZoomPct > 105 ? 100 : 180);
+        });
+      }
+      if (proofImg && proofImgWrap) {
+        let tapStart = null;
+        let pinchStartDist = 0;
+        let pinchStartPct = 100;
+        const getTouchDist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+
+        proofImgWrap.addEventListener("touchstart", (e) => {
+          if (e.touches.length === 2) {
+            tapStart = null;
+            pinchStartDist = getTouchDist(e.touches);
+            pinchStartPct = proofZoomPct;
+            proofImgWrap.classList.add("is-pinching");
+          } else if (e.touches.length === 1) {
+            tapStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, moved: false };
+          }
+        }, { passive: true });
+
+        proofImgWrap.addEventListener("touchmove", (e) => {
+          if (e.touches.length === 2 && pinchStartDist > 0) {
+            if (e.cancelable) e.preventDefault();
+            const ratio = getTouchDist(e.touches) / pinchStartDist;
+            applyProofZoom(pinchStartPct * ratio);
+          } else if (e.touches.length === 1 && tapStart) {
+            const dx = Math.abs(e.touches[0].clientX - tapStart.x);
+            const dy = Math.abs(e.touches[0].clientY - tapStart.y);
+            if (dx > 8 || dy > 8) tapStart.moved = true;
+          }
+        }, { passive: false });
+
+        proofImgWrap.addEventListener("touchend", () => {
+          pinchStartDist = 0;
+          proofImgWrap.classList.remove("is-pinching");
+        }, { passive: true });
+
+        proofImg.addEventListener("click", () => {
+          if (tapStart && tapStart.moved) { tapStart = null; return; }
+          tapStart = null;
+          applyProofZoom(proofZoomPct > 105 ? 100 : 180);
+        });
+      }
+      if (closeProofModalBtn && proofModal) {
+        closeProofModalBtn.addEventListener("click", () => {
+          proofModal.classList.remove("open");
+        });
+      }
+      if (proofModal) {
+        proofModal.addEventListener("click", (e) => {
+          if (e.target === proofModal) proofModal.classList.remove("open");
+        });
+      }
+
+      // 8 snap screens in document order: #top hero, #compare, #sp500, #klia-proof, #performance, #process, #faq, .snap-cta
+      const sections = Array.from(document.querySelectorAll(".snap-screen"));
+
+      const isDrawerOpen = () => !!(nav && nav.classList.contains("menu-open"));
+      const isModalOpen = () => !!((modal && modal.classList.contains("open")) || (proofModal && proofModal.classList.contains("open")));
+
+      // Nav offset: hero = 0, every following screen = offsetTop - 64 (clamped to the last scrollable position)
+      function snapPositions() {
+        const maxY = Math.max(0, root.scrollHeight - window.innerHeight);
+        return sections.map((sec, i) => {
+          if (i === 0 || sec.id === "top") return 0;
+          return Math.min(maxY, Math.max(0, sec.offsetTop - NAV_H));
+        });
+      }
+
+      function nearestIndex(y) {
+        const pos = snapPositions();
+        let best = 0, bestD = Infinity;
+        for (let i = 0; i < pos.length; i++) {
+          const d = Math.abs(pos[i] - y);
+          if (d < bestD) { bestD = d; best = i; }
+        }
+        return best;
+      }
+
+      let animId = 0;
+      let animRaf = 0;
+      let animating = false;
+      let activeIndex = 0;
+
+      function animateTo(y, duration, onDone) {
+        const myId = ++animId;
+        if (animRaf) { cancelAnimationFrame(animRaf); animRaf = 0; }
+        const maxY = Math.max(0, root.scrollHeight - window.innerHeight);
+        const target = Math.max(0, Math.min(maxY, y));
+        const startY = window.scrollY;
+        const dist = target - startY;
+
+        if (reduceMotion || duration <= 0 || Math.abs(dist) < 0.5) {
+          animating = false;
+          window.scrollTo(0, target);
+          root.style.scrollSnapType = SNAP_ON;
+          if (onDone) onDone();
+          return;
+        }
+
+        animating = true;
+        // Let CSS snap never fight or slow the scripted motion; restored on completion
+        root.style.scrollSnapType = "none";
+        const t0 = performance.now();
+        const easeOutQuint = (t) => 1 - Math.pow(1 - t, 5);
+
+        const tick = (now) => {
+          if (myId !== animId) return;
+          const t = Math.max(0, Math.min(1, (now - t0) / duration));
+          window.scrollTo(0, Math.round((startY + dist * easeOutQuint(t)) * 100) / 100);
+          if (t < 1) {
+            animRaf = requestAnimationFrame(tick);
+          } else {
+            animRaf = 0;
+            animating = false;
+            window.scrollTo(0, target);
+            root.style.scrollSnapType = SNAP_ON;
+            if (onDone) onDone();
+          }
+        };
+        animRaf = requestAnimationFrame(tick);
+      }
+
+      function replayHeroCard() {
+        if (typeof window.__heroCardReplay === "function") window.__heroCardReplay();
+      }
+
+      function goToIndex(i, duration, fromIdx) {
+        const pos = snapPositions();
+        const clamped = Math.max(0, Math.min(pos.length - 1, i));
+        const from = (fromIdx !== undefined) ? fromIdx : (animating ? activeIndex : nearestIndex(window.scrollY));
+        activeIndex = clamped;
+        // Scrolling back up to the Hero from another screen: replay the card entrance on landing
+        const replay = clamped === 0 && from !== 0;
+        animateTo(pos[clamped], duration, replay ? replayHeroCard : null);
+      }
+
+      function step(dir, duration) {
+        if (!sections.length) return;
+        const base = animating ? activeIndex : nearestIndex(window.scrollY);
+        goToIndex(base + dir, duration);
+      }
+
+      /* --- Touch (mobile): live 1:1 finger-follow drag + 520ms easeOutQuint snap on release --- */
+      const INTERACTIVE_SEL = "a, button, input, select, textarea, label, summary, [role='button'], [tabindex]";
+      let touch = null;
+      let touchBlocked = false;
+      let swipeEndedAt = -1e9;
+      const maxScrollY = () => Math.max(0, root.scrollHeight - window.innerHeight);
+      const clampY = (y) => Math.max(0, Math.min(maxScrollY(), y));
+
+      window.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) {
+          // Pinch / second finger mid-drag: cancel the active drag and settle back cleanly
+          if (touch && touch.dragging) {
+            const st = touch;
+            activeIndex = st.startIndex;
+            animateTo(snapPositions()[st.startIndex], TOUCH_RETURN_MS);
+          }
+          touch = null;
+          return;                                    // pinch / multi-touch: leave to the browser
+        }
+        touch = null;
+        touchBlocked = isDrawerOpen() || isModalOpen();
+        if (touchBlocked) return;                    // drawer/menu touches: no page swipe, no page scroll behind
+        // A new touch takes over from any running snap animation
+        const interrupted = !!animRaf;
+        if (animRaf) { animId++; cancelAnimationFrame(animRaf); animRaf = 0; }
+        animating = false;
+        const t = e.touches[0];
+        const el = e.target && e.target.closest ? e.target : null;
+        const startScrollY = window.scrollY;
+        touch = {
+          x: t.clientX,
+          y: t.clientY,                               // startY
+          lastX: t.clientX,
+          lastY: t.clientY,
+          startScrollY: startScrollY,
+          startIndex: interrupted ? activeIndex : nearestIndex(startScrollY),
+          startTime: performance.now(),
+          dragging: false,
+          horizontal: false,
+          interactive: !!(el && el.closest(INTERACTIVE_SEL))
+        };
+      }, { passive: true });
+
+      window.addEventListener("touchmove", (e) => {
+        if (touchBlocked) {
+          // Allow native scroll/pan/pinch inside the account proof modal image or monthly table
+          if (e.target && e.target.closest && e.target.closest("#proofImgWrap, #proofTableWrap")) return;
+          // keep the page behind an open drawer/modal still
+          if (e.cancelable) e.preventDefault();
+          return;
+        }
+        if (!touch || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        touch.lastX = t.clientX;
+        touch.lastY = t.clientY;
+        if (touch.horizontal) return;
+        const dy = touch.y - t.clientY;              // > 0: finger up -> next screen
+        const dx = t.clientX - touch.x;
+        if (!touch.dragging) {
+          if (Math.abs(dy) <= TOUCH_SLOP) return;    // still inside the tap slop
+          if (Math.abs(dy) <= Math.abs(dx)) { touch.horizontal = true; return; } // horizontal gesture: leave to the browser
+          touch.dragging = true;
+          // Suspend CSS snap so scrollTo follows the finger with zero lag and nothing re-snaps mid-drag
+          root.style.scrollSnapType = "none";
+        }
+        if (e.cancelable) e.preventDefault();        // kill native pan / momentum / rubber-band lag
+        // Live 1:1 finger-follow: the page moves under the finger in real time.
+        // Clamp to [0, maxScroll] and (gently) within ~1 screen of the start position.
+        const avail = Math.max(1, window.innerHeight - NAV_H);
+        let d = dy;
+        if (Math.abs(d) > avail) d = Math.sign(d) * (avail + (Math.abs(d) - avail) * 0.2);
+        window.scrollTo(0, clampY(touch.startScrollY + d));
+      }, { passive: false });
+
+      function endTouch(clientX, clientY) {
+        const st = touch;
+        touch = null;
+        if (!st) return;
+        if (!st.dragging) {
+          // Tap: browser handles the click. If it interrupted a running snap animation,
+          // finish settling to the interrupted target so CSS snap is restored.
+          if (root.style.scrollSnapType === "none") {
+            activeIndex = st.startIndex;
+            animateTo(snapPositions()[st.startIndex], TOUCH_RETURN_MS);
+          }
+          return;
+        }
+        const dy = st.y - clientY;                   // > 0: finger moved up -> next screen
+        const dx = clientX - st.x;
+        const ay = Math.abs(dy), ax = Math.abs(dx);
+        const elapsed = performance.now() - st.startTime;
+        const tapOnControl = st.interactive && ay < TAP_GUARD;
+        const swipe = !tapOnControl && ay > ax &&
+          (ay >= SWIPE_MIN || (ay >= FLICK_MIN && elapsed < FLICK_MS));
+        if (swipe) {
+          swipeEndedAt = performance.now();
+          goToIndex(st.startIndex + (dy > 0 ? 1 : -1), TOUCH_MS, st.startIndex);
+        } else {
+          // Tiny accidental drag / tap that drifted: glide back to the start screen in 340ms
+          activeIndex = st.startIndex;
+          animateTo(snapPositions()[st.startIndex], TOUCH_RETURN_MS);
+        }
+      }
+
+      window.addEventListener("touchend", (e) => {
+        if (touchBlocked) { touchBlocked = false; return; }
+        if (!touch) return;
+        if (e.changedTouches.length !== 1) { touch = null; return; }
+        const t = e.changedTouches[0];
+        endTouch(t.clientX, t.clientY);
+      }, { passive: true });
+
+      window.addEventListener("touchcancel", () => {
+        touchBlocked = false;
+        if (!touch) return;
+        const st = touch;
+        endTouch(st.lastX, st.lastY);
+      }, { passive: true });
+
+      // A swipe that began on a control must not also toggle that control
+      document.addEventListener("click", (e) => {
+        if (performance.now() - swipeEndedAt < 200) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+
+      /* --- Desktop wheel / trackpad: one flick = one screen in 540ms --- */
+      let wheelLockedUntil = 0;
+      let lastWheelAt = -1e9;
+
+      window.addEventListener("wheel", (e) => {
+        if (isDrawerOpen() || isModalOpen() || e.ctrlKey) return;
+        const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
+        const dy = e.deltaY * unit;
+        if (Math.abs(dy) < 0.5) return;
+        e.preventDefault();
+        const now = performance.now();
+        const gap = now - lastWheelAt;
+        lastWheelAt = now;
+        if (now < wheelLockedUntil) return;          // 300ms cooldown after a handled flick
+        if (gap < WHEEL_GAP_MS) return;               // tail of the same ongoing flick/inertia
+        wheelLockedUntil = now + WHEEL_COOLDOWN_MS;
+        step(dy > 0 ? 1 : -1, WHEEL_MS);
+      }, { passive: false });
+
+      /* --- Keyboard: ArrowUp/Down, PageUp/Down, Home/End -> 500ms --- */
+      window.addEventListener("keydown", (e) => {
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (isDrawerOpen() || isModalOpen()) return;
+        const el = e.target && e.target.closest ? e.target : null;
+        if (el && el.closest("input, textarea, select, [contenteditable='true']")) return;
+        let dir = 0, jump = null;
+        switch (e.key) {
+          case "ArrowDown": case "PageDown": dir = 1; break;
+          case "ArrowUp": case "PageUp": dir = -1; break;
+          case "Home": jump = 0; break;
+          case "End": jump = sections.length - 1; break;
+          default: return;
+        }
+        e.preventDefault();
+        if (jump !== null) goToIndex(jump, KEY_MS);
+        else step(dir, KEY_MS);
+      });
+
+      /* --- Anchor links: same 500ms animation to the exact target screen --- */
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href");
+          if (!href || href.length < 2) return;
+          let target = null;
+          try { target = document.querySelector(href); } catch (err) { return; }
+          if (!target) return;
+          e.preventDefault();
+          const host = target.closest ? target.closest(".snap-screen") : null;
+          const idx = host ? sections.indexOf(host) : -1;
+          if (idx >= 0) {
+            goToIndex(idx, KEY_MS);
+          } else {
+            const maxY = Math.max(0, root.scrollHeight - window.innerHeight);
+            const rawY = target.getBoundingClientRect().top + window.scrollY;
+            const y = target.id === "top" ? 0 : Math.min(maxY, Math.max(0, rawY - NAV_H));
+            animateTo(y, KEY_MS);
+          }
+          try { history.replaceState(null, "", href); } catch (err) {}
+        });
+      });
+    })();
+
+    /* ===== Sticky nav: mobile drawer + scroll spy ===== */
+    (function () {
+      const nav = document.getElementById("siteNav");
+      const toggle = document.getElementById("navToggle");
+      const scrim = document.getElementById("navScrim");
+      const setMenu = (open) => {
+        nav.classList.toggle("menu-open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+        scrim.classList.toggle("show", open);
+      };
+      toggle.addEventListener("click", () => setMenu(!nav.classList.contains("menu-open")));
+      scrim.addEventListener("click", () => setMenu(false));
+      nav.querySelectorAll(".nav-drawer a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+      window.addEventListener("resize", () => { if (window.innerWidth > 768) setMenu(false); });
+
+      // Scroll spy: highlight the menu item of the section currently in view
+      const links = Array.from(document.querySelectorAll(".site-nav-links a, .nav-drawer a"));
+      const targets = links.map(a => document.querySelector(a.getAttribute("href")));
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const y = window.scrollY + 64 + Math.min(window.innerHeight * 0.35, 220);
+        let current = null, currentTop = -Infinity;
+        targets.forEach(t => {
+          if (!t) return;
+          const top = t.getBoundingClientRect().top + window.scrollY;
+          if (top <= y && top > currentTop) { currentTop = top; current = t; }
+        });
+        links.forEach((a, i) => {
+          const on = current !== null && targets[i] === current;
+          a.classList.toggle("active", on);
+          if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+        });
+      };
+      window.addEventListener("scroll", () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+    })();
+
+    /* ===== FAQ accordion ===== */
+    (function () {
+      const items = Array.from(document.querySelectorAll(".faq-item"));
+      items.forEach(item => {
+        const btn = item.querySelector(".faq-q");
+        btn.addEventListener("click", () => {
+          const wasOpen = item.classList.contains("is-open");
+          items.forEach(other => {
+            const open = other === item ? !wasOpen : false;
+            other.classList.toggle("is-open", open);
+            other.querySelector(".faq-q").setAttribute("aria-expanded", open ? "true" : "false");
+            other.querySelector(".faq-a").setAttribute("aria-hidden", open ? "false" : "true");
+          });
+        });
+      });
+    })();
+
+    const modal = document.getElementById("formModal");
+    document.querySelectorAll(".js-naver-form").forEach(btn => {
+      btn.addEventListener("click", () => modal.classList.add("open"));
+    });
+    document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+  </script>
+</body>
+</html>
