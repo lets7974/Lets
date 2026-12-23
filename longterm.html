@@ -3085,7 +3085,7 @@
                 <button type="button" class="db-opt db-opt-left" data-value="기존 연금 수익률·사업비 점검">기존 연금 수익률·사업비 점검</button>
               </div>
 
-              <button type="button" id="dbNextBtn" class="db-submit">다음 · 받을 연락처 입력 →</button>
+              <button type="button" id="dbNextBtn" class="db-submit">다음 · 점검 결과 받기 →</button>
             </div>
 
             <!-- STEP 2 -->
@@ -3118,7 +3118,7 @@
               </label>
 
               <div id="dbErr" class="db-err" role="alert"></div>
-              <button type="submit" id="dbSubmitBtn" class="db-submit">비교표 신청 완료하기 →</button>
+              <button type="submit" id="dbSubmitBtn" class="db-submit">내 연금 점검 신청 →</button>
             </div>
 
             <!-- DONE -->
@@ -4031,7 +4031,7 @@
           errBox.innerHTML = "일시적 오류가 발생했어요. 아래 <a href='https://naver.me/GO6vH2er' target='_blank' rel='noopener' style='color:#ffd6dc;text-decoration:underline;'>네이버 폼</a>으로 신청해 주세요.";
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = "비교표 신청 완료하기 →";
+          submitBtn.textContent = "내 연금 점검 신청 →";
         }
       });
     })();
