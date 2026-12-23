@@ -2474,86 +2474,151 @@
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <h1 style="margin-top:16px; margin-bottom:12px;">
-            <span class="hero-main" style="font-size:clamp(1.75rem, 6.8vw, 2.8rem); line-height:1.15;">미국에 부자가 <span class="hero-em">많은 이유</span></span>
-            <span class="hero-sub" style="font-size:clamp(0.9rem, 3.3vw, 1.08rem); line-height:1.45; margin-top:7px;">매달 미국 주식형에 꾸준히 모으고,<br/>오래 잊고 지냈기 때문입니다.</span>
+          <style>
+            .hero-check-card {
+              position: relative;
+              border-radius: 18px;
+              padding: 16px 15px 13px;
+              background: linear-gradient(180deg, rgba(17, 30, 49, 0.94) 0%, rgba(11, 20, 34, 0.97) 100%);
+              border: 1px solid rgba(203, 178, 121, 0.30);
+              box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+              overflow: hidden;
+            }
+            .hero-check-card::before {
+              content: "";
+              position: absolute;
+              top: 0; left: 18px; right: 18px; height: 1px;
+              background: linear-gradient(90deg, transparent, rgba(230, 207, 153, 0.6), transparent);
+              pointer-events: none;
+            }
+            .hcc-head {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 8px;
+              margin-bottom: 11px;
+            }
+            .hcc-title {
+              font-size: clamp(0.95rem, 3.8vw, 1.08rem);
+              font-weight: 800;
+              color: #e6cf99;
+              letter-spacing: -0.02em;
+            }
+            .hcc-pill {
+              font-size: 0.66rem;
+              font-weight: 700;
+              color: #9de2c8;
+              padding: 3px 9px;
+              border-radius: 999px;
+              background: rgba(52, 183, 130, 0.12);
+              border: 1px solid rgba(52, 183, 130, 0.32);
+              white-space: nowrap;
+            }
+            .hcc-list {
+              display: flex;
+              flex-direction: column;
+              gap: 8px;
+            }
+            .hcc-item {
+              width: 100%;
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              padding: 11px 12px;
+              border-radius: 12px;
+              background: rgba(255, 255, 255, 0.032);
+              border: 1px solid rgba(255, 255, 255, 0.09);
+              color: #e6eef8;
+              font-size: clamp(0.84rem, 3.4vw, 0.94rem);
+              font-weight: 700;
+              letter-spacing: -0.015em;
+              text-align: left;
+              cursor: pointer;
+              transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+              -webkit-tap-highlight-color: transparent;
+            }
+            .hcc-item:active { transform: scale(0.988); }
+            .hcc-item.is-checked {
+              background: linear-gradient(90deg, rgba(52, 183, 130, 0.16), rgba(203, 178, 121, 0.08));
+              border-color: rgba(75, 205, 155, 0.52);
+              color: #f4faf7;
+            }
+            .hcc-box {
+              width: 22px;
+              height: 22px;
+              border-radius: 7px;
+              flex-shrink: 0;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              background: rgba(203, 178, 121, 0.10);
+              border: 1px solid rgba(203, 178, 121, 0.36);
+              color: transparent;
+              font-size: 0.78rem;
+              font-weight: 900;
+              transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+            }
+            .hcc-item.is-checked .hcc-box {
+              background: #34b782;
+              border-color: #4ad09a;
+              color: #081814;
+            }
+            .hcc-foot {
+              margin-top: 12px;
+              text-align: center;
+              font-size: 0.78rem;
+              font-weight: 700;
+              color: #c9d8ec;
+              letter-spacing: -0.01em;
+            }
+            .hcc-foot b { color: #e6cf99; }
+            .hcc-foot .arr { color: #4ad09a; margin-left: 3px; }
+          </style>
+          <h1 style="margin-top:18px; margin-bottom:14px;">
+            <span class="hero-main" style="font-size:clamp(1.85rem, 7.2vw, 2.85rem); line-height:1.16;">미국에 부자가 <span class="hero-em">많은 이유</span></span>
+            <span class="hero-sub" style="font-size:clamp(0.92rem, 3.4vw, 1.08rem); line-height:1.48; margin-top:8px; color:#7ad7b6;">매달 미국 주식형에 꾸준히 모으고,<br/>오래 잊고 지냈기 때문입니다.</span>
           </h1>
-          <div class="hero-gain" role="group" aria-label="꾸준한 적립에서 장기 보유로 이어지는 10억+ 자산 개념" style="padding:12px 14px;">
-            <div class="hero-gain-top">
-              <span class="hero-gain-label">시간이 쌓아 올린 자산</span>
-              <span class="hero-gain-pill mono">장기 유지 구조</span>
+          <div class="hero-check-card" role="group" aria-label="내 연금 자가 점검 체크리스트">
+            <div class="hcc-head">
+              <span class="hcc-title">혹시 지금 내 연금도 이런가요?</span>
+              <span class="hcc-pill">자가 점검 · 3문항</span>
             </div>
-            <div class="hero-gain-flow mono" style="font-size:clamp(1.22rem, 5.2vw, 1.95rem); gap:0.22em;">
-              <span class="hg-from">꾸준한 적립</span>
-              <span class="hg-arrow">→</span>
-              <span class="hg-from" style="opacity:0.78;">장기 보유</span>
-              <span class="hg-arrow">→</span>
-              <span class="hg-to" style="color:var(--gold);">10억+</span>
+            <div class="hcc-list">
+              <button type="button" class="hcc-item" aria-pressed="false" onclick="toggleHeroCheck(this)">
+                <span class="hcc-box" aria-hidden="true">✓</span>
+                <span>내 연금이 어디에 투자되는지 잘 모른다</span>
+              </button>
+              <button type="button" class="hcc-item" aria-pressed="false" onclick="toggleHeroCheck(this)">
+                <span class="hcc-box" aria-hidden="true">✓</span>
+                <span>매달 나가는데 몇 년째 수익이 제자리다</span>
+              </button>
+              <button type="button" class="hcc-item" aria-pressed="false" onclick="toggleHeroCheck(this)">
+                <span class="hcc-box" aria-hidden="true">✓</span>
+                <span>지금 바꿔도 괜찮은지 판단이 안 선다</span>
+              </button>
             </div>
-            <div class="hero-gain-bars">
-              <svg class="hg-bars" viewBox="0 0 300 108" role="img" aria-label="시작부터 장기까지 꾸준히 쌓이는 복리 개념 그래프" preserveAspectRatio="xMidYMid meet">
-                <defs>
-                  <linearGradient id="hgBarSlate" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#7db3a3"/>
-                    <stop offset="55%" stop-color="#4d7f7f"/>
-                    <stop offset="100%" stop-color="#294750"/>
-                  </linearGradient>
-                  <linearGradient id="hgBarGold" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#f2dfa8"/>
-                    <stop offset="55%" stop-color="#cbb279"/>
-                    <stop offset="100%" stop-color="#8c7442"/>
-                  </linearGradient>
-                  <linearGradient id="hgTrendGrad" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#3bc495" stop-opacity="0.45"/>
-                    <stop offset="60%" stop-color="#3bc495" stop-opacity="0.9"/>
-                    <stop offset="100%" stop-color="#e6cf99" stop-opacity="1"/>
-                  </linearGradient>
-                  <linearGradient id="hgBarBase" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-                    <stop offset="18%" stop-color="#ffffff" stop-opacity="0.12"/>
-                    <stop offset="82%" stop-color="#ffffff" stop-opacity="0.12"/>
-                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <line x1="8" y1="88" x2="292" y2="88" stroke="url(#hgBarBase)" stroke-width="1"/>
-                <g class="hg-bar-group">
-                  <path class="hg-bar hg-bar-1" d="M 14 88 V 76 Q 14 72 18 72 H 42 Q 46 72 46 76 V 88 Z" fill="url(#hgBarSlate)" opacity="0.5"/>
-                  <path class="hg-bar hg-bar-2" d="M 74 88 V 65 Q 74 61 78 61 H 102 Q 106 61 106 65 V 88 Z" fill="url(#hgBarSlate)" opacity="0.66"/>
-                  <path class="hg-bar hg-bar-3" d="M 134 88 V 52 Q 134 48 138 48 H 162 Q 166 48 166 52 V 88 Z" fill="url(#hgBarSlate)" opacity="0.82"/>
-                  <path class="hg-bar hg-bar-4" d="M 194 88 V 36 Q 194 32 198 32 H 222 Q 226 32 226 36 V 88 Z" fill="url(#hgBarSlate)" opacity="1"/>
-                  <path class="hg-bar hg-bar-5" d="M 254 88 V 16 Q 254 12 258 12 H 282 Q 286 12 286 16 V 88 Z" fill="url(#hgBarGold)"/>
-                </g>
-                <path class="hg-trend" pathLength="1" d="M 30 72 C 50 68, 70 65, 90 61 C 110 57, 130 53, 150 48 C 170 43, 190 38, 210 32 C 230 25, 250 18, 270 12" fill="none" stroke="url(#hgTrendGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle class="hg-peak-ring" cx="270" cy="12" r="3.4" fill="none" stroke="#e6cf99" stroke-width="1.2"/>
-                <circle class="hg-peak-dot" cx="270" cy="12" r="3.4" fill="#f2dfa8" stroke="#0c1626" stroke-width="1.5" paint-order="stroke"/>
-                <g class="hg-bar-labels">
-                  <text x="30" y="103" text-anchor="middle">시작</text>
-                  <text x="90" y="103" text-anchor="middle">10년</text>
-                  <text x="150" y="103" text-anchor="middle">15년</text>
-                  <text x="210" y="103" text-anchor="middle">20년</text>
-                  <text x="270" y="103" text-anchor="middle" class="hg-bar-label--peak">장기</text>
-                </g>
-              </svg>
+            <div class="hcc-foot" id="heroCheckStatus">
+              <b>하나라도 해당되면</b>, 아래 공시 숫자를 확인해 보세요<span class="arr">↓</span>
             </div>
-            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:8px;">
-              <div style="padding:6px 4px; border-radius:9px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); text-align:center;">
-                <div style="font-size:0.72rem; font-weight:800; color:var(--ink);">매달 소액 적립</div>
-                <div style="font-size:0.64rem; color:var(--emerald); margin-top:1px;">부담 적은 시작</div>
-              </div>
-              <div style="padding:6px 4px; border-radius:9px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); text-align:center;">
-                <div style="font-size:0.72rem; font-weight:800; color:var(--ink);">장기 보유 원칙</div>
-                <div style="font-size:0.64rem; color:var(--emerald); margin-top:1px;">잦은 매매 지양</div>
-              </div>
-              <div style="padding:6px 4px; border-radius:9px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); text-align:center;">
-                <div style="font-size:0.72rem; font-weight:800; color:var(--ink);">10년+ 비과세</div>
-                <div style="font-size:0.64rem; color:var(--emerald); margin-top:1px;">요건 충족 시</div>
-              </div>
-            </div>
-            <div class="hero-gain-note" style="margin-top:7px;">장기 적립·복리 개념 예시 · 시장 변동에 따라 원금 손실 가능</div>
           </div>
+          <script>
+            function toggleHeroCheck(btn) {
+              const next = !btn.classList.contains('is-checked');
+              btn.classList.toggle('is-checked', next);
+              btn.setAttribute('aria-pressed', String(next));
+              const count = document.querySelectorAll('.hero-check-card .hcc-item.is-checked').length;
+              const status = document.getElementById('heroCheckStatus');
+              if (!status) return;
+              if (count === 0) {
+                status.innerHTML = '<b>하나라도 해당되면</b>, 아래 공시 숫자를 확인해 보세요<span class="arr">↓</span>';
+              } else {
+                status.innerHTML = '<b>' + count + '개 해당</b> · 지금 바로 아래 공시 숫자를 확인해 보세요<span class="arr">↓</span>';
+              }
+            }
+          </script>
         </div>
 
-        <div class="hero-visual" style="margin-top:8px; padding:12px 14px;">
+        <div class="hero-visual" style="margin-top:10px; padding:13px 14px; border-color:rgba(203,178,121,0.22); background:linear-gradient(180deg, rgba(16,26,42,0.94), rgba(11,18,31,0.97));">
           <div class="hv-top" style="margin-bottom:6px;">
             <span>생명보험협회 공시 · M사 미국주식형</span>
             <span class="hv-tag"><span class="js-today">2026.12.14</span> 기준</span>
