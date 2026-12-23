@@ -1520,13 +1520,13 @@
 
     .cta-banner {
       width: 100%;
-      background: linear-gradient(155deg, #0d182b 0%, #091220 55%, #0a1728 100%);
+      background: transparent;
       color: #ffffff;
-      border: 1px solid rgba(230, 207, 153, 0.24);
-      border-radius: 28px;
-      padding: clamp(52px, 9svh, 84px) clamp(24px, 5vw, 48px);
+      border: none;
+      border-radius: 0;
+      padding: 0;
       text-align: center;
-      box-shadow: 0 22px 54px rgba(11, 28, 52, 0.22);
+      box-shadow: none;
     }
 
     .cta-eyebrow {
@@ -1667,18 +1667,22 @@
     /* 마지막 화면: 하단 CTA + 유의사항(푸터)을 한 화면으로 묶음 */
     .snap-cta {
       padding: 0;
+      height: auto !important;
+      min-height: 100svh;
+      overflow: visible !important;
+      justify-content: flex-start;
     }
 
     .snap-cta > #consult {
-      flex: 1;
+      flex: 1 0 auto;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: clamp(28px, 5svh, 56px) 0 14px;
+      padding: clamp(76px, 9svh, 96px) 0 18px;
     }
 
     .snap-cta footer {
-      padding: 12px 0 calc(34px + env(safe-area-inset-bottom));
+      padding: 16px 0 calc(28px + env(safe-area-inset-bottom));
     }
 
     /* ============================================================
@@ -2195,10 +2199,10 @@
     /* === In-page 2-step DB lead form === */
     .db-card {
       background: linear-gradient(160deg, rgba(18, 34, 58, 0.96), rgba(11, 22, 39, 0.98));
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(230, 207, 153, 0.24);
       border-radius: 22px;
-      padding: 26px 22px;
-      max-width: 520px;
+      padding: 22px 22px;
+      max-width: 480px;
       margin: 0 auto;
       text-align: left;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
@@ -2967,10 +2971,10 @@
   <div class="snap-screen snap-cta">
     <section id="consult">
       <div class="wrap">
-        <div class="cta-banner" style="padding:36px 20px;">
-          <div class="cta-eyebrow">1:1 비과세 장기 비교표 신청</div>
-          <h2>내 조건에 맞는<br /><span class="hl">장기 비교표</span> 받아보기</h2>
-          <p style="margin-bottom:22px;">전화 먼저 드리지 않고 <strong>카톡·문자</strong>로 먼저 보내드립니다.</p>
+        <div class="cta-banner">
+          <div class="cta-eyebrow" style="margin-bottom:10px;">1:1 비과세 장기 비교표 신청</div>
+          <h2 style="font-size:clamp(1.5rem, 5.4vw, 2.05rem); margin-bottom:8px;">내 조건에 맞는 <span class="hl">장기 비교표</span> 받아보기</h2>
+          <p style="margin:0 auto 18px; font-size:clamp(0.88rem, 3.2vw, 0.98rem);">전화 먼저 드리지 않고 <strong>카톡·문자</strong>로 먼저 보내드립니다.</p>
 
           <form id="dbLeadForm" class="db-card" novalidate>
             <!-- STEP 1 -->
