@@ -2447,6 +2447,7 @@
         <a href="#compare">자산 방어</a>
         <a href="#klia-proof">실적·공시</a>
         <a href="#faq">FAQ</a>
+        <a href="check.html">내 연금 점검</a>
       </div>
 
       <div class="site-nav-actions">
@@ -2463,6 +2464,7 @@
         <a href="#sp500"><span>S&amp;P 500 &amp; 공시 수익률</span><span class="nd-idx mono" aria-hidden="true">03</span></a>
         <a href="#process"><span>관리 프로세스</span><span class="nd-idx mono" aria-hidden="true">04</span></a>
         <a href="#faq"><span>자주 묻는 질문</span><span class="nd-idx mono" aria-hidden="true">05</span></a>
+        <a href="check.html"><span>내 연금 점검</span><span class="nd-idx mono" aria-hidden="true">06</span></a>
         <a href="#consult" class="nav-drawer-cta"><span>상담 신청</span><span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -2474,152 +2476,133 @@
       <div class="hero-grid">
         <div>
           <style>
-            .hero-check-card {
+            .hero-prep-card {
               position: relative;
               border-radius: 18px;
-              padding: 16px 15px 13px;
-              background: linear-gradient(180deg, rgba(17, 30, 49, 0.94) 0%, rgba(11, 20, 34, 0.97) 100%);
-              border: 1px solid rgba(203, 178, 121, 0.30);
-              box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+              padding: 15px 15px 13px;
+              background: linear-gradient(180deg, rgba(16, 28, 46, 0.95) 0%, rgba(10, 19, 33, 0.98) 100%);
+              border: 1px solid rgba(203, 178, 121, 0.34);
+              box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
               overflow: hidden;
             }
-            .hero-check-card::before {
+            .hero-prep-card::before {
               content: "";
               position: absolute;
-              top: 0; left: 18px; right: 18px; height: 1px;
-              background: linear-gradient(90deg, transparent, rgba(230, 207, 153, 0.6), transparent);
+              top: 0; left: 20px; right: 20px; height: 1px;
+              background: linear-gradient(90deg, transparent, rgba(230, 207, 153, 0.68), transparent);
               pointer-events: none;
             }
-            .hcc-head {
+            .hpc-head {
               display: flex;
               align-items: center;
               justify-content: space-between;
               gap: 8px;
               margin-bottom: 11px;
             }
-            .hcc-title {
-              font-size: clamp(0.95rem, 3.8vw, 1.08rem);
+            .hpc-title {
+              font-size: clamp(0.96rem, 3.9vw, 1.1rem);
               font-weight: 800;
               color: #e6cf99;
               letter-spacing: -0.02em;
             }
             .hcc-pill {
-              font-size: 0.69rem;
+              font-size: 0.7rem;
               font-weight: 800;
-              color: #081814;
-              padding: 5px 11px;
+              color: #071913;
+              padding: 5px 12px;
               border-radius: 999px;
-              background: linear-gradient(135deg, #4ad09a, #2da878);
-              border: 1px solid rgba(116, 232, 184, 0.55);
-              box-shadow: 0 4px 12px rgba(45, 168, 120, 0.28);
+              background: linear-gradient(135deg, #4fd49e, #2ba375);
+              border: 1px solid rgba(128, 236, 192, 0.52);
+              box-shadow: 0 4px 14px rgba(43, 163, 117, 0.30);
               text-decoration: none;
               white-space: nowrap;
               transition: transform 0.14s ease, filter 0.14s ease;
             }
             .hcc-pill:hover { filter: brightness(1.06); }
             .hcc-pill:active { transform: scale(0.96); }
-            .hcc-list {
+            .hpc-list {
               display: flex;
               flex-direction: column;
-              gap: 8px;
+              gap: 7px;
             }
-            .hcc-item {
-              width: 100%;
+            .hpc-row {
               display: flex;
               align-items: center;
               gap: 10px;
-              padding: 11px 12px;
+              padding: 10px 12px;
               border-radius: 12px;
-              background: rgba(255, 255, 255, 0.032);
-              border: 1px solid rgba(255, 255, 255, 0.09);
-              color: #e6eef8;
-              font-size: clamp(0.84rem, 3.4vw, 0.94rem);
+              background: linear-gradient(90deg, rgba(255, 255, 255, 0.036), rgba(255, 255, 255, 0.02));
+              border: 1px solid rgba(255, 255, 255, 0.085);
+              color: #e9f0f8;
+              font-size: clamp(0.83rem, 3.35vw, 0.92rem);
               font-weight: 700;
               letter-spacing: -0.015em;
-              text-align: left;
-              cursor: pointer;
-              transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
-              -webkit-tap-highlight-color: transparent;
+              line-height: 1.32;
             }
-            .hcc-item:active { transform: scale(0.988); }
-            .hcc-item.is-checked {
-              background: linear-gradient(90deg, rgba(52, 183, 130, 0.16), rgba(203, 178, 121, 0.08));
-              border-color: rgba(75, 205, 155, 0.52);
-              color: #f4faf7;
-            }
-            .hcc-box {
-              width: 22px;
+            .hpc-num {
+              width: 24px;
               height: 22px;
               border-radius: 7px;
               flex-shrink: 0;
               display: inline-flex;
               align-items: center;
               justify-content: center;
-              background: rgba(203, 178, 121, 0.10);
-              border: 1px solid rgba(203, 178, 121, 0.36);
-              color: transparent;
-              font-size: 0.78rem;
-              font-weight: 900;
-              transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+              font-size: 0.68rem;
+              font-weight: 800;
+              color: #e6cf99;
+              background: rgba(203, 178, 121, 0.11);
+              border: 1px solid rgba(203, 178, 121, 0.38);
             }
-            .hcc-item.is-checked .hcc-box {
-              background: #34b782;
-              border-color: #4ad09a;
-              color: #081814;
-            }
-            .hcc-foot {
-              margin-top: 12px;
-              text-align: center;
-              font-size: 0.78rem;
+            .hpc-bridge {
+              margin-top: 10px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 5px;
+              padding: 8px 10px;
+              border-radius: 10px;
+              background: rgba(52, 183, 130, 0.06);
+              border: 1px solid rgba(122, 215, 182, 0.22);
+              color: #b7d7cc;
+              font-size: 0.74rem;
               font-weight: 700;
-              color: #c9d8ec;
+              text-decoration: none;
               letter-spacing: -0.01em;
+              transition: background 0.16s ease, border-color 0.16s ease;
             }
-            .hcc-foot b { color: #e6cf99; }
-            .hcc-foot .arr { color: #4ad09a; margin-left: 3px; }
+            .hpc-bridge b { color: #8fe3c2; font-weight: 800; }
+            .hpc-bridge:hover {
+              background: rgba(52, 183, 130, 0.12);
+              border-color: rgba(122, 215, 182, 0.42);
+            }
           </style>
-          <h1 style="margin-top:18px; margin-bottom:14px;">
+          <h1 style="margin-top:16px; margin-bottom:13px;">
             <span class="hero-main" style="font-size:clamp(1.85rem, 7.2vw, 2.85rem); line-height:1.16;">미국에 부자가 <span class="hero-em">많은 이유</span></span>
-            <span class="hero-sub" style="font-size:clamp(0.92rem, 3.4vw, 1.08rem); line-height:1.48; margin-top:8px; color:#7ad7b6;">매달 미국 주식형에 꾸준히 모으고,<br/>오래 잊고 지냈기 때문입니다.</span>
+            <span class="hero-sub" style="font-size:clamp(0.92rem, 3.4vw, 1.08rem); line-height:1.48; margin-top:7px; color:#7ad7b6;">매달 미국 주식형에 꾸준히 모으고,<br/>오래 잊고 지냈기 때문입니다.</span>
           </h1>
-          <div class="hero-check-card" role="group" aria-label="내 연금 자가 점검 체크리스트">
-            <div class="hcc-head">
-              <span class="hcc-title">혹시 지금 내 연금도 이런가요?</span>
+          <div class="hero-prep-card" role="group" aria-label="미국펀드로 저축·연금 준비하기 안내">
+            <div class="hpc-head">
+              <span class="hpc-title">나도 미국펀드로 준비하기</span>
               <a class="hcc-pill" href="#consult">상담 신청 →</a>
             </div>
-            <div class="hcc-list">
-              <button type="button" class="hcc-item" aria-pressed="false" onclick="toggleHeroCheck(this)">
-                <span class="hcc-box" aria-hidden="true">✓</span>
-                <span>가입한 뒤 한 번도 제대로 열어본 적 없다</span>
-              </button>
-              <button type="button" class="hcc-item" aria-pressed="false" onclick="toggleHeroCheck(this)">
-                <span class="hcc-box" aria-hidden="true">✓</span>
-                <span>매달 넣고는 있는데, 얼마나 늘었는지 체감이 안 된다</span>
-              </button>
-              <button type="button" class="hcc-item" aria-pressed="false" onclick="toggleHeroCheck(this)">
-                <span class="hcc-box" aria-hidden="true">✓</span>
-                <span>지금 바꿔도 괜찮은지 판단이 안 선다</span>
-              </button>
+            <div class="hpc-list">
+              <div class="hpc-row">
+                <span class="hpc-num mono">01</span>
+                <span>매달 부담 없는 금액으로 저축·연금 시작</span>
+              </div>
+              <div class="hpc-row">
+                <span class="hpc-num mono">02</span>
+                <span>미국 대표 지수에 꾸준히 담아 장기 보유</span>
+              </div>
+              <div class="hpc-row">
+                <span class="hpc-num mono">03</span>
+                <span>10년 이상 유지 시 비과세 요건 활용</span>
+              </div>
             </div>
-            <div class="hcc-foot" id="heroCheckStatus">
-              <b>하나라도 해당되면</b>, 아래 공시 숫자를 확인해 보세요<span class="arr">↓</span>
-            </div>
+            <a class="hpc-bridge" href="check.html">
+              이미 가입한 연금이 있다면? <b>내 연금 점검 따로 보기 →</b>
+            </a>
           </div>
-          <script>
-            function toggleHeroCheck(btn) {
-              const next = !btn.classList.contains('is-checked');
-              btn.classList.toggle('is-checked', next);
-              btn.setAttribute('aria-pressed', String(next));
-              const count = document.querySelectorAll('.hero-check-card .hcc-item.is-checked').length;
-              const status = document.getElementById('heroCheckStatus');
-              if (!status) return;
-              if (count === 0) {
-                status.innerHTML = '<b>하나라도 해당되면</b>, 아래 공시 숫자를 확인해 보세요<span class="arr">↓</span>';
-              } else {
-                status.innerHTML = '<b>' + count + '개 해당</b> · 지금 바로 아래 공시 숫자를 확인해 보세요<span class="arr">↓</span>';
-              }
-            }
-          </script>
         </div>
 
         <div class="hero-visual" style="margin-top:10px; padding:13px 14px; border-color:rgba(203,178,121,0.22); background:linear-gradient(180deg, rgba(16,26,42,0.94), rgba(11,18,31,0.97));">
