@@ -31,6 +31,8 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      word-break: keep-all;
+      overflow-wrap: break-word;
       background:
         radial-gradient(640px 380px at 88% 0%, rgba(52, 183, 130, 0.14), transparent 62%),
         radial-gradient(560px 340px at 8% 12%, rgba(203, 178, 121, 0.11), transparent 62%),
@@ -421,7 +423,7 @@
   <main class="wrap">
     <span class="eyebrow">기존 가입자 전용 · 1:1 점검</span>
     <h1>내 연금,<br /><span class="em">제대로 자라고 있나?</span></h1>
-    <p class="hero-sub">이미 가입해 둔 변액·연금보험이 있다면<br />3가지로 현재 상태를 먼저 점검해 보세요.</p>
+    <p class="hero-sub">이미 가입해 둔 연금이 있다면,<br />3가지로 지금 상태를 가볍게 점검해 보세요.</p>
 
     <section class="card card-emerald" aria-label="내 연금 자가 점검 체크리스트">
       <div class="card-head">
@@ -443,7 +445,7 @@
         </button>
       </div>
       <div class="check-status" id="checkStatus">
-        <b>해당되는 항목을 눌러 체크</b>하면 아래 점검 신청에 자동 반영됩니다.
+        <b>해당되는 항목을 누르면</b> 아래 신청에 자동 반영됩니다.
       </div>
     </section>
 
@@ -455,7 +457,7 @@
         <form id="checkForm" novalidate>
           <div class="field">
             <label for="cCompany">가입 보험사 (선택)</label>
-            <input type="text" id="cCompany" placeholder="예: KB라이프, 미래에셋생명, 삼성생명 등 (모르셔도 됩니다)" />
+            <input type="text" id="cCompany" placeholder="예: KB라이프, 미래에셋생명 등 (모르셔도 됨)" />
           </div>
 
           <div class="field">
@@ -518,7 +520,7 @@
           else checkedItems.delete(label);
 
           if (checkedItems.size === 0) {
-            statusEl.innerHTML = "<b>해당되는 항목을 눌러 체크</b>하면 아래 점검 신청에 자동 반영됩니다.";
+            statusEl.innerHTML = "<b>해당되는 항목을 누르면</b> 아래 신청에 자동 반영됩니다.";
           } else {
             statusEl.innerHTML = "<b>" + checkedItems.size + "개 항목 선택됨</b> · 아래 신청 시 함께 전달됩니다.";
           }
