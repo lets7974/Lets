@@ -43,9 +43,8 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html {
-      scroll-snap-type: none;
+      scroll-snap-type: y proximity;
       scroll-padding-top: 64px;
-      scroll-behavior: smooth;
       overflow-x: clip;
       overscroll-behavior-y: none;
       touch-action: pan-y;
@@ -3317,8 +3316,8 @@
       const KEY_MS = 500;
       const WHEEL_COOLDOWN_MS = 300;   // ignore the rest of one wheel/trackpad flick
       const WHEEL_GAP_MS = 160;        // events closer than this belong to the same flick
-      const SNAP_ON = "none";
-      const SNAP_ENABLED = false; // Allow natural free scrolling on all screens so tall cards never bounce away
+      const SNAP_ON = "y proximity";
+      const SNAP_ENABLED = true; // Keep snap scroll for middle sections; free scroll on first (#top) and last (.snap-cta)
       const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
       const root = document.documentElement;
       const nav = document.getElementById("siteNav");
@@ -3569,6 +3568,11 @@
         if (!last) return false;
         return window.scrollY >= Math.max(0, last.offsetTop - NAV_H) - 12;
       };
+      const isInFirstSection = () => {
+        const second = sections[1];
+        if (!second) return false;
+        return window.scrollY < Math.max(0, second.offsetTop - NAV_H) - 20;
+      };
 
       window.addEventListener("touchstart", (e) => {
         if (!SNAP_ENABLED) return;
@@ -3585,9 +3589,9 @@
         touch = null;
         touchBlocked = isDrawerOpen() || isModalOpen();
         if (touchBlocked) return;                    // drawer/menu touches: no page swipe, no page scroll behind
-        // On the last screen (form + footer), allow completely free native scrolling & tapping
+        // On the first screen (#top) and last screen (form + footer), allow free native scrolling & tapping
         const rawEl = e.target && e.target.closest ? e.target : null;
-        if (isInLastSection() || (rawEl && rawEl.closest(".snap-cta, #consult, footer"))) return;
+        if (isInFirstSection() || isInLastSection() || (rawEl && rawEl.closest("#top, .snap-cta, #consult, footer"))) return;
         // A new touch takes over from any running snap animation
         const interrupted = !!animRaf;
         if (animRaf) { animId++; cancelAnimationFrame(animRaf); animRaf = 0; }
@@ -3703,7 +3707,10 @@
         const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
         const dy = e.deltaY * unit;
         if (Math.abs(dy) < 0.5) return;
-        // On the last screen (form + footer), allow free native scrolling down to business info & back up
+        // On the first screen (#top) and last screen (form + footer), allow free native wheel scrolling
+        const second = sections[1];
+        const secondTop = second ? Math.max(0, second.offsetTop - NAV_H) : Infinity;
+        if (window.scrollY < secondTop - 20) return;
         const last = sections[sections.length - 1];
         const lastTop = last ? Math.max(0, last.offsetTop - NAV_H) : Infinity;
         if (window.scrollY >= lastTop - 12 && (dy > 0 || window.scrollY > lastTop + 20)) return;
