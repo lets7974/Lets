@@ -2582,15 +2582,11 @@
               <div class="desc">M사 미국주식형 (2005.07 설정) · 생명보험협회 공시실 기준</div>
             </div>
           </div>
-          <div style="margin-top:14px; padding:14px 16px; border-radius:14px; background:rgba(255,255,255,0.035); border:1px solid rgba(255,255,255,0.1); text-align:center;">
-            <div style="font-size:0.74rem; font-weight:700; color:var(--muted); margin-bottom:6px;">예시 · 1억을 M사 해당 수익률로 단순 환산 시</div>
-            <div class="mono" style="display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap;">
-              <span style="font-size:1.18rem; font-weight:800; color:#d8e5f5;">1억 원</span>
-              <span style="font-size:1.05rem; color:var(--gold); font-weight:800;">→</span>
-              <span id="heroKlia1Eok" style="font-size:1.42rem; font-weight:900; color:#ff6b7a;">약 9.31억 원</span>
-            </div>
-            <div id="heroKlia1EokSub" style="font-size:0.74rem; color:#9ec7b8; font-weight:700; margin-top:4px;">9억 3,115만 원 (원금 대비 9.31배)</div>
-            <div style="font-size:0.66rem; color:var(--muted); margin-top:6px;">※ 공시 수익률 단순 환산 예시 · 사업비·세금 별도 · 과거 실적은 미래 수익 보장 아님</div>
+          <div style="margin-top:14px; padding:16px 16px 13px; border-radius:14px; background:rgba(255,255,255,0.035); border:1px solid rgba(255,255,255,0.1); text-align:center;">
+            <div style="font-size:0.76rem; font-weight:700; color:var(--muted); margin-bottom:2px;">원금 대비 누적 성장</div>
+            <div id="heroKliaMult" class="mono" style="font-size:clamp(2.35rem, 9.5vw, 3.1rem); font-weight:900; color:#ff6b7a; line-height:1.12; letter-spacing:-0.02em;">9.31배</div>
+            <div id="heroKliaMultSub" style="font-size:0.8rem; color:#d8e5f5; font-weight:700; margin-top:5px;">21년간 원금이 9배 넘게 자란 공시 기록</div>
+            <div style="font-size:0.65rem; color:var(--muted); margin-top:6px;">※ 공시 누적 수익률 단순 배수 · 사업비·세금 별도 · 과거 실적은 미래 수익 보장 아님</div>
           </div>
         </div>
       </div>
@@ -3274,13 +3270,10 @@
         const pctNum = parseNum(d.cum);
         if (pctNum > 0) {
           const mult = 1 + pctNum / 100;
-          const manwon = Math.round(10000 * mult);
-          const eokInt = Math.floor(manwon / 10000);
-          const manRem = manwon % 10000;
-          const el1 = document.getElementById("heroKlia1Eok");
-          const el1Sub = document.getElementById("heroKlia1EokSub");
-          if (el1) el1.textContent = `약 ${mult.toFixed(2)}억 원`;
-          if (el1Sub) el1Sub.textContent = `${eokInt}억 ${manRem.toLocaleString("ko-KR")}만 원 (원금 대비 ${mult.toFixed(2)}배)`;
+          const elMult = document.getElementById("heroKliaMult");
+          const elMultSub = document.getElementById("heroKliaMultSub");
+          if (elMult) elMult.textContent = `${mult.toFixed(2)}배`;
+          if (elMultSub) elMultSub.textContent = `21년간 원금이 ${Math.floor(mult)}배 넘게 자란 공시 기록`;
         }
         const headKlia = document.getElementById("kliaCumHeadline");
         if (headKlia) headKlia.textContent = `21년 누적 ${d.cum}`;
