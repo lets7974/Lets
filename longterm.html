@@ -2620,7 +2620,7 @@
 
         <div class="hero-visual" style="margin-top:10px; padding:13px 14px; border-color:rgba(203,178,121,0.22); background:linear-gradient(180deg, rgba(16,26,42,0.94), rgba(11,18,31,0.97));">
           <div class="hv-top" style="margin-bottom:6px;">
-            <span>생명보험협회 공시 · M사 미국주식형</span>
+            <span style="color:#e6cf99; font-weight:800; font-size:0.84rem; letter-spacing:-0.015em;">같은 시간, 어떻게 준비하느냐의 차이</span>
             <span class="hv-tag"><span class="js-today">2026.12.14</span> 기준</span>
           </div>
           <div class="hv-gauge-wrap" style="gap:12px;">
@@ -2644,9 +2644,9 @@
             </div>
           </div>
           <div style="margin-top:9px; padding:10px 12px 9px; border-radius:12px; background:rgba(255,255,255,0.035); border:1px solid rgba(255,255,255,0.1); text-align:center;">
-            <div style="font-size:0.72rem; font-weight:700; color:var(--muted); margin-bottom:1px;">원금 대비 누적 성장</div>
+            <div style="font-size:0.74rem; font-weight:700; color:#9de2c8; margin-bottom:1px;">준비에 따라 이만큼 달라진 결과</div>
             <div id="heroKliaMult" class="mono" style="font-size:clamp(2.1rem, 8.2vw, 2.65rem); font-weight:900; color:#ff6b7a; line-height:1.08; letter-spacing:-0.02em;">9.31배</div>
-            <div id="heroKliaMultSub" style="font-size:0.76rem; color:#d8e5f5; font-weight:700; margin-top:3px;">21년간 원금이 9배 넘게 자란 공시 기록</div>
+            <div id="heroKliaMultSub" style="font-size:0.75rem; color:#d8e5f5; font-weight:700; margin-top:3px; line-height:1.35;">어디에 담아 두었는지가 21년 뒤 9배의 차이를 만들었습니다</div>
             <div style="font-size:0.62rem; color:var(--muted); margin-top:4px;">※ 공시 누적 수익률 단순 배수 · 사업비·세금 별도 · 과거 실적은 미래 수익 보장 아님</div>
           </div>
         </div>
@@ -3334,7 +3334,7 @@
           const elMult = document.getElementById("heroKliaMult");
           const elMultSub = document.getElementById("heroKliaMultSub");
           if (elMult) elMult.textContent = `${mult.toFixed(2)}배`;
-          if (elMultSub) elMultSub.textContent = `21년간 원금이 ${Math.floor(mult)}배 넘게 자란 공시 기록`;
+          if (elMultSub) elMultSub.textContent = `어디에 담아 두었는지가 21년 뒤 ${Math.floor(mult)}배의 차이를 만들었습니다`;
         }
         const headKlia = document.getElementById("kliaCumHeadline");
         if (headKlia) headKlia.textContent = `21년 누적 ${d.cum}`;
