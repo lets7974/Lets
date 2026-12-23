@@ -2505,15 +2505,20 @@
               letter-spacing: -0.02em;
             }
             .hcc-pill {
-              font-size: 0.66rem;
-              font-weight: 700;
-              color: #9de2c8;
-              padding: 3px 9px;
+              font-size: 0.69rem;
+              font-weight: 800;
+              color: #081814;
+              padding: 5px 11px;
               border-radius: 999px;
-              background: rgba(52, 183, 130, 0.12);
-              border: 1px solid rgba(52, 183, 130, 0.32);
+              background: linear-gradient(135deg, #4ad09a, #2da878);
+              border: 1px solid rgba(116, 232, 184, 0.55);
+              box-shadow: 0 4px 12px rgba(45, 168, 120, 0.28);
+              text-decoration: none;
               white-space: nowrap;
+              transition: transform 0.14s ease, filter 0.14s ease;
             }
+            .hcc-pill:hover { filter: brightness(1.06); }
+            .hcc-pill:active { transform: scale(0.96); }
             .hcc-list {
               display: flex;
               flex-direction: column;
@@ -2581,7 +2586,7 @@
           <div class="hero-check-card" role="group" aria-label="내 연금 자가 점검 체크리스트">
             <div class="hcc-head">
               <span class="hcc-title">혹시 지금 내 연금도 이런가요?</span>
-              <span class="hcc-pill">자가 점검 · 3문항</span>
+              <a class="hcc-pill" href="#consult">연금 점검 신청 →</a>
             </div>
             <div class="hcc-list">
               <button type="button" class="hcc-item" aria-pressed="false" onclick="toggleHeroCheck(this)">
