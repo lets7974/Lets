@@ -43,8 +43,9 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html {
-      scroll-snap-type: y proximity;
+      scroll-snap-type: none;
       scroll-padding-top: 64px;
+      scroll-behavior: smooth;
       overflow-x: clip;
       overscroll-behavior-y: none;
       touch-action: pan-y;
@@ -3316,8 +3317,8 @@
       const KEY_MS = 500;
       const WHEEL_COOLDOWN_MS = 300;   // ignore the rest of one wheel/trackpad flick
       const WHEEL_GAP_MS = 160;        // events closer than this belong to the same flick
-      const SNAP_ON = "y proximity";
-      const SNAP_ENABLED = true; // Keep snap scroll for middle sections; free scroll on first (#top) and last (.snap-cta)
+      const SNAP_ON = "none";
+      const SNAP_ENABLED = false; // 100% free scrolling everywhere per user request
       const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
       const root = document.documentElement;
       const nav = document.getElementById("siteNav");
