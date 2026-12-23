@@ -43,8 +43,9 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html {
-      scroll-snap-type: y proximity;
+      scroll-snap-type: none;
       scroll-padding-top: 64px;
+      scroll-behavior: smooth;
       overflow-x: clip;
       overscroll-behavior-y: none;
       touch-action: pan-y;
@@ -3316,7 +3317,8 @@
       const KEY_MS = 500;
       const WHEEL_COOLDOWN_MS = 300;   // ignore the rest of one wheel/trackpad flick
       const WHEEL_GAP_MS = 160;        // events closer than this belong to the same flick
-      const SNAP_ON = "y proximity";
+      const SNAP_ON = "none";
+      const SNAP_ENABLED = false; // Allow natural free scrolling on all screens so tall cards never bounce away
       const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
       const root = document.documentElement;
       const nav = document.getElementById("siteNav");
@@ -3569,6 +3571,7 @@
       };
 
       window.addEventListener("touchstart", (e) => {
+        if (!SNAP_ENABLED) return;
         if (e.touches.length !== 1) {
           // Pinch / second finger mid-drag: cancel the active drag and settle back cleanly
           if (touch && touch.dragging) {
@@ -3695,6 +3698,7 @@
       let lastWheelAt = -1e9;
 
       window.addEventListener("wheel", (e) => {
+        if (!SNAP_ENABLED) return;
         if (isDrawerOpen() || isModalOpen() || e.ctrlKey) return;
         const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
         const dy = e.deltaY * unit;
@@ -3715,6 +3719,7 @@
 
       /* --- Keyboard: ArrowUp/Down, PageUp/Down, Home/End -> 500ms --- */
       window.addEventListener("keydown", (e) => {
+        if (!SNAP_ENABLED) return;
         if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
         if (isDrawerOpen() || isModalOpen()) return;
         const el = e.target && e.target.closest ? e.target : null;
