@@ -2191,6 +2191,204 @@
       #performance .vs-grid { gap: 8px; }
       #performance .legend-row { margin-bottom: 6px; font-size: 0.76rem; }
     }
+
+    /* === In-page 2-step DB lead form === */
+    .db-card {
+      background: linear-gradient(160deg, rgba(18, 34, 58, 0.96), rgba(11, 22, 39, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 26px 22px;
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: left;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .db-step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .db-step-time { color: var(--muted); font-weight: 600; }
+    .db-back-btn {
+      background: none;
+      border: none;
+      color: #a8bed8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .db-back-btn:hover { color: #fff; }
+    .db-progress {
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .db-progress-bar {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      transition: width 0.25s ease;
+    }
+    .db-q-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #f4f7fb;
+      margin: 16px 0 9px;
+    }
+    .db-q-label:first-of-type { margin-top: 4px; }
+    .db-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .db-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .db-stack { display: flex; flex-direction: column; gap: 8px; }
+    .db-opt {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(8, 17, 31, 0.85);
+      color: #c5d4e8;
+      border-radius: 12px;
+      padding: 12px 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .db-opt-left { text-align: left; padding: 12px 14px; }
+    .db-opt:hover { border-color: rgba(16, 185, 129, 0.55); color: #fff; }
+    .db-opt.is-selected {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1.5px solid #10b981;
+      color: #fff;
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25);
+    }
+    .db-summary-pill {
+      background: rgba(14, 42, 60, 0.85);
+      border: 1px solid rgba(72, 132, 168, 0.4);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+    .db-input {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(8, 17, 31, 0.92);
+      color: #fff;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .db-input:focus { border-color: #10b981; }
+    .db-input::placeholder { color: #6f849f; }
+    .db-pref-note {
+      font-size: 0.74rem;
+      color: #74ccae;
+      margin-top: 8px;
+    }
+    .db-consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-top: 16px;
+      font-size: 0.76rem;
+      color: #b7c8de;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+    .db-consent input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      accent-color: #10b981;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .db-submit {
+      width: 100%;
+      margin-top: 20px;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      font-family: inherit;
+      color: #fff;
+      background: linear-gradient(135deg, #0fb17b, #0c9466);
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+      box-shadow: 0 10px 26px rgba(15, 177, 123, 0.28);
+    }
+    .db-submit:hover { transform: translateY(-1px); }
+    .db-submit:disabled { opacity: 0.65; cursor: wait; transform: none; }
+    .db-err {
+      color: #ff8b96;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 10px;
+      min-height: 1.1em;
+    }
+    .db-legal {
+      font-size: 0.72rem;
+      color: #7f94b0;
+      text-align: center;
+      line-height: 1.5;
+      margin: 14px auto 0;
+      max-width: 520px;
+    }
+    .db-backup {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: #9cb2cc;
+    }
+    .db-backup a {
+      color: #d8e5f5;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .db-done {
+      text-align: center;
+      padding: 18px 8px 10px;
+    }
+    .db-done-icon {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1.5px solid #10b981;
+      color: #34d399;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 900;
+    }
+    .db-done h3 { font-size: 1.25rem; color: #fff; margin: 0 0 8px; }
+    .db-done p { font-size: 0.88rem; color: #b7c8de; line-height: 1.6; margin: 0; }
+    .db-hidden { display: none !important; }
+    @media (max-width: 480px) {
+      .db-card { padding: 20px 16px; border-radius: 18px; }
+      .db-opt { font-size: 0.8rem; padding: 11px 6px; }
+    }
   </style>
 </head>
 <body>
@@ -2334,7 +2532,7 @@
             <div class="hero-gain-note" style="margin-top:11px;">장기 적립·복리 개념 예시 · 시장 변동에 따라 원금 손실 가능</div>
           </div>
           <div class="hero-cta-row">
-            <a href="https://naver.me/GO6vH2er" target="_blank" rel="noopener" class="btn-glow">연금 상담 신청 →</a>
+            <a href="#consult" class="btn-glow">내 조건 비교표 받기 →</a>
           </div>
         </div>
 
@@ -2769,12 +2967,88 @@
   <div class="snap-screen snap-cta">
     <section id="consult">
       <div class="wrap">
-        <div class="cta-banner">
-          <div class="cta-eyebrow">1:1 내 계좌 점검 · 펀드 구성 관리</div>
-          <h2>미래의 나를 지키는 자산,<br /><span class="hl">지금 바로 점검</span>받아 보세요</h2>
-          <p>보유 중인 연금 계좌의 <strong>펀드</strong>를 점검하고,<br />미국 S&amp;P 500 중심의 <strong>맞춤 펀드 구성·관리</strong>를 안내해 드립니다.</p>
-          <a href="https://naver.me/GO6vH2er" target="_blank" rel="noopener" class="cta-big-btn">연금 상담 신청 →</a>
-          <div class="cta-foot">카톡/문자로 먼저 안내해 드립니다.</div>
+        <div class="cta-banner" style="padding:36px 20px;">
+          <div class="cta-eyebrow">1:1 비과세 장기 비교표 신청</div>
+          <h2>내 조건에 맞는<br /><span class="hl">장기 비교표</span> 받아보기</h2>
+          <p style="margin-bottom:22px;">전화 먼저 드리지 않고 <strong>카톡·문자</strong>로 먼저 보내드립니다.</p>
+
+          <form id="dbLeadForm" class="db-card" novalidate>
+            <!-- STEP 1 -->
+            <div id="dbStep1">
+              <div class="db-step-top">
+                <span>STEP 1 / 2</span>
+                <span class="db-step-time">약 20초 소요</span>
+              </div>
+              <div class="db-progress"><div class="db-progress-bar" style="width:50%;"></div></div>
+
+              <span class="db-q-label">1. 월 납입 계획 (대략적인 금액)</span>
+              <div class="db-grid-2" data-group="monthly_plan">
+                <button type="button" class="db-opt" data-value="30만 원">30만 원</button>
+                <button type="button" class="db-opt is-selected" data-value="50만 원">50만 원</button>
+                <button type="button" class="db-opt" data-value="100만 원+">100만 원+</button>
+                <button type="button" class="db-opt" data-value="일시납">일시납</button>
+              </div>
+
+              <span class="db-q-label">2. 현재 연금·장기 자산 보유 여부</span>
+              <div class="db-grid-3" data-group="current_pension">
+                <button type="button" class="db-opt" data-value="없음 (신규)">없음 (신규)</button>
+                <button type="button" class="db-opt is-selected" data-value="보유 중 (점검)">보유 중 (점검)</button>
+                <button type="button" class="db-opt" data-value="잘 모름">잘 모름</button>
+              </div>
+
+              <span class="db-q-label">3. 받아보고 싶은 안내</span>
+              <div class="db-stack" data-group="request_topic">
+                <button type="button" class="db-opt db-opt-left is-selected" data-value="S&amp;P 500 20년 비과세 장기 비교표">✓ &nbsp;월 납입 기준 · 20년 S&amp;P 500 비교표</button>
+                <button type="button" class="db-opt db-opt-left" data-value="기존 연금 수익률·사업비 점검">기존 연금 수익률·사업비 점검</button>
+              </div>
+
+              <button type="button" id="dbNextBtn" class="db-submit">다음 · 받을 연락처 입력 →</button>
+            </div>
+
+            <!-- STEP 2 -->
+            <div id="dbStep2" class="db-hidden">
+              <div class="db-step-top">
+                <span>STEP 2 / 2</span>
+                <button type="button" id="dbBackBtn" class="db-back-btn">← 이전 단계</button>
+              </div>
+              <div class="db-progress"><div class="db-progress-bar" style="width:100%;"></div></div>
+
+              <div id="dbSummaryPill" class="db-summary-pill">선택: 월 50만 원 · 보유 중 (점검) · S&amp;P 500 20년 비과세 장기 비교표</div>
+
+              <label class="db-q-label" for="dbName">성함</label>
+              <input id="dbName" name="name" type="text" class="db-input" placeholder="홍길동" autocomplete="name" required />
+
+              <label class="db-q-label" for="dbPhone">휴대폰 번호</label>
+              <input id="dbPhone" name="phone" type="tel" inputmode="numeric" class="db-input" placeholder="010-0000-0000" autocomplete="tel" required />
+
+              <span class="db-q-label">선호 연락 방식</span>
+              <div class="db-grid-3" data-group="contact_pref">
+                <button type="button" class="db-opt is-selected" data-value="카톡 우선">카톡 우선</button>
+                <button type="button" class="db-opt" data-value="문자">문자</button>
+                <button type="button" class="db-opt" data-value="전화">전화</button>
+              </div>
+              <div class="db-pref-note">선택하신 방식 외에는 먼저 전화드리지 않아요.</div>
+
+              <label class="db-consent">
+                <input id="dbConsent" type="checkbox" checked required />
+                <span>[필수] 개인정보 수집·이용 동의 (신청하신 비교표 전달 및 상담 목적 한정, 제3자 마케팅 제공 없음)</span>
+              </label>
+
+              <div id="dbErr" class="db-err" role="alert"></div>
+              <button type="submit" id="dbSubmitBtn" class="db-submit">비교표 신청 완료하기 →</button>
+            </div>
+
+            <!-- DONE -->
+            <div id="dbDone" class="db-done db-hidden">
+              <div class="db-done-icon">✓</div>
+              <h3>신청이 접수되었습니다</h3>
+              <p id="dbDoneText">선택하신 방식(카톡 우선)으로<br /><strong>장기 비교표</strong>를 먼저 보내드리겠습니다.</p>
+              <button type="button" id="dbResetBtn" class="db-opt" style="margin-top:18px; width:100%;">다른 조건으로 다시 신청하기</button>
+            </div>
+          </form>
+
+          <p class="db-legal">※ 가정치 기반 참고 비교표 · 시장 변동에 따라 원금 손실 가능<br />무단 영업전화 및 제3자 마케팅 제공 없음</p>
+          <div class="db-backup">네이버 폼이 더 편하신가요? <a href="https://naver.me/GO6vH2er" target="_blank" rel="noopener">네이버 폼으로 신청하기 →</a></div>
         </div>
       </div>
     </section>
@@ -3505,6 +3779,147 @@
     });
     document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
     modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+    /* === In-page 2-step DB lead form logic === */
+    (function () {
+      const form = document.getElementById("dbLeadForm");
+      if (!form) return;
+
+      const step1 = document.getElementById("dbStep1");
+      const step2 = document.getElementById("dbStep2");
+      const done = document.getElementById("dbDone");
+      const nextBtn = document.getElementById("dbNextBtn");
+      const backBtn = document.getElementById("dbBackBtn");
+      const resetBtn = document.getElementById("dbResetBtn");
+      const summaryPill = document.getElementById("dbSummaryPill");
+      const nameInput = document.getElementById("dbName");
+      const phoneInput = document.getElementById("dbPhone");
+      const consentInput = document.getElementById("dbConsent");
+      const errBox = document.getElementById("dbErr");
+      const submitBtn = document.getElementById("dbSubmitBtn");
+      const doneText = document.getElementById("dbDoneText");
+
+      const state = {
+        monthly_plan: "50만 원",
+        current_pension: "보유 중 (점검)",
+        request_topic: "S&P 500 20년 비과세 장기 비교표",
+        contact_pref: "카톡 우선"
+      };
+
+      function updateSummary() {
+        summaryPill.textContent = "선택: " + state.monthly_plan + " · " + state.current_pension + " · " + state.request_topic;
+      }
+
+      form.querySelectorAll("[data-group]").forEach((group) => {
+        const key = group.getAttribute("data-group");
+        group.querySelectorAll(".db-opt").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            group.querySelectorAll(".db-opt").forEach((b) => {
+              b.classList.remove("is-selected");
+              if (key === "request_topic") b.textContent = b.textContent.replace(/^✓\s*/, "");
+            });
+            btn.classList.add("is-selected");
+            if (key === "request_topic") btn.innerHTML = "✓ &nbsp;" + btn.textContent.trim();
+            state[key] = btn.getAttribute("data-value");
+            updateSummary();
+          });
+        });
+      });
+
+      nextBtn.addEventListener("click", () => {
+        updateSummary();
+        step1.classList.add("db-hidden");
+        step2.classList.remove("db-hidden");
+        errBox.textContent = "";
+        setTimeout(() => nameInput.focus(), 50);
+      });
+
+      backBtn.addEventListener("click", () => {
+        step2.classList.add("db-hidden");
+        step1.classList.remove("db-hidden");
+        errBox.textContent = "";
+      });
+
+      resetBtn.addEventListener("click", () => {
+        done.classList.add("db-hidden");
+        step1.classList.remove("db-hidden");
+        nameInput.value = "";
+        phoneInput.value = "";
+        errBox.textContent = "";
+      });
+
+      phoneInput.addEventListener("input", (e) => {
+        const d = e.target.value.replace(/\D/g, "").slice(0, 11);
+        if (d.length <= 3) e.target.value = d;
+        else if (d.length <= 7) e.target.value = d.slice(0, 3) + "-" + d.slice(3);
+        else e.target.value = d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errBox.textContent = "";
+
+        const name = nameInput.value.trim();
+        const phone = phoneInput.value.trim();
+        const digits = phone.replace(/\D/g, "");
+
+        if (!name) {
+          errBox.textContent = "성함을 입력해 주세요.";
+          nameInput.focus();
+          return;
+        }
+        if (digits.length < 10 || digits.length > 11) {
+          errBox.textContent = "올바른 휴대폰 번호를 입력해 주세요.";
+          phoneInput.focus();
+          return;
+        }
+        if (!consentInput.checked) {
+          errBox.textContent = "개인정보 수집·이용에 동의해 주세요.";
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "접수 중입니다...";
+
+        try {
+          const payload = {
+            _subject: "[심원에셋 연금 비교표 신청] " + name + " (" + state.monthly_plan + " / " + state.contact_pref + ")",
+            _template: "table",
+            _captcha: "false",
+            성함: name,
+            연락처: phone,
+            선호연락방식: state.contact_pref,
+            월납입계획: state.monthly_plan,
+            기존연금보유: state.current_pension,
+            요청자료: state.request_topic,
+            신청페이지: window.location.href,
+            신청시각: new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul" })
+          };
+
+          const res = await fetch("https://formsubmit.co/ajax/lets7974@gmail.com", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (!res.ok) throw new Error("HTTP " + res.status);
+
+          doneText.innerHTML =
+            "<strong>" + name + "</strong>님, 선택하신 방식(<strong>" + state.contact_pref + "</strong>)으로<br />" +
+            "<strong>" + state.request_topic + "</strong>를 먼저 보내드리겠습니다.";
+          step2.classList.add("db-hidden");
+          done.classList.remove("db-hidden");
+        } catch (err) {
+          errBox.innerHTML = "일시적 오류가 발생했어요. 아래 <a href='https://naver.me/GO6vH2er' target='_blank' rel='noopener' style='color:#ffd6dc;text-decoration:underline;'>네이버 폼</a>으로 신청해 주세요.";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "비교표 신청 완료하기 →";
+        }
+      });
+    })();
   </script>
 </body>
 </html>
