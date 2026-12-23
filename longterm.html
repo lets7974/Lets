@@ -43,7 +43,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html {
-      scroll-snap-type: y mandatory;
+      scroll-snap-type: y proximity;
       scroll-padding-top: 64px;
       overflow-x: clip;
       overscroll-behavior-y: none;
@@ -3305,7 +3305,7 @@
       const KEY_MS = 500;
       const WHEEL_COOLDOWN_MS = 300;   // ignore the rest of one wheel/trackpad flick
       const WHEEL_GAP_MS = 160;        // events closer than this belong to the same flick
-      const SNAP_ON = "y mandatory";
+      const SNAP_ON = "y proximity";
       const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
       const root = document.documentElement;
       const nav = document.getElementById("siteNav");
@@ -3551,6 +3551,11 @@
       let swipeEndedAt = -1e9;
       const maxScrollY = () => Math.max(0, root.scrollHeight - window.innerHeight);
       const clampY = (y) => Math.max(0, Math.min(maxScrollY(), y));
+      const isInLastSection = () => {
+        const last = sections[sections.length - 1];
+        if (!last) return false;
+        return window.scrollY >= Math.max(0, last.offsetTop - NAV_H) - 12;
+      };
 
       window.addEventListener("touchstart", (e) => {
         if (e.touches.length !== 1) {
@@ -3566,6 +3571,9 @@
         touch = null;
         touchBlocked = isDrawerOpen() || isModalOpen();
         if (touchBlocked) return;                    // drawer/menu touches: no page swipe, no page scroll behind
+        // On the last screen (form + footer), allow completely free native scrolling & tapping
+        const rawEl = e.target && e.target.closest ? e.target : null;
+        if (isInLastSection() || (rawEl && rawEl.closest(".snap-cta, #consult, footer"))) return;
         // A new touch takes over from any running snap animation
         const interrupted = !!animRaf;
         if (animRaf) { animId++; cancelAnimationFrame(animRaf); animRaf = 0; }
@@ -3680,6 +3688,10 @@
         const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
         const dy = e.deltaY * unit;
         if (Math.abs(dy) < 0.5) return;
+        // On the last screen (form + footer), allow free native scrolling down to business info & back up
+        const last = sections[sections.length - 1];
+        const lastTop = last ? Math.max(0, last.offsetTop - NAV_H) : Infinity;
+        if (window.scrollY >= lastTop - 12 && (dy > 0 || window.scrollY > lastTop + 20)) return;
         e.preventDefault();
         const now = performance.now();
         const gap = now - lastWheelAt;
