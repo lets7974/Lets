@@ -2544,6 +2544,14 @@
               <span style="display:inline-flex; align-items:center; gap:4px; font-size:0.7rem; font-weight:800; color:var(--emerald); background:var(--emerald-soft); padding:2px 8px; border-radius:999px; white-space:nowrap;"><span style="width:6px; height:6px; border-radius:50%; background:var(--emerald);"></span>LIVE</span>
             </div>
             <div class="chart-stat-sub" id="chartSub">2000년 말(1,320.28) 대비 +435.2% 상승</div>
+            <div id="esFuturesBar" style="margin-top:8px; display:none; align-items:center; justify-content:space-between; gap:10px; background:#F4F7FC; border:1px solid #E2E8F0; border-radius:10px; padding:7px 11px; max-width:340px;">
+              <span style="font-size:0.78rem; font-weight:700; color:#334155; white-space:nowrap;">미니선물 S&amp;P500</span>
+              <span style="display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+                <span id="esFutVal" class="mono" style="font-size:0.86rem; font-weight:800; color:#0f172a;"></span>
+                <span id="esFutChg" class="mono" style="font-size:0.78rem; font-weight:800;"></span>
+                <span style="font-size:0.68rem; font-weight:600; color:#64748b;">지연</span>
+              </span>
+            </div>
           </div>
           <div class="seg-group">
             <button type="button" class="seg-btn active" data-range="all">26년 전체</button>
@@ -3200,6 +3208,33 @@
       }
       refreshSp500();
       setInterval(refreshSp500, 10000);
+    })();
+
+    (function startEsFutures() {
+      async function refreshEs() {
+        try {
+          const res = await fetch("/api/sp500-futures", { cache: "no-store" });
+          if (!res.ok) return;
+          const d = await res.json();
+          if (!d || typeof d.price !== "number" || d.price <= 0) return;
+          const bar = document.getElementById("esFuturesBar");
+          const valEl = document.getElementById("esFutVal");
+          const chgEl = document.getElementById("esFutChg");
+          if (!bar || !valEl || !chgEl) return;
+          valEl.textContent = d.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          if (typeof d.changePct === "number") {
+            const sign = d.changePct > 0 ? "+" : "";
+            const arrow = d.changePct > 0 ? "▲ " : (d.changePct < 0 ? "▼ " : "");
+            chgEl.textContent = `${arrow}${sign}${d.changePct.toFixed(2)}%`;
+            chgEl.style.color = d.changePct > 0 ? "#d92d3a" : (d.changePct < 0 ? "#2563eb" : "#4b5563");
+          } else {
+            chgEl.textContent = "";
+          }
+          bar.style.display = "flex";
+        } catch (e) {}
+      }
+      refreshEs();
+      setInterval(refreshEs, 15000);
     })();
 
     (async function loadLiveKlia() {
