@@ -2289,25 +2289,20 @@
 
     /* ============================================================
        Mobile one-screen fit v2 (360×680 ~ 430×932 phones, incl. KakaoTalk in-app browser)
-       - Sections now land exactly under the 52px sticky nav (was 64px) → no 12px bottom loss.
-       - Bottom 64px "float safe" strip keeps card text clear of the in-app browser's
-         floating ↑ (scroll-to-top) button, which sits at bottom-center ~20–58px above the edge.
-       - Tier 1 (all phones ≤768px) compacts every snap screen.
+       - Sections land exactly under the 52px sticky nav (was 64px) → no 12px bottom loss.
+       - Tier 1 (all phones ≤768px) compacts every snap screen so its content ends above the bottom edge.
        - Tier 2 (short phones ≤820px tall) compacts further so 360×680 still fits.
+       - Normal, symmetric bottom padding is kept (no reserved strip): the in-app browser's
+         floating ↑ button is left exactly as the browser draws it.
        ============================================================ */
 @media (max-width: 768px) {
-  /* bottom "float safe" strip keeps card text clear of the in-app browser's floating ↑ button */
   section.snap-screen,
   #faq.snap-screen {
     padding-top: 6px;
-    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    padding-bottom: 8px;
   }
   .hero.snap-screen {
-    padding: calc(var(--nav-h) + 2px) 0 calc(60px + env(safe-area-inset-bottom));
-  }
-  .snap-cta .site-footer,
-  .snap-cta footer {
-    padding: 10px 0 calc(58px + env(safe-area-inset-bottom));
+    padding: calc(var(--nav-h) + 2px) 0 4px;
   }
 
   /* ---------- #top hero (T1) ---------- */
