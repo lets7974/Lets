@@ -1583,11 +1583,14 @@
       font-weight: 900;
       white-space: nowrap;
       cursor: pointer;
+      font-family: inherit;
       width: 100%;
       max-width: 380px;
       margin: 0 auto;
       box-shadow: 0 10px 26px rgba(37, 79, 153, 0.28);
     }
+    .cta-big-btn:hover { background: #1d3f7d; }
+    .cta-big-btn:focus-visible { outline: 3px solid rgba(37, 79, 153, 0.35); outline-offset: 2px; }
 
     .cta-foot {
       font-size: clamp(0.8rem, 2.9vw, 0.9rem);
@@ -1630,6 +1633,98 @@
       background: var(--emerald); color: #ffffff; border: none;
       padding: 9px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 800; text-decoration: none;
     }
+
+    /* Step-2 consultation lead modal */
+    #formModal { padding: 14px; }
+    .lead-modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: calc(100svh - 28px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 20px 18px 18px;
+      box-shadow: 0 24px 60px rgba(15, 30, 60, 0.24);
+    }
+    .lead-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .lead-step {
+      display: inline-flex; align-items: center;
+      background: #eef3fb; color: #254F99;
+      border-radius: 999px; padding: 3px 10px;
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.01em; line-height: 1.5;
+    }
+    .lead-title {
+      font-size: 1.16rem; font-weight: 900; color: #111827;
+      line-height: 1.28; letter-spacing: -0.02em; margin: 7px 0 3px;
+      word-break: keep-all;
+    }
+    .lead-sub { font-size: 0.8rem; color: #5b6676; line-height: 1.45; }
+    .lead-close {
+      flex-shrink: 0; border: 1px solid #e2e8f0; background: #f1f5fb; color: #111827;
+      border-radius: 999px; padding: 5px 11px;
+      font-family: inherit; font-size: 0.75rem; font-weight: 700; line-height: 1.4; cursor: pointer;
+    }
+    .lead-progress { height: 5px; border-radius: 999px; background: #eef3fb; overflow: hidden; margin: 12px 0 12px; }
+    .lead-progress-bar { height: 100%; width: 100%; background: #254F99; border-radius: 999px; }
+    .lead-label {
+      display: block; font-size: 0.82rem; font-weight: 800; color: #111827;
+      margin: 12px 0 6px; line-height: 1.35;
+    }
+    .lead-optional { font-weight: 600; color: #5b6676; font-size: 0.76rem; }
+    .lead-input, .lead-memo {
+      width: 100%; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 12px 13px; font-family: inherit; font-size: 1rem; color: #111827;
+      background: #ffffff; outline: none; line-height: 1.4;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      -webkit-appearance: none; appearance: none;
+    }
+    .lead-input::placeholder, .lead-memo::placeholder { color: #94a3b8; }
+    .lead-input:focus, .lead-memo:focus {
+      border-color: #254F99;
+      box-shadow: 0 0 0 3px rgba(37, 79, 153, 0.14);
+    }
+    .lead-memo { min-height: 68px; resize: vertical; font-size: 0.92rem; line-height: 1.45; }
+    .lead-prefs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .lead-pref {
+      border: 1px solid #e2e8f0; background: #ffffff; color: #374151;
+      border-radius: 12px; padding: 10px 6px; min-height: 44px;
+      font-family: inherit; font-size: 0.88rem; font-weight: 800; cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .lead-pref.is-selected {
+      background: #eef3fb; border-color: #254F99; color: #254F99;
+      box-shadow: inset 0 0 0 1px #254F99;
+    }
+    .lead-pref-note { font-size: 0.73rem; color: #5b6676; margin-top: 6px; line-height: 1.4; }
+    .lead-consent {
+      display: flex; align-items: flex-start; gap: 8px;
+      margin-top: 14px; font-size: 0.78rem; color: #374151; line-height: 1.45; cursor: pointer;
+    }
+    .lead-consent input { width: 17px; height: 17px; margin-top: 2px; flex-shrink: 0; accent-color: #254F99; }
+    .lead-err { min-height: 18px; margin-top: 8px; font-size: 0.79rem; font-weight: 700; color: #b42318; line-height: 1.4; }
+    .lead-submit {
+      width: 100%; min-height: 52px; margin-top: 4px; border: none; border-radius: 14px;
+      background: #254F99; color: #ffffff;
+      font-family: inherit; font-size: 1rem; font-weight: 900; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(37, 79, 153, 0.26);
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    .lead-submit:hover { background: #1d3f7d; }
+    .lead-submit:disabled { opacity: 0.65; cursor: default; }
+    .lead-done { text-align: center; padding: 10px 2px 2px; }
+    .lead-done-icon {
+      width: 52px; height: 52px; border-radius: 50%; margin: 6px auto 12px;
+      background: #eef3fb; color: #254F99; font-size: 1.45rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lead-done h3 { font-size: 1.1rem; font-weight: 900; color: #111827; margin-bottom: 8px; }
+    .lead-done p { font-size: 0.88rem; color: #5b6676; line-height: 1.55; margin-bottom: 16px; }
+    .lead-done p strong { color: #111827; }
+    .lead-hidden { display: none !important; }
 
     footer {
       padding: 24px 0 10px;
@@ -2755,7 +2850,7 @@
           <div class="cta-eyebrow">1:1 내 계좌 점검 · 펀드 구성 관리</div>
           <h2>미래의 나를 지키는 자산,<br /><span class="hl">지금 바로 점검</span>받아 보세요</h2>
           <p>보유 중인 연금 계좌의 <strong>펀드</strong>를 점검하고,<br />미국 S&amp;P 500 중심의 <strong>맞춤 펀드 구성·관리</strong>를 안내해 드립니다.</p>
-          <a href="https://naver.me/GO6vH2er" target="_blank" rel="noopener" class="cta-big-btn">연금 상담 신청 →</a>
+          <button type="button" id="openLeadModalBtn" class="cta-big-btn" aria-haspopup="dialog">연금 상담 신청 →</button>
           <div class="cta-foot">카톡/문자로 먼저 안내해 드립니다.</div>
         </div>
       </div>
@@ -2770,13 +2865,50 @@
     </footer>
   </div>
 
-  <div class="modal-backdrop" id="formModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-box">
-      <h3 id="modalTitle">네이버 폼 주소 연결 안내</h3>
-      <p>상담 신청을 받으실 네이버 폼 URL(예: https://naver.me/...)을 참깨에게 알려주시면 이 버튼에 바로 연결해 드립니다.</p>
-      <div class="modal-actions">
-        <button type="button" class="btn-ghost" id="closeModalBtn">닫기</button>
-        <a href="prompt:네이버 폼 상담 링크 연결해 줘" class="btn-send">참깨에게 링크 알려주기</a>
+  <div class="modal-backdrop" id="formModal" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
+    <div class="lead-modal-box" id="leadModalBox">
+      <div id="leadFormWrap">
+        <div class="lead-head">
+          <div>
+            <span class="lead-step">STEP 2 / 2 · 약 20초</span>
+            <h3 class="lead-title" id="leadModalTitle">연금 상담 신청</h3>
+            <div class="lead-sub">카톡·문자로 먼저 안내해 드립니다.</div>
+          </div>
+          <button type="button" class="lead-close" id="leadCloseBtn" aria-label="닫기">닫기 ✕</button>
+        </div>
+        <div class="lead-progress"><div class="lead-progress-bar"></div></div>
+        <form id="leadForm" novalidate>
+          <label class="lead-label" for="leadName">성함</label>
+          <input id="leadName" name="name" type="text" class="lead-input" placeholder="홍길동" autocomplete="name" maxlength="40" required />
+
+          <label class="lead-label" for="leadPhone">연락처</label>
+          <input id="leadPhone" name="phone" type="tel" inputmode="numeric" class="lead-input" placeholder="010-0000-0000" autocomplete="tel" maxlength="13" required />
+
+          <span class="lead-label" id="leadPrefLabel">선호 연락 방식</span>
+          <div class="lead-prefs" role="group" aria-labelledby="leadPrefLabel">
+            <button type="button" class="lead-pref is-selected" data-value="카톡 우선" aria-pressed="true">카톡</button>
+            <button type="button" class="lead-pref" data-value="문자" aria-pressed="false">문자</button>
+            <button type="button" class="lead-pref" data-value="전화" aria-pressed="false">전화</button>
+          </div>
+          <div class="lead-pref-note">선택하신 방식 외에는 먼저 전화드리지 않아요.</div>
+
+          <label class="lead-label" for="leadMemo">간단 메모 <span class="lead-optional">(선택)</span></label>
+          <textarea id="leadMemo" name="memo" class="lead-memo" rows="2" maxlength="300" placeholder="예) 가입 보험사, 궁금한 점"></textarea>
+
+          <label class="lead-consent">
+            <input id="leadConsent" type="checkbox" checked required />
+            <span>[필수] 개인정보 수집·이용 동의 (신청하신 상담 안내 및 연락 목적 한정, 제3자 마케팅 제공 없음)</span>
+          </label>
+
+          <div id="leadErr" class="lead-err" role="alert"></div>
+          <button type="submit" id="leadSubmitBtn" class="lead-submit">상담 신청 →</button>
+        </form>
+      </div>
+      <div id="leadDone" class="lead-done lead-hidden">
+        <div class="lead-done-icon" aria-hidden="true">✓</div>
+        <h3>신청이 접수되었습니다</h3>
+        <p id="leadDoneText"></p>
+        <button type="button" id="leadDoneCloseBtn" class="lead-submit">닫기</button>
       </div>
     </div>
   </div>
@@ -3376,7 +3508,7 @@
       window.addEventListener("touchmove", (e) => {
         if (touchBlocked) {
           // Allow native scroll/pan/pinch inside the account proof modal image or monthly table
-          if (e.target && e.target.closest && e.target.closest("#proofImgWrap, #proofTableWrap")) return;
+          if (e.target && e.target.closest && e.target.closest("#proofImgWrap, #proofTableWrap, #leadModalBox")) return;
           // keep the page behind an open drawer/modal still
           if (e.cancelable) e.preventDefault();
           return;
@@ -3579,12 +3711,140 @@
       });
     })();
 
-    const modal = document.getElementById("formModal");
-    document.querySelectorAll(".js-naver-form").forEach(btn => {
-      btn.addEventListener("click", () => modal.classList.add("open"));
-    });
-    document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+    /* ===== Step-2 consultation lead modal (FormSubmit AJAX, same endpoint as longterm/check) ===== */
+    (function () {
+      const modal = document.getElementById("formModal");
+      const openBtn = document.getElementById("openLeadModalBtn");
+      if (!modal || !openBtn) return;
+
+      const FORM_ENDPOINT = "https://formsubmit.co/ajax/e4defbd3f8d3f9bff59bc7a9a31859df";
+      const form = document.getElementById("leadForm");
+      const formWrap = document.getElementById("leadFormWrap");
+      const done = document.getElementById("leadDone");
+      const doneText = document.getElementById("leadDoneText");
+      const leadBox = document.getElementById("leadModalBox");
+      const closeBtn = document.getElementById("leadCloseBtn");
+      const doneCloseBtn = document.getElementById("leadDoneCloseBtn");
+      const nameInput = document.getElementById("leadName");
+      const phoneInput = document.getElementById("leadPhone");
+      const memoInput = document.getElementById("leadMemo");
+      const consentInput = document.getElementById("leadConsent");
+      const errBox = document.getElementById("leadErr");
+      const submitBtn = document.getElementById("leadSubmitBtn");
+      const prefs = Array.from(modal.querySelectorAll(".lead-pref"));
+      let contactPref = "카톡 우선";
+
+      const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+      prefs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          prefs.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("is-selected", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          contactPref = btn.getAttribute("data-value") || "카톡 우선";
+        });
+      });
+
+      phoneInput.addEventListener("input", (e) => {
+        const d = e.target.value.replace(/\D/g, "").slice(0, 11);
+        if (d.length <= 3) e.target.value = d;
+        else if (d.length <= 7) e.target.value = d.slice(0, 3) + "-" + d.slice(3);
+        else e.target.value = d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+      });
+
+      function openModal() {
+        formWrap.classList.remove("lead-hidden");
+        done.classList.add("lead-hidden");
+        errBox.textContent = "";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "상담 신청 →";
+        modal.classList.add("open");
+        if (leadBox) leadBox.scrollTop = 0;
+        setTimeout(() => {
+          try { nameInput.focus({ preventScroll: true }); } catch (err) { nameInput.focus(); }
+        }, 60);
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+      }
+
+      openBtn.addEventListener("click", openModal);
+      closeBtn.addEventListener("click", closeModal);
+      doneCloseBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errBox.textContent = "";
+
+        const name = nameInput.value.trim();
+        const phone = phoneInput.value.trim();
+        const digits = phone.replace(/\D/g, "");
+        const memo = memoInput.value.trim();
+
+        if (!name) {
+          errBox.textContent = "성함을 입력해 주세요.";
+          nameInput.focus();
+          return;
+        }
+        if (digits.length < 10 || digits.length > 11) {
+          errBox.textContent = "올바른 휴대폰 번호를 입력해 주세요.";
+          phoneInput.focus();
+          return;
+        }
+        if (!consentInput.checked) {
+          errBox.textContent = "개인정보 수집·이용에 동의해 주세요.";
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "접수 중입니다...";
+
+        try {
+          const payload = {
+            _subject: "[심원에셋 연금 상담 신청] " + name + " (" + contactPref + ")",
+            _template: "table",
+            _captcha: "false",
+            구분: "연금 상담 신청 (lets-navy)",
+            성함: name,
+            연락처: phone,
+            선호연락방식: contactPref,
+            간단메모: memo || "미입력",
+            신청페이지: window.location.href,
+            신청시각: new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul" })
+          };
+
+          const res = await fetch(FORM_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (!res.ok) throw new Error("HTTP " + res.status);
+
+          doneText.innerHTML =
+            "<strong>" + esc(name) + "</strong>님, 선택하신 방식(<strong>" + esc(contactPref) + "</strong>)으로<br />" +
+            "빠른 시일 내에 연락드리겠습니다.";
+          formWrap.classList.add("lead-hidden");
+          done.classList.remove("lead-hidden");
+          if (leadBox) leadBox.scrollTop = 0;
+        } catch (err) {
+          errBox.textContent = "일시적 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "상담 신청 →";
+        }
+      });
+    })();
   </script>
 </body>
 </html>
