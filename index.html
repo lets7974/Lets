@@ -2538,9 +2538,10 @@
       <div class="card">
         <div class="chart-bar">
           <div>
-            <div style="display:flex; align-items:center; gap:8px;">
+            <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
               <div class="chart-stat-val mono" id="chartVal">7,066.17 pt</div>
-              <span style="display:inline-flex; align-items:center; gap:4px; font-size:0.7rem; font-weight:800; color:var(--emerald); background:var(--emerald-soft); padding:2px 8px; border-radius:999px;"><span style="width:6px; height:6px; border-radius:50%; background:var(--emerald);"></span>LIVE</span>
+              <span id="chartChg" class="mono" style="display:none; font-size:0.86rem; font-weight:800; line-height:1; white-space:nowrap;"></span>
+              <span style="display:inline-flex; align-items:center; gap:4px; font-size:0.7rem; font-weight:800; color:var(--emerald); background:var(--emerald-soft); padding:2px 8px; border-radius:999px; white-space:nowrap;"><span style="width:6px; height:6px; border-radius:50%; background:var(--emerald);"></span>LIVE</span>
             </div>
             <div class="chart-stat-sub" id="chartSub">2000년 말(1,320.28) 대비 +435.2% 상승</div>
           </div>
@@ -3173,14 +3174,27 @@
         if (kliaBadge) kliaBadge.textContent = `S&P 500 ${yrs}년(+${pct}%)과 비슷한 장기 성과`;
         draw();
         const chartValEl = document.getElementById("chartVal");
+        const chartChgEl = document.getElementById("chartChg");
+        const chg = (typeof payload.change === "number") ? payload.change : null;
+        const chgPct = (typeof payload.changePct === "number") ? payload.changePct : null;
         if (chartValEl) {
-          const chg = (typeof payload.change === "number") ? payload.change : null;
           if (chg !== null && chg > 0) {
             chartValEl.style.color = "#d92d3a";
           } else if (chg !== null && chg < 0) {
             chartValEl.style.color = "#2563eb";
           } else {
             chartValEl.style.color = "";
+          }
+        }
+        if (chartChgEl) {
+          if (chgPct !== null) {
+            const sign = chgPct > 0 ? "+" : "";
+            const arrow = chgPct > 0 ? "▲ " : (chgPct < 0 ? "▼ " : "");
+            chartChgEl.textContent = `${arrow}${sign}${chgPct.toFixed(2)}%`;
+            chartChgEl.style.color = chgPct > 0 ? "#d92d3a" : (chgPct < 0 ? "#2563eb" : "#4b5563");
+            chartChgEl.style.display = "inline-block";
+          } else {
+            chartChgEl.style.display = "none";
           }
         }
       }
