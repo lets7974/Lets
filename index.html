@@ -2544,7 +2544,8 @@
               <span style="display:inline-flex; align-items:center; gap:4px; font-size:0.7rem; font-weight:800; color:var(--emerald); background:var(--emerald-soft); padding:2px 8px; border-radius:999px; white-space:nowrap;"><span style="width:6px; height:6px; border-radius:50%; background:var(--emerald);"></span>LIVE</span>
             </div>
             <div class="chart-stat-sub" id="chartSub">2000년 말(1,320.28) 대비 +435.2% 상승</div>
-            <div class="tradingview-widget-container" style="margin-top:8px; width:100%; border:1px solid #E2E8F0; border-radius:10px; background:#F8FAFC; overflow:hidden;">
+            <div style="margin-top:8px; width:100%; height:42px; border:1px solid #E2E8F0; border-radius:9px; background:#F8FAFC; overflow:hidden;">
+            <div class="tradingview-widget-container" style="min-width:118%; transform:translateY(1.3px) scale(0.85); transform-origin:left top;">
               <div class="tradingview-widget-container__widget"></div>
               <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
               {
@@ -2558,6 +2559,7 @@
                 "locale": "kr"
               }
               </script>
+            </div>
             </div>
           </div>
           <div class="seg-group">
@@ -3088,7 +3090,7 @@
       });
     })();
 
-    /* ===== Hero count-up: 3.00억 → 17.31억 and +0.0% → +477.2% in 2400ms ease-out cubic,
+    /* ===== Hero count-up: 3.00억 → 17.31억 and +0.0% → +477.2% in 2000ms ease-out cubic,
        starting after a 180ms settle delay so the climb is clearly visible. ===== */
     (function heroCountUp() {
       const card = document.querySelector(".hero-gain");
@@ -3099,7 +3101,7 @@
       const FINAL_BIG = "+477.2%";
       // Always animate the count-up, even when prefers-reduced-motion is set (Android reduced animations / Battery Saver).
       const DELAY = 180;
-      const DURATION = 2400;
+      const DURATION = 2000;
       const FROM_VALUE = 3.00, TO_VALUE = 17.31, GAIN_VALUE = 477.2;
       const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
       const render = (p) => {
