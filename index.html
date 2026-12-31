@@ -2303,6 +2303,7 @@
       </div>
 
       <div class="site-nav-actions">
+        <button type="button" class="site-nav-cta" id="navLeadModalBtn" aria-haspopup="dialog" style="border:0;cursor:pointer;font-family:inherit;white-space:nowrap;">문의하기</button>
         <button type="button" class="site-nav-burger" id="navToggle" aria-label="메뉴 열기" aria-controls="navDrawer" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -3772,6 +3773,8 @@
       }
 
       openBtn.addEventListener("click", openModal);
+      const navOpenBtn = document.getElementById("navLeadModalBtn");
+      if (navOpenBtn) navOpenBtn.addEventListener("click", openModal);
       closeBtn.addEventListener("click", closeModal);
       doneCloseBtn.addEventListener("click", closeModal);
       modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
