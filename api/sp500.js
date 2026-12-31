@@ -21,9 +21,24 @@ module.exports = async function (req, res) {
     const yyyy = dt.getUTCFullYear();
     const mm = String(dt.getUTCMonth() + 1).padStart(2, "0");
     const dd = String(dt.getUTCDate()).padStart(2, "0");
+    const quoteCloses = (result.indicators && result.indicators.quote && result.indicators.quote[0] && result.indicators.quote[0].close) || [];
+    const validCloses = quoteCloses.filter((v) => typeof v === "number" && !Number.isNaN(v) && v > 0);
+    let prevClose = Number(meta.previousClose || meta.chartPreviousClose || 0);
+    if (validCloses.length >= 2) {
+      const lastBar = validCloses[validCloses.length - 1];
+      const secondLast = validCloses[validCloses.length - 2];
+      // When market is closed/settled the last bar equals regularMarketPrice, so compare to second-to-last close.
+      prevClose = Math.abs(lastBar - price) < 0.05 ? secondLast : lastBar;
+    }
+    const hasPrev = prevClose > 0 && !Number.isNaN(prevClose);
+    const change = hasPrev ? Number((price - prevClose).toFixed(2)) : null;
+    const changePct = hasPrev ? Number((((price - prevClose) / prevClose) * 100).toFixed(2)) : null;
     return res.status(200).json({
       symbol: "^GSPC",
       price: Number(price.toFixed(2)),
+      prevClose: hasPrev ? Number(prevClose.toFixed(2)) : null,
+      change,
+      changePct,
       date: `${yyyy}-${mm}-${dd}`,
       year: yyyy
     });

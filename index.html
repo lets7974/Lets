@@ -3172,6 +3172,17 @@
         const kliaBadge = document.getElementById("kliaSpBadge");
         if (kliaBadge) kliaBadge.textContent = `S&P 500 ${yrs}년(+${pct}%)과 비슷한 장기 성과`;
         draw();
+        const chartValEl = document.getElementById("chartVal");
+        if (chartValEl) {
+          const chg = (typeof payload.change === "number") ? payload.change : null;
+          if (chg !== null && chg > 0) {
+            chartValEl.style.color = "#d92d3a";
+          } else if (chg !== null && chg < 0) {
+            chartValEl.style.color = "#2563eb";
+          } else {
+            chartValEl.style.color = "";
+          }
+        }
       }
       refreshSp500();
       setInterval(refreshSp500, 10000);
