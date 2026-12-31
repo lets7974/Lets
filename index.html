@@ -3072,7 +3072,7 @@
       });
     })();
 
-    /* ===== Hero count-up: 3.00억 → 17.31억 and +0.0% → +477.2% in 2000ms ease-out cubic,
+    /* ===== Hero count-up: 3.00억 → 17.31억 and +0.0% → +477.2% in 2400ms ease-out cubic,
        starting after a 180ms settle delay so the climb is clearly visible. ===== */
     (function heroCountUp() {
       const card = document.querySelector(".hero-gain");
@@ -3083,7 +3083,7 @@
       const FINAL_BIG = "+477.2%";
       // Always animate the count-up, even when prefers-reduced-motion is set (Android reduced animations / Battery Saver).
       const DELAY = 180;
-      const DURATION = 2000;
+      const DURATION = 2400;
       const FROM_VALUE = 3.00, TO_VALUE = 17.31, GAIN_VALUE = 477.2;
       const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
       const render = (p) => {
