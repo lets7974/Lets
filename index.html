@@ -1312,13 +1312,18 @@
             var a = annualize(v, yrs);
             if (a != null) sub = '<span class="cmp-ann">연평균 ' + fmtPct(a) + "</span>";
           }
+          // 증권사 퇴직연금은 공시 연평균이 원문이라, 누적 기준 비교를 위해 누적 환산값을 참고로 병기
+          if (f.s === "irp" && v != null && i >= 1 && i <= 4) {
+            var cv = compoundCum(v, YEARS[i]);
+            if (cv != null) sub = '<span class="cmp-ann">누적 환산 ' + fmtPct(cv) + "</span>";
+          }
           var cls = v == null ? " none" : (v < 0 ? " down" : " up");
           h += '<td><span class="cmp-v' + cls + '">' + fmtPct(v) + "</span>" + sub + "</td>";
         });
         h += "</tr>";
       }
       h += "</tbody></table></div>" +
-        '<p class="cmp-note">보험사 연금의 15년·누적 수익률은 증권사 퇴직연금 공시에 없는 항목이라 "-"로 표시됩니다. 회색으로 함께 표기한 연평균은 누적 수익률을 운용 연수로 환산한 참고 수치입니다. 기준가·펀드코드는 보험사 연금 공시에만 제공됩니다.</p>' +
+        '<p class="cmp-note">보험사 연금의 15년·누적 수익률은 증권사 퇴직연금 공시에 없는 항목이라 "-"로 표시됩니다. 표의 수치는 두 공시의 원문 그대로이며, 회색으로 함께 표기한 보험사 연금의 연평균은 공시 누적 수익률을 운용 연수로 환산한 기하평균, 증권사 퇴직연금의 누적 환산은 공시 연평균을 ((1 + r/100)^n - 1) × 100으로 환산한 참고 수치입니다. 기준가·펀드코드는 보험사 연금 공시에만 제공됩니다.</p>' +
         '<p class="cmp-note">공시 기준 과거 수익률이며 미래 수익을 보장하지 않습니다. 원금 손실 가능.</p>' +
         '<div class="m-actions"><button class="btn-primary" type="button" data-close-modal>확인</button></div>';
       return h;
