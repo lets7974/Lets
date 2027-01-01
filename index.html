@@ -138,13 +138,14 @@
       text-decoration: none;
     }
 
-    /* C안 hero: full-height column — copy block top-left, open space, CTA anchored bottom (mobile) */
+    /* C안 hero: full-height column — copy block vertically centered, left-aligned at 640px */
     .hero > .wrap,
     .hero-grid,
     .hero-grid > .hero-copy {
       flex: 1 1 auto;
       display: flex;
       flex-direction: column;
+      justify-content: center;
       text-align: left;
       width: 100%;
     }
@@ -165,28 +166,6 @@
       color: #6b7280;
       margin-top: 14px;
     }
-
-    .hero .hero-cta-row {
-      margin-top: 0;
-    }
-
-    .hero-cta-wrap {
-      margin-top: auto;
-      padding-top: 28px;
-      width: 100%;
-    }
-
-    .hero-case-link {
-      display: inline-block;
-      font-size: 0.88rem;
-      color: #64748b;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      text-decoration-thickness: 1px;
-      transition: color 0.15s ease;
-    }
-
-    .hero-case-link:hover { color: #254F99; }
 
     .hero-eyebrow {
       display: block;
@@ -265,14 +244,6 @@
       .hero-caption {
         font-size: 1.02rem;
         margin-top: 16px;
-      }
-      .hero-cta-wrap {
-        margin-top: clamp(52px, 10svh, 104px);
-        padding-top: 0;
-        text-align: center;
-      }
-      .hero-cta-row {
-        justify-content: center;
       }
     }
 
@@ -568,36 +539,6 @@
 
     /* Card entrance motion stays active even when the device reports prefers-reduced-motion
        (Android "애니메이션 줄이기/삭제" or Battery Saver) — the showcase card must always animate. */
-
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn-glow {
-      background: linear-gradient(180deg, #2f61b0, #254F99);
-      color: #ffffff;
-      text-decoration: none;
-      border: 1px solid #254F99;
-      border-top-color: rgba(255, 255, 255, 0.18);
-      border-radius: 14px;
-      padding: 15px 22px;
-      font-size: 1.02rem;
-      font-weight: 900;
-      letter-spacing: -0.01em;
-      text-shadow: none;
-      cursor: pointer;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.18),
-        0 12px 26px rgba(37, 79, 153, 0.26);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: filter 0.15s ease, transform 0.15s ease;
-    }
-
-    .btn-glow:hover { filter: brightness(1.06); transform: translateY(-1px); }
 
     .btn-outline {
       background: #ffffff;
@@ -1317,6 +1258,28 @@
     .cta-big-btn:hover { background: #1d3f7d; }
     .cta-big-btn:focus-visible { outline: 3px solid rgba(37, 79, 153, 0.35); outline-offset: 2px; }
 
+    .cta-sub-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      color: #254F99;
+      text-decoration: none;
+      border: 1.5px solid #254F99;
+      border-radius: 16px;
+      padding: 14px 20px;
+      min-height: 58px;
+      font-size: clamp(0.94rem, 3.8vw, 1.08rem);
+      font-weight: 900;
+      white-space: nowrap;
+      width: 100%;
+      max-width: 380px;
+      margin: 10px auto 0;
+      transition: background 0.15s ease;
+    }
+    .cta-sub-btn:hover { background: #eef3fb; }
+    .cta-sub-btn:focus-visible { outline: 3px solid rgba(37, 79, 153, 0.35); outline-offset: 2px; }
+
     .cta-foot {
       font-size: clamp(0.8rem, 2.9vw, 0.9rem);
       color: #5b6676;
@@ -1479,44 +1442,10 @@
       overflow: clip;
     }
 
-    /* Hero CTA: solid brand-blue button + centered underline link */
-    .hero-cta-row .btn-glow {
-      background: #254F99;
-      border-color: #254F99;
-      box-shadow: 0 8px 20px rgba(37, 79, 153, 0.18);
-    }
-
-    @media (max-width: 740px) {
-      .hero-cta-row .btn-glow {
-        width: 100%;
-        justify-content: center;
-        border-radius: 12px;
-        padding: 17px 20px;
-        font-weight: 800;
-      }
-      .hero-case-link-wrap {
-        text-align: center;
-        margin-top: 16px;
-      }
-    }
-
     @media (min-width: 741px) {
       .hero.snap-screen {
         justify-content: center;
         padding: calc(var(--nav-h, 60px) + 64px) 0 64px;
-      }
-      .hero-cta-row .btn-glow {
-        width: auto;
-        min-width: min(100%, 380px);
-        justify-content: center;
-        padding: 17px 28px;
-        font-size: 1.08rem;
-        border-radius: 14px;
-        font-weight: 800;
-      }
-      .hero-case-link-wrap {
-        text-align: center;
-        margin-top: 18px;
       }
     }
 
@@ -1956,13 +1885,6 @@
       .milestone-chips {
         grid-template-columns: 1fr;
       }
-
-      .hero-cta-row .btn-glow {
-        width: 100%;
-        justify-content: center;
-      }
-
-      .hero-case-link-wrap { text-align: center; }
     }
 
     /* Short phones (e.g. 360x640, 320x568): keep the enlarged final CTA + disclaimer inside 100svh */
@@ -1972,7 +1894,8 @@
       .cta-eyebrow { font-size: 0.8rem; padding: 4px 13px; margin-bottom: 10px; }
       .cta-banner h2 { font-size: clamp(1.32rem, 6vw, 1.65rem); margin-bottom: 8px; }
       .cta-banner p { font-size: 0.94rem; margin-bottom: 16px; }
-      .cta-big-btn { min-height: 52px; font-size: 1.04rem; }
+      .cta-big-btn { min-height: 50px; font-size: 1.02rem; padding: 11px 18px; }
+      .cta-sub-btn { min-height: 50px; font-size: 1.02rem; padding: 11px 18px; margin-top: 8px; }
       .cta-foot { font-size: 0.78rem; margin-top: 10px; }
     }
 
@@ -2056,14 +1979,6 @@
             <span class="hero-sub">미국 S&amp;P 500 비과세 연금</span>
           </h1>
           <p class="hero-caption">공시 데이터를 기반으로 장기 연금 자산을<br />차분하게 점검합니다.</p>
-          <div class="hero-cta-wrap">
-            <div class="hero-cta-row">
-              <a href="https://va-ranking.vercel.app/" target="_blank" rel="noopener" class="btn-glow" style="white-space:nowrap;font-size:clamp(0.98rem, 4.3vw, 1.1rem);">보험사·증권사 펀드 확인하기 →</a>
-            </div>
-            <div class="hero-case-link-wrap">
-              <a href="#performance" class="hero-case-link">참고 운용 사례 보기 ↓</a>
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -2509,6 +2424,7 @@
           <h2>미래의 나를 지키는 자산,<br /><span class="hl">지금 바로 점검</span>받아 보세요</h2>
           <p>기존 연금 <strong>펀드 점검</strong>부터 <strong>새로 준비</strong>하는 방법까지,<br />미국 S&amp;P 500 중심으로 알맞게 안내해 드립니다.</p>
           <button type="button" id="openLeadModalBtn" class="cta-big-btn" aria-haspopup="dialog">문의하기 →</button>
+          <a href="https://va-ranking.vercel.app/" target="_blank" rel="noopener" class="cta-sub-btn">보험사·증권사 펀드 확인하기 →</a>
           <div class="cta-foot">카톡/문자로 먼저 안내해 드립니다.</div>
         </div>
       </div>
