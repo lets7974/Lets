@@ -119,20 +119,22 @@
 
     /* ---------- Hero ---------- */
     .hero {
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 62%, #FAFBFD 100%);
-      padding: 68px 0 34px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 72%, #FAFBFD 100%);
+      padding: 34px 0 12px;
     }
     .hero-inner { max-width: 880px; margin: 0 auto; text-align: center; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; height: 30px; padding: 0 13px;
+      border-radius: 999px; background: #F1F5F9; color: #64748B;
+      font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
+    }
     .hero h1 {
-      font-size: clamp(1.72rem, 4.6vw, 3.2rem);
+      margin-top: 12px;
+      font-size: clamp(1.65rem, 3.3vw, 2.75rem);
       font-weight: 800; line-height: 1.24; letter-spacing: -0.035em; color: var(--navy);
     }
-    .hero-sub {
-      margin: 18px auto 0; max-width: 640px;
-      font-size: clamp(0.92rem, 1.5vw, 1.06rem); line-height: 1.65; color: var(--slate); letter-spacing: -0.01em;
-    }
     .search-row {
-      margin: 30px auto 0; max-width: 760px;
+      margin: 20px auto 0; max-width: 680px;
       display: flex; align-items: stretch; gap: 10px;
     }
     .search-box { position: relative; flex: 1 1 auto; min-width: 0; }
@@ -142,7 +144,7 @@
     }
     .search-box input {
       width: 100%; height: 52px; padding: 0 44px 0 46px;
-      border: 1px solid #CBD5E1; border-radius: 10px; background: #fff;
+      border: 1px solid #CBD5E1; border-radius: 12px; background: #fff;
       font-family: inherit; font-size: 15px; color: var(--navy);
       -webkit-appearance: none; appearance: none;
     }
@@ -155,50 +157,26 @@
       color: var(--slate); font-size: 14px; cursor: pointer;
     }
     .q-clear:hover { background: var(--soft); color: var(--navy); }
-    .hero-cta {
-      flex: 0 0 auto; height: 52px; padding: 0 24px;
-      display: inline-flex; align-items: center; justify-content: center;
-      border-radius: 10px; background: var(--brand); color: #fff; text-decoration: none;
-      font-size: 15px; font-weight: 700; white-space: nowrap;
-      transition: background .15s ease;
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
-    .hero-cta:hover { background: #1E4180; }
-    .hero-meta { margin-top: 16px; font-size: 12.5px; color: var(--slate); letter-spacing: -0.005em; }
 
-    /* ---------- Market summary strip ---------- */
-    .market { padding: 6px 0 0; }
+    /* ---------- Market ticker strip (desktop only) ---------- */
+    .market { padding: 0; }
     .tv-strip {
       border: 1px solid var(--line); border-radius: 12px; background: #fff;
-      height: 60px; overflow: hidden; position: relative;
+      height: 50px; overflow: hidden; position: relative;
     }
-    .tv-strip .tradingview-widget-container { width: 100%; height: 58px; }
-    .summary-strip {
-      display: none;
-      border: 1px solid var(--line); border-radius: 12px; background: #fff;
-      padding: 12px 8px;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-    .summary-strip > div { text-align: center; padding: 0 4px; border-right: 1px solid var(--line-2); min-width: 0; }
-    .summary-strip > div:last-child { border-right: 0; }
-    .summary-strip span { display: block; font-size: 10.5px; color: var(--slate); font-weight: 600; white-space: nowrap; }
-    .summary-strip strong { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 800; color: var(--navy); white-space: nowrap; letter-spacing: -0.02em; }
+    .tv-strip .tradingview-widget-container { width: 100%; height: 48px; }
 
     /* ---------- Sections ---------- */
     .section { padding: 44px 0 0; }
     .section:last-of-type { padding-bottom: 56px; }
 
-    /* ---------- Ranking header panel ---------- */
-    .rank-card {
-      border: 1px solid var(--line); border-radius: 16px; background: #fff;
-      box-shadow: var(--shadow); padding: 24px 26px 22px;
-    }
-    .rank-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px 18px; flex-wrap: wrap; }
-    .rank-head-main { flex: 1 1 320px; min-width: 0; }
-    .rank-head h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.025em; color: var(--navy); line-height: 1.35; }
-    .rank-head h2 .dot { color: var(--brand); font-size: 9px; vertical-align: super; margin-left: 1px; }
-    .rank-sub { margin-top: 7px; font-size: 13.5px; font-weight: 500; color: #475569; line-height: 1.55; letter-spacing: -0.015em; }
-    .rank-count { font-size: 12.5px; color: var(--slate); padding-top: 5px; }
-    .rank-controls { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    /* ---------- Ranking controls (compact bar) ---------- */
+    #ranking { padding-top: 14px; }
+    .rank-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
     .tabs { display: inline-flex; align-items: center; gap: 2px; background: #F1F5F9; border-radius: 999px; padding: 4px; }
     .tab {
       border: 0; background: transparent; border-radius: 999px;
@@ -207,38 +185,44 @@
     }
     .tab:hover { color: var(--navy); }
     .tab.active { background: var(--brand); color: #fff; }
-    .periods { display: inline-flex; align-items: center; gap: 2px; background: #F1F5F9; border-radius: 999px; padding: 4px; }
-    .period {
-      border: 0; background: transparent; border-radius: 999px;
-      padding: 7px 14px; font-size: 13px; font-weight: 600; color: #475569; white-space: nowrap; cursor: pointer;
-      transition: background .15s ease, color .15s ease;
-    }
-    .period:hover { color: var(--navy); }
-    .period.active { background: var(--brand); color: #fff; font-weight: 700; }
 
-    .cats { margin-top: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .periods {
+      display: flex; align-items: center; gap: 6px;
+      flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      min-width: 0; max-width: 100%;
+    }
+    .periods::-webkit-scrollbar { display: none; }
+    .period {
+      flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      height: 36px; padding: 0 14px; border-radius: 999px;
+      border: 1px solid #CBD5E1; background: #fff; color: #475569;
+      font-size: 13.5px; font-weight: 600; white-space: nowrap; cursor: pointer;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .period:hover { border-color: #94A3B8; color: var(--navy); }
+    .period.active { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; }
+    .period .heart-mini { font-size: 12px; line-height: 1; color: #E11D48; }
+    .period.active .heart-mini { color: #fff; }
+    .period .tcount { font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .period.active .tcount { color: #C7D5EE; }
+    @media (min-width: 900px) {
+      .periods { flex-wrap: wrap; overflow: visible; justify-content: flex-end; gap: 8px; }
+      .period[data-p="0"] { order: 1; } .period[data-p="1"] { order: 2; } .period[data-p="2"] { order: 3; }
+      .period[data-p="3"] { order: 4; } .period[data-p="4"] { order: 5; } .period[data-p="5"] { order: 6; }
+      .period[data-p="6"] { order: 7; } #longOnly { order: 8; } #favOnly { order: 9; }
+    }
+
+    .rank-count { margin-top: 10px; font-size: 12px; color: var(--slate); line-height: 1.5; letter-spacing: -0.005em; }
+
+    .cats { margin-top: 10px; display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .cats::-webkit-scrollbar { display: none; }
     .chip {
-      border: 1px solid var(--line); background: var(--soft); color: #475569;
-      border-radius: 999px; padding: 7px 13px; font-size: 12.5px; font-weight: 600; white-space: nowrap; cursor: pointer;
+      flex: 0 0 auto; border: 1px solid var(--line); background: var(--soft); color: #475569;
+      border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer;
       transition: background .15s ease, color .15s ease, border-color .15s ease;
     }
     .chip:hover { border-color: #CBD5E1; color: var(--navy); }
     .chip.active { background: var(--brand); border-color: var(--brand); color: #fff; }
-
-    .toggles { margin-top: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .toggle {
-      display: inline-flex; align-items: center; gap: 5px;
-      height: 34px; padding: 0 14px; border-radius: 999px;
-      border: 1px solid #CBD5E1; background: #fff; color: #475569;
-      font-size: 12.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
-      transition: background .15s ease, color .15s ease, border-color .15s ease;
-    }
-    .toggle:hover { border-color: #94A3B8; color: var(--navy); }
-    .toggle .tcount { font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .toggle .heart-mini { font-size: 12px; line-height: 1; color: #E11D48; }
-    .toggle[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
-    .toggle[aria-pressed="true"] .tcount { color: #C7D5EE; }
-    .toggle[aria-pressed="true"] .heart-mini { color: #fff; }
 
     /* ---------- Info banner ---------- */
     .rank-banner {
@@ -249,7 +233,7 @@
     .rank-banner strong { color: var(--navy); font-weight: 800; }
 
     /* ---------- Ranking cards ---------- */
-    .cards-grid { margin-top: 14px; display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .cards-grid { margin-top: 10px; display: grid; grid-template-columns: 1fr; gap: 14px; }
     .cards-grid:empty { display: none; }
     @media (min-width: 1120px) {
       .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -266,8 +250,14 @@
       display: inline-flex; align-items: center; justify-content: center;
       font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
     }
+    .fc-tenure {
+      flex: 0 0 auto; display: inline-flex; align-items: center; height: 30px; padding: 0 12px;
+      border-radius: 999px; background: #254F99; color: #fff;
+      font-size: 13px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+    }
+    .fc-tenure.low { background: #EEF2F7; color: #64748B; font-weight: 700; }
     .fc-heart {
-      flex: 0 0 38px; width: 38px; height: 38px; padding: 0; border-radius: 50%;
+      flex: 0 0 38px; width: 38px; height: 38px; padding: 0; border-radius: 50%; margin-left: auto;
       border: 1px solid #E2E8F0; background: #fff; color: #94A3B8;
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
       transition: border-color .15s ease, color .15s ease, background .15s ease;
@@ -288,7 +278,7 @@
       display: inline-flex; align-items: center; height: 26px; padding: 0 9px;
       border-radius: 7px; font-size: 12.5px; font-weight: 700; white-space: nowrap; letter-spacing: -0.01em;
     }
-    .tag-inst { background: #254F99; color: #fff; }
+    .tag-inst { background: #E8EEF8; color: #17316B; font-weight: 800; }
     .tag-type { background: #EEF2F7; color: #334155; }
     .tag-soft { background: #EAF1FB; color: #254F99; }
     .fc-name {
@@ -296,18 +286,17 @@
       letter-spacing: -0.025em; color: #17316B; word-break: keep-all; overflow-wrap: anywhere;
     }
     .fc-meta { margin-top: 6px; font-size: 13px; color: #64748B; line-height: 1.5; letter-spacing: -0.01em; }
-    .fc-metrics { margin-top: 16px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
-    .fc-aum { min-width: 0; }
-    .fc-lbl { display: block; font-size: 11.5px; font-weight: 700; color: #64748B; letter-spacing: 0.04em; line-height: 1.3; }
+    .fc-metrics { margin-top: 14px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .fc-aum { min-width: 0; display: flex; align-items: baseline; gap: 6px; }
+    .fc-lbl { flex: 0 0 auto; font-size: 13px; font-weight: 700; color: #64748B; letter-spacing: 0.02em; line-height: 1.3; }
     .fc-aum strong {
-      display: block; margin-top: 2px; font-size: 23px; font-weight: 800; color: #254F99;
+      font-size: 22px; font-weight: 800; color: #254F99;
       letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap;
     }
     .fc-right { flex: 0 0 auto; text-align: right; }
     .fc-fee { font-size: 13.5px; font-weight: 600; color: #334155; white-space: nowrap; line-height: 1.4; }
     .fc-fee strong { margin-left: 2px; font-size: 15.5px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-    .fc-nav { margin-top: 1px; font-size: 12.5px; color: #64748B; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .fc-cap { margin-top: 14px; text-align: right; font-size: 11px; font-weight: 600; color: #94A3B8; line-height: 1.3; letter-spacing: -0.01em; }
+    .fc-cap { margin-top: 12px; text-align: right; font-size: 11px; font-weight: 600; color: #94A3B8; line-height: 1.3; letter-spacing: -0.01em; }
     .fc-grid { margin-top: 6px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
     .rbox {
       min-width: 0; container-type: inline-size;
@@ -530,57 +519,48 @@
       .nav-links { display: none; }
       .gnb-sub { display: none; }
       .gnb-bell, .menu-btn { display: inline-flex; }
-      .tv-strip { display: none; }
-      .summary-strip { display: grid; }
-      .summary-strip.show { display: grid; }
+      .market { display: none; }
 
-      .hero { padding: 30px 0 22px; }
+      .hero { padding: 14px 0 10px; }
       .hero-inner { text-align: left; }
-      .hero h1 { font-size: clamp(1.66rem, 7.1vw, 2.1rem); line-height: 1.26; }
-      .hero-sub { margin-left: 0; margin-right: 0; font-size: 13.5px; margin-top: 12px; }
-      .search-row { flex-direction: column; gap: 10px; margin-top: 20px; }
-      .search-box input { height: 48px; font-size: 14.5px; }
-      .hero-cta { height: 46px; width: 100%; font-size: 14.5px; }
-      .hero-meta { margin-top: 12px; font-size: 12px; }
+      .hero-eyebrow { height: 28px; padding: 0 11px; font-size: 12px; }
+      .hero h1 { margin-top: 10px; font-size: clamp(1.62rem, 7vw, 1.75rem); line-height: 1.27; }
+      .search-row { margin-top: 14px; }
+      .search-box input { height: 46px; font-size: 14.5px; }
 
       .section { padding: 32px 0 0; }
       .section:last-of-type { padding-bottom: 40px; }
+      #ranking { padding-top: 8px; }
 
-      .rank-card { padding: 18px 14px 16px; border-radius: 14px; }
-      .rank-head h2 { font-size: 18px; }
-      .rank-sub { margin-top: 6px; font-size: 12.8px; line-height: 1.55; }
-      .rank-count { font-size: 12px; padding-top: 0; }
-      .rank-controls { flex-direction: column; align-items: stretch; gap: 12px; margin-top: 14px; }
-      .tabs { background: transparent; border-radius: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); gap: 0; }
-      .tab { border-radius: 0; background: transparent; padding: 10px 4px 11px; font-size: 14px; font-weight: 600; color: var(--slate); position: relative; }
+      .rank-bar { display: block; }
+      .rank-count { margin-top: 9px; font-size: 11.5px; line-height: 1.45; }
+      .tabs { background: transparent; border-radius: 0; padding: 0; display: flex; gap: 20px; border-bottom: 1px solid var(--line); }
+      .tab { border-radius: 0; background: transparent; padding: 6px 2px 9px; font-size: 14.5px; font-weight: 600; color: var(--slate); position: relative; }
       .tab.active { background: transparent; color: var(--brand); font-weight: 800; }
       .tab.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--brand); }
-      .periods { background: transparent; padding: 0; gap: 6px; flex-wrap: wrap; overflow: visible; }
-      .period { border: 1px solid #CBD5E1; background: #fff; padding: 8px 15px; font-size: 13.5px; }
-      .period.active { border-color: var(--brand); }
-      .cats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-top: 12px; padding-bottom: 2px; }
-      .cats::-webkit-scrollbar { display: none; }
-      .chip { padding: 8px 14px; font-size: 13px; }
-      .toggles { margin-top: 10px; gap: 6px; }
-      .toggle { height: 32px; padding: 0 12px; font-size: 12px; }
+      .periods { margin: 12px -16px 0; padding: 0 16px; gap: 6px; max-width: none; }
+      .period { height: 36px; padding: 0 14px; font-size: 13.5px; }
+      .cats { margin: 8px -16px 0; padding: 0 16px; }
+      .chip { padding: 5px 10px; font-size: 11.5px; }
       .rank-banner { margin-top: 12px; padding: 13px 14px; font-size: 12.5px; line-height: 1.62; border-radius: 12px; }
-      .cards-grid { margin-top: 12px; gap: 12px; }
-      .fcard { padding: 16px 12px 14px; border-radius: 14px; }
+      .cards-grid { margin-top: 9px; gap: 12px; }
+      .fcard { padding: 15px 13px 14px; border-radius: 14px; }
       .fc-top { gap: 7px; }
       .fc-rank, .fc-heart { flex-basis: 36px; width: 36px; height: 36px; }
       .fc-rank { font-size: 15px; border-radius: 9px; }
+      .fc-tenure { height: 28px; padding: 0 11px; font-size: 12.5px; }
       .fc-cmp { height: 36px; padding: 0 13px; font-size: 12.5px; }
-      .fc-tags { margin-top: 12px; gap: 5px; }
+      .fc-tags { margin-top: 11px; gap: 5px; }
       .tag { height: 24px; padding: 0 8px; font-size: 11.5px; border-radius: 6px; }
-      .fc-name { margin-top: 10px; font-size: 18.5px; line-height: 1.3; }
-      .fc-meta { margin-top: 5px; font-size: 12px; }
-      .fc-metrics { margin-top: 12px; gap: 8px; }
-      .fc-lbl { font-size: 11px; }
-      .fc-aum strong { font-size: 21px; }
+      .fc-name { margin-top: 9px; font-size: 18.5px; line-height: 1.3; }
+      .fc-meta { margin-top: 4px; font-size: 12px; }
+      .fc-metrics { margin-top: 11px; gap: 8px; }
+      .fc-lbl { font-size: 12px; }
+      .fc-aum { gap: 5px; }
+      .fc-aum strong { font-size: 20px; }
       .fc-fee { font-size: 12.5px; }
       .fc-fee strong { font-size: 14px; }
-      .fc-nav { font-size: 11.5px; }
-      .fc-cap { margin-top: 11px; font-size: 10.5px; }
+      .fc-cap { margin-top: 10px; font-size: 10.5px; }
       .fc-grid { margin-top: 5px; gap: 4px; }
       .rbox { padding: 7px 3px 8px 5px; border-radius: 9px; }
       .rbox-l { font-size: 11px; }
@@ -672,24 +652,22 @@
   <main>
     <section class="hero" aria-label="소개">
       <div class="wrap hero-inner">
+        <p class="hero-eyebrow num" id="heroMeta">공식 공시 데이터 · 3,676개 펀드 · 2026-12-30</p>
         <h1>공시 데이터로 보는<br />장기 투자의 보상</h1>
-        <p class="hero-sub">생명보험협회·금융투자협회 공시 기준으로 연금 펀드를 투명하게 비교하고, 흔들리지 않는 장기 투자 습관을 만듭니다.</p>
         <div class="search-row">
           <div class="search-box">
             <svg class="q-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
             <input id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="펀드명·운용사·보험사 검색" aria-label="펀드명·운용사·보험사 검색" autocomplete="off" />
             <button class="q-clear" id="qClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
           </div>
-          <a class="hero-cta" href="#ranking">전체 공시 순위 보기</a>
         </div>
-        <p class="hero-meta num" id="heroMeta">기준일 2026-12-30 · 순자산(AUM) 20억 이상 · 총 3,676개 펀드</p>
       </div>
     </section>
 
-    <section class="market" aria-label="시장 요약">
+    <section class="market" aria-label="시장 요약" id="marketSec">
       <div class="wrap">
         <div class="tv-strip" id="tvStrip">
-          <div class="tradingview-widget-container" style="width:100%;height:58px;">
+          <div class="tradingview-widget-container" style="width:100%;height:48px;">
             <div class="tradingview-widget-container__widget"></div>
             <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
             {
@@ -709,62 +687,47 @@
             </script>
           </div>
         </div>
-        <div class="summary-strip num" id="summaryStrip" aria-label="공시 데이터 요약">
-          <div><span>총 펀드</span><strong id="sumTotal">3,676개</strong></div>
-          <div><span>보험사</span><strong id="sumVa">20곳</strong></div>
-          <div><span>증권사</span><strong id="sumIrp">13곳</strong></div>
-          <div><span>기준일</span><strong id="sumAsOf">2026-12-30</strong></div>
-        </div>
       </div>
     </section>
 
     <section class="section" id="ranking" aria-labelledby="rankTitle">
       <div class="wrap">
-        <div class="rank-card">
-          <div class="rank-head">
-            <div class="rank-head-main">
-              <h2 id="rankTitle">통합 공시 펀드 수익률 순위 <span class="dot" aria-hidden="true">●</span></h2>
-              <p class="rank-sub">1년보다 5년·10년·15년 — 오래 머문 시간의 차이를 공시 수치로 한눈에 비교합니다.</p>
-            </div>
-            <p class="rank-count" id="rankCount">공시 데이터를 불러오는 중입니다…</p>
+        <h2 class="sr-only" id="rankTitle">통합 공시 펀드 수익률 순위</h2>
+        <div class="rank-bar">
+          <div class="tabs" role="tablist" aria-label="펀드 구분">
+            <button class="tab active" type="button" role="tab" data-tab="all" aria-selected="true">전체</button>
+            <button class="tab" type="button" role="tab" data-tab="va" aria-selected="false">보험사 연금</button>
+            <button class="tab" type="button" role="tab" data-tab="irp" aria-selected="false">증권사 퇴직연금</button>
           </div>
-          <div class="rank-controls">
-            <div class="tabs" role="tablist" aria-label="펀드 구분">
-              <button class="tab active" type="button" role="tab" data-tab="all" aria-selected="true">전체</button>
-              <button class="tab" type="button" role="tab" data-tab="va" aria-selected="false">보험사 연금</button>
-              <button class="tab" type="button" role="tab" data-tab="irp" aria-selected="false">증권사 퇴직연금</button>
-            </div>
-            <div class="periods" role="group" aria-label="수익률 기간">
-              <button class="period" type="button" data-p="0" aria-pressed="false">1년</button>
-              <button class="period" type="button" data-p="1" aria-pressed="false">3년</button>
-              <button class="period" type="button" data-p="2" aria-pressed="false">5년</button>
-              <button class="period" type="button" data-p="3" aria-pressed="false">7년</button>
-              <button class="period active" type="button" data-p="4" aria-pressed="true">10년</button>
-              <button class="period" type="button" data-p="5" aria-pressed="false" hidden>15년</button>
-              <button class="period" type="button" data-p="6" aria-pressed="false" hidden>누적</button>
-            </div>
-          </div>
-          <div class="cats" role="group" aria-label="유형 필터" id="cats"></div>
-          <div class="toggles" role="group" aria-label="빠른 필터">
-            <button class="toggle" type="button" id="longOnly" aria-pressed="false">20년+ 운용만 <span class="tcount" id="longCount"></span></button>
-            <button class="toggle" type="button" id="favOnly" aria-pressed="false" hidden><span class="heart-mini" aria-hidden="true">♥</span> 관심 펀드만 <span class="tcount" id="favCount"></span></button>
+          <div class="periods" role="group" aria-label="정렬 기간·필터">
+            <button class="period" type="button" data-p="0" aria-pressed="false">1년</button>
+            <button class="period" type="button" data-p="2" aria-pressed="false">5년</button>
+            <button class="period" type="button" data-p="4" aria-pressed="false">10년</button>
+            <button class="period" type="button" data-p="5" aria-pressed="false">15년</button>
+            <button class="period" type="button" id="longOnly" aria-pressed="false" title="20년 이상 운용된 펀드만 보기">20년+</button>
+            <button class="period" type="button" data-p="1" aria-pressed="false">3년</button>
+            <button class="period" type="button" data-p="3" aria-pressed="false">7년</button>
+            <button class="period" type="button" data-p="6" aria-pressed="false">누적</button>
+            <button class="period" type="button" id="favOnly" aria-pressed="false" hidden><span class="heart-mini" aria-hidden="true">♥</span> 관심 펀드만 <span class="tcount" id="favCount"></span></button>
           </div>
         </div>
-
-        <div class="rank-banner" id="rankBanner"></div>
+        <p class="rank-count" id="rankCount">공시 데이터를 불러오는 중입니다…</p>
+        <div class="cats" role="group" aria-label="유형 필터" id="cats"></div>
 
         <div class="cards-grid" id="cards"></div>
         <div class="empty" id="empty" hidden>
-          <div id="emptyMsg">조건에 맞는 펀드가 없습니다.</div>
+          <div id="emptyMsg">조건에 맞는 공시 펀드가 없습니다.</div>
           <button type="button" id="resetBtn">검색·필터 초기화</button>
         </div>
 
-        <p class="disclaimer">공시 기준 과거 수익률이며 미래 수익을 보장하지 않습니다. 원금 손실 가능.</p>
-        <p class="basis-note" id="basisNote"></p>
         <div class="more-wrap">
           <button class="more-btn" id="moreBtn" type="button" hidden>더 보기</button>
           <a class="detail-link" id="detailLink" href="https://rank.fundindex.kr">전체 공시 순위 상세 보기 →</a>
         </div>
+
+        <div class="rank-banner" id="rankBanner"></div>
+        <p class="disclaimer">공시 기준 과거 수익률이며 미래 수익을 보장하지 않습니다. 원금 손실 가능.</p>
+        <p class="basis-note" id="basisNote"></p>
       </div>
     </section>
 
@@ -862,9 +825,16 @@
     var PAGE_SIZE = 20;
     var YEARS = [1, 3, 5, 7, 10];
     var PERIOD_LABELS = ["1년", "3년", "5년", "7년", "10년", "15년", "누적"];
+    var LONGEVITY = -1; // 장수+수익 정렬 모드
+    var TENURE_LABELS = ["20년+", "15년+", "10년+", "10년 미만"];
+    // 장수+수익 구간 경계 (기준일 2026-12-30): 20년+ <= 2006-12-30 / 15년+ <= 2011-12-30 / 10년+ <= 2016-12-30 / 그 외 10년 미만
+    var TENURE_CUTS = ["2006-12-30", "2011-12-30", "2016-12-30"];
+    // 같은 구간 안에서 비교할 '가장 긴 기간' 우선순위 (보험사: 누적→15→10→7→5→3→1년 / 증권사: 10→7→5→3→1년)
+    var LONG_ORDER_VA = [6, 5, 4, 3, 2, 1, 0];
+    var LONG_ORDER_IRP = [4, 3, 2, 1, 0];
     var TAB_LABEL = { all: "전체", va: "보험사 연금", irp: "증권사 퇴직연금" };
-    // 탭별 기본 정렬 기간 = 그 탭에서 공시가 제공하는 가장 긴 기간 (전체·증권사: 10년, 보험사: 누적)
-    var DEFAULT_PERIOD = { all: 4, va: 6, irp: 4 };
+    // 기본 정렬 = 장수+수익 (구간 우선 · 구간 안에서 가장 긴 기간의 누적 수익률 순), 다른 기간은 직접 눌러 전환
+    var DEFAULT_PERIOD = { all: LONGEVITY, va: LONGEVITY, irp: LONGEVITY };
     var FAV_KEY = "fundindex_favs_v1";
     var MAX_CMP = 3;
     var HEART_SVG = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
@@ -953,11 +923,7 @@
 
     function bindStaticTexts() {
       var total = DATA.totalCount.toLocaleString("ko-KR");
-      $("heroMeta").textContent = "기준일 " + DATA.va.asOf + " · 순자산(AUM) " + DATA.minAumEok + "억 이상 · 총 " + total + "개 펀드";
-      $("sumTotal").textContent = total + "개";
-      $("sumVa").textContent = DATA.va.institutions + "곳";
-      $("sumIrp").textContent = DATA.irp.institutions + "곳";
-      $("sumAsOf").textContent = DATA.va.asOf;
+      $("heroMeta").textContent = "공식 공시 데이터 · " + total + "개 펀드 · " + DATA.va.asOf;
       var cats = $("cats");
       var html = '<button class="chip active" type="button" data-cat="" aria-pressed="true">전체</button>';
       DATA.categories.forEach(function (c) {
@@ -977,7 +943,32 @@
       var v = f.r && f.r[p];
       return (typeof v === "number" && isFinite(v)) ? v : null;
     }
-    function availPeriod(p) { return state.tab === "va" ? true : p <= 4; }
+    // 장수+수익 구간(설정일 기준, 기준일 2026-12-30): 0=20년+ · 1=15년+ · 2=10년+ · 3=10년 미만
+    function tierOf(f) {
+      var d = f.d;
+      if (!d) return 3;
+      if (d <= TENURE_CUTS[0]) return 0;
+      if (d <= TENURE_CUTS[1]) return 1;
+      if (d <= TENURE_CUTS[2]) return 2;
+      return 3;
+    }
+    // 펀드가 공시한 가장 긴 기간의 인덱스 (보험사: 누적→15→10→7→5→3→1년 / 증권사: 10→7→5→3→1년). 없으면 -1
+    function longestPeriodIdx(f) {
+      var order = f.s === "va" ? LONG_ORDER_VA : LONG_ORDER_IRP;
+      for (var i = 0; i < order.length; i++) {
+        if (rv(f, order[i]) != null) return order[i];
+      }
+      return -1;
+    }
+    // 가장 긴 기간의 누적 수익률 (보험사 = 공시 누적 원문 / 증권사 = 공시 연평균을 누적 환산)
+    function longestReturn(f) {
+      var lp = longestPeriodIdx(f);
+      if (lp < 0) return null;
+      var v = rv(f, lp);
+      return f.s === "va" ? v : compoundCum(v, YEARS[lp]);
+    }
+    // 모든 기간 필은 모든 탭에서 누를 수 있다 (15년·누적 값은 보험사 연금 공시에만 있어 자연스럽게 걸러진다)
+    function availPeriod(p) { return p === LONGEVITY || (p >= 0 && p <= 6); }
     // 전체 탭은 누적 수익률 기준: 증권사 퇴직연금 공시 연평균(3년 이상)을 기간 누적으로 환산한 값
     function allIrpVal(f, p) {
       var v = rv(f, p);
@@ -992,7 +983,10 @@
       return f.s === "va" ? rv(f, p) : allIrpVal(f, p);
     }
     // 5-box strip per card: 보험사 연금 1·5·10·15·누적 / 그 외 1·3·5·7·10
-    function boxIdxFor(p) {
+    // 장수+수익에서는 펀드 종류를 따른다 (보험사 연금 1·5·10·15·누적 / 증권사 퇴직연금 1·3·5·7·10)
+    function boxIdxFor(f, p) {
+      if (p === LONGEVITY) return f.s === "va" ? [0, 2, 4, 5, 6] : [0, 1, 2, 3, 4];
+      if (p >= 5) return [0, 2, 4, 5, 6]; // 15년·누적은 보험사 연금 공시 항목
       if (state.tab !== "va") return [0, 1, 2, 3, 4];
       if (p === 1) return [0, 1, 2, 4, 6];
       if (p === 3) return [0, 2, 3, 4, 6];
@@ -1007,6 +1001,7 @@
       if (state.tab === "va") return "공시 기간 누적 수익률";
       if (state.tab === "irp") return "공시 연평균 수익률";
       if (f.s === "va") return "공시 누적 수익률";
+      if (state.period === LONGEVITY) return longestPeriodIdx(f) === 0 ? "공시 1년 수익률" : "연평균 → 누적 환산";
       return state.period === 0 ? "공시 1년 수익률" : "연평균 → 누적 환산";
     }
     // 전체 탭에서 증권사 퇴직연금의 공시 연평균을 누적으로 환산해 보여 주는 칸인지
@@ -1035,6 +1030,20 @@
       var p = state.period;
       var base = FUNDS.filter(inTab);
       var filtered = base.filter(function (f) { return inCat(f) && inQuery(f) && inLong(f) && inFav(f); });
+      if (p === LONGEVITY) {
+        // 장수+수익: 구간(20년+ → 15년+ → 10년+ → 10년 미만) 우선, 같은 구간 안에서는 가장 긴 기간의 누적 수익률 내림차순
+        var list = filtered.slice();
+        list.sort(function (a, b) {
+          var ta = tierOf(a), tb = tierOf(b);
+          if (ta !== tb) return ta - tb;
+          var va = longestReturn(a), vb = longestReturn(b);
+          if (va == null && vb != null) return 1;
+          if (vb == null && va != null) return -1;
+          if (va != null && vb != null && vb !== va) return vb - va;
+          return (b.a || 0) - (a.a || 0);
+        });
+        return { count: list.length, list: list };
+      }
       var withRet = filtered.filter(function (f) { return valOf(f, p) != null; });
       withRet.sort(function (a, b) {
         var d = valOf(b, p) - valOf(a, p);
@@ -1046,7 +1055,22 @@
 
     function basisNoteText(missing) {
       var va = DATA.va, irp = DATA.irp;
+      if (state.period === LONGEVITY) {
+        var lt = DATA.longTerm;
+        var longMiss = missing > 0 ? " 수익률 공시가 없는 펀드 " + missing.toLocaleString("ko-KR") + "개는 각 구간의 맨 뒤에 배치했습니다." : "";
+        if (state.tab === "va") {
+          return "처음 화면의 기본 정렬은 설정일 기준 20년+(~" + lt.cutoff + ") → 15년+(~2011-12-30) → 10년+(~2016-12-30) → 10년 미만 구간 순으로 묶고, 같은 구간 안에서는 생명보험협회 공시실(" + va.asOf + ")의 가장 긴 기간 누적 수익률(누적 → 15년 → 10년 → 7년 → 5년 → 3년 → 1년)이 높은 순입니다." + longMiss;
+        }
+        if (state.tab === "irp") {
+          return "처음 화면의 기본 정렬은 설정일 기준 20년+ → 15년+ → 10년+ → 10년 미만 구간 순으로 묶고, 같은 구간 안에서는 금융감독원 통합연금포털(2026년 12월 공시)의 가장 긴 기간 공시 연평균 수익률(10년 → 7년 → 5년 → 3년 → 1년)을 ((1 + r/100)^n - 1) × 100으로 누적 환산한 값이 높은 순입니다. 증권사 공시는 최장 10년까지만 제공하며, 기관은 운용사 기준입니다." + longMiss;
+        }
+        return "처음 화면의 기본 정렬은 설정일 기준 20년+ → 15년+ → 10년+ → 10년 미만 구간 순으로 묶고, 같은 구간 안에서는 펀드별 가장 긴 기간의 누적 수익률이 높은 순입니다. 보험사 연금은 생명보험협회 공시실(" + va.asOf + ")의 공시 누적 수익률 원문(누적 → 15년 → 10년 → 7년 → 5년 → 3년 → 1년)을, 증권사 퇴직연금은 금융감독원 통합연금포털(2026년 12월 공시)의 공시 연평균 수익률(최장 10년)을 ((1 + r/100)^n - 1) × 100으로 누적 환산해 비교합니다. 15년·누적 원문은 보험사 연금 공시에만 포함됩니다. 증권사 퇴직연금의 기관은 운용사 기준입니다." + longMiss;
+      }
       var missTail = " 해당 기간 공시 이력이 없는 펀드 " + missing.toLocaleString("ko-KR") + "개는 순위에서 제외했습니다.";
+      if (state.period >= 5) {
+        if (state.tab === "irp") return "증권사 퇴직연금 공시는 1·3·5·7·10년 연평균 수익률만 제공하며 15년·누적 항목이 없습니다.";
+        if (state.tab === "all") return "생명보험협회 공시실(" + va.asOf + ") 기준. 15년·누적 수익률은 보험사 연금 공시에만 제공되어(증권사 퇴직연금 공시는 최장 10년) 보험사 연금 펀드만 표시됩니다." + missTail;
+      }
       if (state.tab === "va") {
         return "보험사 연금 수익률은 생명보험협회 공시실(" + va.asOf + ") 공시 기간 누적 수익률(1·3·5·7·10·15년·누적)입니다." + missTail;
       }
@@ -1063,29 +1087,51 @@
     function bannerHtml() {
       var lt = DATA.longTerm;
       var cut = lt.cutoff;
+      if (state.period === LONGEVITY) {
+        if (state.tab === "va") {
+          return "<strong>정렬 기준 안내:</strong> 처음 화면은 설정일 기준 <strong>20년+ → 15년+ → 10년+ → 10년 미만</strong> 구간 순으로 묶고, 같은 구간 안에서는 가장 긴 기간의 공시 누적 수익률(누적 → 15년 → 10년 → 7년 → 5년 → 3년 → 1년)이 높은 순입니다. 생명보험협회 공시실은 1·3·5·7·10·15년·누적 수익률을 제공합니다. 20년 이상 운용된 펀드(설정일 " + cut + " 이전, " + lt.va.toLocaleString("ko-KR") + "개)는 위 <strong>20년+</strong> 필터로 모아 보실 수 있습니다.";
+        }
+        if (state.tab === "irp") {
+          return "<strong>정렬 기준 안내:</strong> 처음 화면은 설정일 기준 <strong>20년+ → 15년+ → 10년+ → 10년 미만</strong> 구간 순으로 묶고, 같은 구간 안에서는 공시가 제공하는 가장 긴 기간의 연평균 수익률(10년 → 7년 → 5년 → 3년 → 1년)을 ((1 + r/100)^n - 1) × 100으로 누적 환산한 값이 높은 순입니다. 증권사 퇴직연금 공시는 최장 10년까지만 제공되며(누적 환산 병기), 15년·누적 원문은 보험사 연금 공시에만 포함됩니다. 20년 이상 운용된 펀드(설정일 " + cut + " 이전, " + lt.irp.toLocaleString("ko-KR") + "개)는 위 <strong>20년+</strong> 필터로 모아 보실 수 있습니다.";
+        }
+        return "<strong>정렬 기준 안내:</strong> 처음 화면은 설정일 기준 <strong>20년+ → 15년+ → 10년+ → 10년 미만</strong> 구간 순으로 묶고, 같은 구간 안에서는 펀드별 가장 긴 기간의 누적 수익률이 높은 순입니다. 보험사 연금은 생명보험협회 공시실의 누적 수익률 원문, 증권사 퇴직연금은 금융감독원 통합연금포털의 공시 연평균 수익률(최장 10년)을 ((1 + r/100)^n - 1) × 100으로 누적 환산해 비교합니다(누적 환산 병기). 15년·누적 원문은 보험사 연금 공시에만 포함됩니다. 20년 이상 운용된 펀드(설정일 " + cut + " 이전, " + lt.all.toLocaleString("ko-KR") + "개)는 위 <strong>20년+</strong> 필터로 모아 보실 수 있습니다.";
+      }
+      if (state.period >= 5) {
+        if (state.tab === "irp") return "<strong>15년·누적 안내:</strong> 증권사 퇴직연금 공시는 1·3·5·7·10년 연평균 수익률만 제공하며 15년·누적 항목이 없습니다. 다른 기간을 누르면 순위가 표시됩니다.";
+        if (state.tab === "all") return "<strong>15년·누적 안내:</strong> 15년·누적 수익률은 보험사 연금 공시(생명보험협회 공시실)에만 제공되어 보험사 연금 펀드만 표시됩니다. 증권사 퇴직연금 공시는 최장 10년까지입니다.";
+      }
       if (state.tab === "va") {
-        return "<strong>20년 수익률 안내:</strong> 생명보험협회 공시실에는 20년 고정 기간 열이 없고 1·3·5·7·10·15년·누적(설정 이후)까지 제공됩니다. 20년 이상 운용된 펀드(설정일 " + cut + " 이전, " + lt.va.toLocaleString("ko-KR") + "개)는 상단의 <strong>20년+ 운용만</strong> 버튼으로 모아 보실 수 있습니다.";
+        return "<strong>20년 수익률 안내:</strong> 생명보험협회 공시실에는 20년 고정 기간 열이 없고 1·3·5·7·10·15년·누적(설정 이후)까지 제공됩니다. 20년 이상 운용된 펀드(설정일 " + cut + " 이전, " + lt.va.toLocaleString("ko-KR") + "개)는 위 <strong>20년+</strong> 필터로 모아 보실 수 있습니다.";
       }
       if (state.tab === "irp") {
-        return "<strong>장기 운용 안내:</strong> 금융감독원 통합연금포털 공시는 1·3·5·7·10년 연평균 수익률만 제공합니다. 20년 이상 운용된 펀드(설정일 " + cut + " 이전, " + lt.irp.toLocaleString("ko-KR") + "개)는 상단의 <strong>20년+ 운용만</strong> 버튼으로 모아 보실 수 있습니다.";
+        return "<strong>장기 운용 안내:</strong> 금융감독원 통합연금포털 공시는 1·3·5·7·10년 연평균 수익률만 제공합니다. 20년 이상 운용된 펀드(설정일 " + cut + " 이전, " + lt.irp.toLocaleString("ko-KR") + "개)는 위 <strong>20년+</strong> 필터로 모아 보실 수 있습니다.";
       }
-      return "<strong>수익률 기준 안내:</strong> 전체 탭은 <strong>누적 수익률</strong> 기준으로 두 공시를 나란히 비교합니다. 보험사 연금은 생명보험협회 공시실의 기간 누적 수익률을 그대로 쓰고, 증권사 퇴직연금은 금융감독원 통합연금포털의 공시 연평균 수익률을 3년 이상 기간에 대해 ((1 + r/100)^n - 1) × 100 공식으로 누적 환산해 비교합니다. 20년 이상 운용된 펀드(설정일 " + cut + " 이전, " + lt.all.toLocaleString("ko-KR") + "개)는 상단의 <strong>20년+ 운용만</strong> 버튼으로 모아 보실 수 있습니다.";
+      return "<strong>수익률 기준 안내:</strong> 전체 탭은 <strong>누적 수익률</strong> 기준으로 두 공시를 나란히 비교합니다. 보험사 연금은 생명보험협회 공시실의 기간 누적 수익률을 그대로 쓰고, 증권사 퇴직연금은 금융감독원 통합연금포털의 공시 연평균 수익률을 3년 이상 기간에 대해 ((1 + r/100)^n - 1) × 100 공식으로 누적 환산해 비교합니다. 20년 이상 운용된 펀드(설정일 " + cut + " 이전, " + lt.all.toLocaleString("ko-KR") + "개)는 위 <strong>20년+</strong> 필터로 모아 보실 수 있습니다.";
     }
 
     function updateToggles() {
-      $("longCount").textContent = "(" + (DATA.longTerm[state.tab] || 0).toLocaleString("ko-KR") + ")";
-      $("longOnly").setAttribute("aria-pressed", state.longOnly ? "true" : "false");
+      var ltCount = DATA.longTerm[state.tab] || 0;
+      var lo = $("longOnly");
+      lo.classList.toggle("active", !!state.longOnly);
+      lo.setAttribute("aria-pressed", state.longOnly ? "true" : "false");
+      lo.title = "20년 이상 운용된 펀드만 보기 (" + ltCount.toLocaleString("ko-KR") + "개)";
       var favTotal = Object.keys(favs).length;
       var fo = $("favOnly");
       fo.hidden = favTotal === 0 && !state.favOnly;
       $("favCount").textContent = "(" + favTotal.toLocaleString("ko-KR") + ")";
       fo.setAttribute("aria-pressed", state.favOnly ? "true" : "false");
+      fo.classList.toggle("active", !!state.favOnly);
     }
 
     function renderCard(f, rank, p) {
+      var longMode = p === LONGEVITY;
       var html = '<article class="fcard" data-key="' + esc(f.key) + '">';
       html += '<div class="fc-top">';
       html += '<span class="fc-rank">' + rank + "</span>";
+      if (longMode) {
+        var tr = tierOf(f);
+        html += '<span class="fc-tenure' + (tr === 3 ? " low" : "") + '" title="설정일 ' + esc(f.d || "-") + ' · ' + TENURE_LABELS[tr] + ' 운용">' + TENURE_LABELS[tr] + "</span>";
+      }
       var isFav = !!favs[f.key];
       html += '<button class="fc-heart' + (isFav ? " on" : "") + '" type="button" data-act="fav" aria-pressed="' + (isFav ? "true" : "false") + '" aria-label="' + (isFav ? "관심 펀드에서 빼기" : "관심 펀드로 저장") + '" title="관심 펀드 저장">' + HEART_SVG + "</button>";
       var isCmp = cmp.indexOf(f.key) >= 0;
@@ -1107,21 +1153,29 @@
       if (f.m || f.o) meta.push(f.m || f.o);
       html += '<p class="fc-meta">' + esc(meta.join(" · ")) + "</p>";
 
-      html += '<div class="fc-metrics"><div class="fc-aum"><span class="fc-lbl">AUM</span><strong>' + fmtAum(f.a) + '</strong></div>';
-      html += '<div class="fc-right"><div class="fc-fee">보수합계<strong>' + fmtFee(f.fee) + "</strong></div>";
-      if (f.nav != null) html += '<div class="fc-nav">기준가 ' + fmtNav(f.nav) + "</div>";
-      html += "</div></div>";
+      html += '<div class="fc-metrics"><div class="fc-aum"><span class="fc-lbl">AUM</span><strong>' + fmtAum(f.a) + "</strong></div>";
+      html += '<div class="fc-right"><div class="fc-fee">보수합계<strong>' + fmtFee(f.fee) + "</strong></div></div></div>";
 
-      var capTitle = isIrpConverted(f, p) ? convTitle(f, p) : "";
-      html += '<div class="fc-cap"' + (capTitle ? ' title="' + esc(capTitle) + '"' : "") + '>' + esc(cardCaptionFor(f)) + "</div>";
+      var capP = p;
+      if (longMode && f.s === "irp" && state.tab === "all") capP = longestPeriodIdx(f);
+      var capTitle = isIrpConverted(f, capP) ? convTitle(f, capP) : "";
+      html += '<div class="fc-cap"' + (capTitle ? ' title="' + esc(capTitle) + '"' : "") + ">" + esc(cardCaptionFor(f)) + "</div>";
       html += '<div class="fc-grid">';
-      var idxs = boxIdxFor(p);
+      var idxs = boxIdxFor(f, p);
+      // 기본 정렬(구간 우선)에서는 공시된 가장 긴 기간의 칸을 강조한다 (보통 보험사 = 누적, 증권사 = 10년)
+      var hi = p;
+      if (longMode) {
+        hi = -99;
+        for (var k = idxs.length - 1; k >= 0; k--) {
+          if (boxVal(f, idxs[k]) != null) { hi = idxs[k]; break; }
+        }
+      }
       for (var j = 0; j < idxs.length; j++) {
         var bi = idxs[j];
         var v = boxVal(f, bi);
         var cls = v == null ? " none" : (v < 0 ? " down" : "");
         var boxTitle = isIrpConverted(f, bi) ? convTitle(f, bi) : "";
-        html += '<div class="rbox' + (bi === p ? " on" : "") + '"' + (boxTitle ? ' title="' + esc(boxTitle) + '"' : "") + '><span class="rbox-l">' + PERIOD_LABELS[bi] + '</span><span class="rbox-v' + cls + '">' + fmtPct(v) + "</span></div>";
+        html += '<div class="rbox' + (bi === hi ? " on" : "") + '"' + (boxTitle ? ' title="' + esc(boxTitle) + '"' : "") + '><span class="rbox-l">' + PERIOD_LABELS[bi] + '</span><span class="rbox-v' + cls + '">' + fmtPct(v) + "</span></div>";
       }
       html += "</div></article>";
       return html;
@@ -1146,6 +1200,8 @@
         var on = avail && idx === p;
         b.classList.toggle("active", on);
         b.setAttribute("aria-pressed", on ? "true" : "false");
+        if (on) b.title = "다시 누르면 기본 정렬(구간 우선)로 돌아갑니다";
+        else b.removeAttribute("title");
       });
       Array.prototype.forEach.call(document.querySelectorAll("#cats .chip"), function (b) {
         var on = (b.dataset.cat || "") === state.cat;
@@ -1156,15 +1212,22 @@
       $("rankBanner").innerHTML = bannerHtml();
       updateToggles();
 
-      var countTxt = PERIOD_LABELS[p] + (state.tab === "all" && p > 0 ? " 누적 수익률 기준 · " : " 수익률 기준 · ") + TAB_LABEL[state.tab] + " " + res.count.toLocaleString("ko-KR") + "개";
-      if (res.count > shown.length) countTxt += " 중 상위 " + shown.length + "개";
+      var countTxt;
+      if (p === LONGEVITY) {
+        countTxt = "20년+ → 15년+ → 10년+ 구간별 최장 수익률 순 · " + TAB_LABEL[state.tab] + " " + res.count.toLocaleString("ko-KR") + "개";
+        if (res.count > shown.length) countTxt += " 중 상위 " + shown.length + "개";
+      } else {
+        countTxt = PERIOD_LABELS[p] + (state.tab === "all" && p > 0 ? " 누적 수익률 기준 · " : " 수익률 기준 · ") + TAB_LABEL[state.tab] + " " + res.count.toLocaleString("ko-KR") + "개";
+        if (res.count > shown.length) countTxt += " 중 상위 " + shown.length + "개";
+      }
       if (state.longOnly) countTxt += " · 20년+ 운용";
       if (state.favOnly) countTxt += " · 관심 펀드";
       if (state.qRaw) countTxt = "‘" + state.qRaw + "’ 검색 · " + countTxt;
       $("rankCount").textContent = countTxt;
 
       var missing = FUNDS.filter(inTab).filter(function (f) {
-        return inCat(f) && inQuery(f) && inLong(f) && inFav(f) && valOf(f, p) == null;
+        if (!(inCat(f) && inQuery(f) && inLong(f) && inFav(f))) return false;
+        return p === LONGEVITY ? longestReturn(f) == null : valOf(f, p) == null;
       }).length;
       $("basisNote").textContent = basisNoteText(missing);
       $("detailLink").href = state.tab === "irp" ? DETAIL_IRP : DETAIL_ALL;
@@ -1174,7 +1237,11 @@
       if (!shown.length) {
         cards.innerHTML = "";
         empty.hidden = false;
-        $("emptyMsg").textContent = state.qRaw ? "‘" + state.qRaw + "’에 해당하는 공시 펀드가 없습니다." : "조건에 맞는 공시 펀드가 없습니다.";
+        var em;
+        if (state.qRaw) em = "‘" + state.qRaw + "’에 해당하는 공시 펀드가 없습니다.";
+        else if (state.tab === "irp" && p >= 5) em = "증권사 퇴직연금 공시에는 15년·누적 수익률 항목이 없습니다. 1·3·5·7·10년 중에서 골라 주세요.";
+        else em = "조건에 맞는 공시 펀드가 없습니다.";
+        $("emptyMsg").textContent = em;
         $("moreBtn").hidden = true;
         return;
       }
@@ -1347,8 +1414,9 @@
         b.addEventListener("click", function () {
           var idx = Number(b.dataset.p);
           if (!availPeriod(idx)) return;
-          state.period = idx;
-          periodByTab[state.tab] = idx;
+          // 이미 선택된 기간 필을 한 번 더 누르면 기본 정렬(20년+ → 15년+ → 10년+ 구간 우선)로 돌아간다
+          state.period = (state.period === idx) ? LONGEVITY : idx;
+          periodByTab[state.tab] = state.period;
           state.limit = PAGE_SIZE;
           render();
         });
@@ -1477,8 +1545,9 @@
         '<li><strong>수록 기준</strong> — 순자산(AUM) 20억 원 이상으로 공시된 펀드만 표시합니다. 공시 시점 기준입니다.</li>' +
         '<li><strong>보험사 연금</strong> — 생명보험협회 공시실 변액보험 펀드현황 · ' + esc(va.asOf) + ' 공시. 전체 ' + va.totalDisclosed.toLocaleString("ko-KR") + '개 중 ' + va.count.toLocaleString("ko-KR") + '개(' + va.institutions + '개 생명보험사). 수익률은 공시 기간 누적 수익률(1·3·5·7·10·15년·누적)입니다. 설정일·펀드코드·운용사·보수합계·기준가는 같은 공시에서 가져왔습니다.</li>' +
         '<li><strong>증권사 퇴직연금</strong> — 금융감독원 통합연금포털 퇴직연금 비교공시(권역: 금융투자) · 2026년 12월 공시. 전체 ' + irp.totalDisclosed.toLocaleString("ko-KR") + '개 중 ' + irp.count.toLocaleString("ko-KR") + '개(' + irp.institutions + '개 증권사). 수익률은 공시 연평균 수익률(1·3·5·7·10년)이며, 기관은 운용사 기준입니다. 공시에 없는 펀드코드·기준가는 표시하지 않습니다.</li>' +
-        '<li><strong>전체 탭 비교</strong> — 전체 탭은 <strong>누적 수익률</strong> 기준으로 두 공시를 나란히 비교합니다. 보험사 연금은 생명보험협회 공시실의 기간 누적 수익률을 공시 원문 그대로 쓰고, 증권사 퇴직연금은 금융감독원 통합연금포털의 공시 연평균 수익률(r)을 기간(n년)별로 <strong>((1 + r/100)^n - 1) × 100</strong>으로 누적 환산합니다(1년은 공시 값 그대로). 보험사 연금 탭은 공시 원문의 기간 누적 수익률, 증권사 퇴직연금 탭은 공시 원문의 연평균 수익률을 그대로 보여 드립니다.</li>' +
-        '<li><strong>20년+ 운용만</strong> — 두 공시 모두 20년 고정 기간 열이 없어, 설정일이 ' + esc(lt.cutoff) + ' 이전(20년 이상 운용)인 펀드를 모아 보는 필터입니다. 보험사 연금 ' + lt.va.toLocaleString("ko-KR") + '개 · 증권사 퇴직연금 ' + lt.irp.toLocaleString("ko-KR") + '개.</li>' +
+        '<li><strong>기본 정렬 (처음 화면)</strong> — 설정일 기준 <strong>20년+ → 15년+ → 10년+ → 10년 미만</strong> 구간 순으로 묶고, 같은 구간 안에서는 펀드별로 공시된 가장 긴 기간의 누적 수익률이 높은 순입니다. 보험사 연금은 공시 원문의 기간 누적 수익률(누적 → 15년 → 10년 → …), 증권사 퇴직연금은 공시 연평균 수익률(최장 10년)을 <strong>((1 + r/100)^n - 1) × 100</strong>으로 누적 환산해 비교합니다. 수익률 공시가 없는 펀드는 각 구간의 맨 뒤에 배치됩니다. 위 기간 필(1년·5년·10년·15년·20년+ 등)을 누르면 그 기준 정렬로 바뀌고, 같은 필을 한 번 더 누르면 기본 정렬로 돌아옵니다.</li>' +
+        '<li><strong>전체 탭 비교</strong> — 전체 탭은 <strong>누적 수익률</strong> 기준으로 두 공시를 나란히 비교합니다. 보험사 연금은 생명보험협회 공시실의 기간 누적 수익률을 공시 원문 그대로 쓰고, 증권사 퇴직연금은 금융감독원 통합연금포털의 공시 연평균 수익률(r)을 기간(n년)별로 <strong>((1 + r/100)^n - 1) × 100</strong>으로 누적 환산합니다(1년은 공시 값 그대로). 보험사 연금 탭은 공시 원문의 기간 누적 수익률, 증권사 퇴직연금 탭은 공시 원문의 연평균 수익률을 그대로 보여 드립니다. 15년·누적 수익률은 보험사 연금 공시에만 제공되며, 증권사 퇴직연금 공시는 최장 10년까지입니다.</li>' +
+        '<li><strong>20년+ 필터</strong> — 두 공시 모두 20년 고정 기간 열이 없어, 설정일이 ' + esc(lt.cutoff) + ' 이전(20년 이상 운용)인 펀드를 모아 보는 필터입니다. 보험사 연금 ' + lt.va.toLocaleString("ko-KR") + '개 · 증권사 퇴직연금 ' + lt.irp.toLocaleString("ko-KR") + '개.</li>' +
         '<li><strong>관심 펀드·상품 비교</strong> — ♡ 관심 펀드와 비교 선택은 이 브라우저에만 저장되며 서버로 보내지 않습니다. 상품 비교는 최대 3개까지 나란히 볼 수 있습니다.</li>' +
         '<li><strong>공통 유의사항</strong> — 달러형 펀드의 기준가격과 AUM은 달러 기준(억 달러)으로 공시됩니다. 신설 등으로 해당 기간 공시 이력이 없는 펀드는 해당 기간 순위에서 제외되며, 카드에는 "-"로 표시됩니다. 과거 수익률은 미래 수익률을 보장하지 않으며, 원금 손실이 발생할 수 있습니다.</li>' +
         '</ul>' +
@@ -1560,10 +1629,9 @@
     function bindTickerFallback() {
       setTimeout(function () {
         var strip = $("tvStrip");
-        var sum = $("summaryStrip");
         if (strip && !strip.querySelector("iframe")) {
-          strip.classList.add("hide");
-          sum.classList.add("show");
+          var sec = $("marketSec");
+          if (sec) sec.hidden = true;
         }
       }, 6000);
     }
