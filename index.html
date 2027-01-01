@@ -187,15 +187,17 @@
     .section { padding: 44px 0 0; }
     .section:last-of-type { padding-bottom: 56px; }
 
-    /* Ranking card */
+    /* ---------- Ranking header panel ---------- */
     .rank-card {
       border: 1px solid var(--line); border-radius: 16px; background: #fff;
-      box-shadow: var(--shadow); padding: 26px 28px 22px;
+      box-shadow: var(--shadow); padding: 24px 26px 22px;
     }
-    .rank-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .rank-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px 18px; flex-wrap: wrap; }
+    .rank-head-main { flex: 1 1 320px; min-width: 0; }
     .rank-head h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.025em; color: var(--navy); line-height: 1.35; }
     .rank-head h2 .dot { color: var(--brand); font-size: 9px; vertical-align: super; margin-left: 1px; }
-    .rank-count { font-size: 12.5px; color: var(--slate); }
+    .rank-sub { margin-top: 7px; font-size: 13.5px; font-weight: 500; color: #475569; line-height: 1.55; letter-spacing: -0.015em; }
+    .rank-count { font-size: 12.5px; color: var(--slate); padding-top: 5px; }
     .rank-controls { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .tabs { display: inline-flex; align-items: center; gap: 2px; background: #F1F5F9; border-radius: 999px; padding: 4px; }
     .tab {
@@ -214,9 +216,7 @@
     .period:hover { color: var(--navy); }
     .period.active { background: var(--brand); color: #fff; font-weight: 700; }
 
-    .cats {
-      margin-top: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-    }
+    .cats { margin-top: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .chip {
       border: 1px solid var(--line); background: var(--soft); color: #475569;
       border-radius: 999px; padding: 7px 13px; font-size: 12.5px; font-weight: 600; white-space: nowrap; cursor: pointer;
@@ -225,51 +225,110 @@
     .chip:hover { border-color: #CBD5E1; color: var(--navy); }
     .chip.active { background: var(--brand); border-color: var(--brand); color: #fff; }
 
-    .table-wrap { margin-top: 14px; }
-    .rank-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-    .rank-table col.c-rank { width: 56px; }
-    .rank-table col.c-inst { width: 158px; }
-    .rank-table col.c-type { width: 100px; }
-    .rank-table col.c-ret { width: 132px; }
-    .rank-table col.c-aum { width: 122px; }
-    .rank-table thead th {
-      font-size: 12px; font-weight: 600; color: var(--slate);
-      padding: 10px 10px; text-align: left; background: var(--soft);
-      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); white-space: nowrap;
+    .toggles { margin-top: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .toggle {
+      display: inline-flex; align-items: center; gap: 5px;
+      height: 34px; padding: 0 14px; border-radius: 999px;
+      border: 1px solid #CBD5E1; background: #fff; color: #475569;
+      font-size: 12.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
     }
-    .rank-table thead th:first-child { border-left: 1px solid var(--line); border-top-left-radius: 8px; border-bottom-left-radius: 8px; text-align: center; }
-    .rank-table thead th:last-child { border-right: 1px solid var(--line); border-top-right-radius: 8px; border-bottom-right-radius: 8px; text-align: right; }
-    .rank-table thead th.r { text-align: right; }
-    .rank-table tbody td {
-      padding: 12px 10px; border-bottom: 1px solid var(--line-2);
-      font-size: 13.5px; vertical-align: middle;
-    }
-    .rank-table tbody tr:last-child td { border-bottom: 0; }
-    .rk { text-align: center; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .rk.top { color: var(--brand); }
-    .fn { display: block; font-weight: 700; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; }
-    .fi { display: block; color: #475569; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ft { display: block; color: #475569; font-size: 12.5px; white-space: nowrap; }
-    .fr { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--brand); white-space: nowrap; font-size: 13.5px; }
-    .fr.neg { color: var(--down); }
-    .fr .pill { display: inline-block; background: var(--brand); color: #fff; border-radius: 999px; padding: 3px 9px; font-size: 12.5px; line-height: 1.35; }
-    .fr.neg .pill { background: var(--down); }
-    .fa { text-align: right; color: #334155; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 13px; }
+    .toggle:hover { border-color: #94A3B8; color: var(--navy); }
+    .toggle .tcount { font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .toggle .heart-mini { font-size: 12px; line-height: 1; color: #E11D48; }
+    .toggle[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .toggle[aria-pressed="true"] .tcount { color: #C7D5EE; }
+    .toggle[aria-pressed="true"] .heart-mini { color: #fff; }
 
-    .rank-cards { display: none; }
-    .rcard { display: flex; align-items: center; gap: 12px; padding: 14px 2px; border-bottom: 1px solid var(--line-2); }
-    .rcard:last-child { border-bottom: 0; }
-    .rcard .rk { width: 22px; flex: 0 0 22px; font-size: 15px; text-align: left; }
-    .rcard .rmain { flex: 1 1 auto; min-width: 0; }
-    .rcard .rname {
-      font-size: 14.5px; font-weight: 700; color: var(--navy); line-height: 1.4; letter-spacing: -0.015em;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: keep-all;
+    /* ---------- Info banner ---------- */
+    .rank-banner {
+      margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff;
+      padding: 15px 18px; font-size: 13px; line-height: 1.66; color: #475569; letter-spacing: -0.01em;
+      word-break: keep-all;
     }
-    .rcard .rsub { margin-top: 2px; font-size: 12px; color: var(--slate); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .rcard .rret { flex: 0 0 auto; font-size: 15.5px; font-weight: 800; color: var(--brand); font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .rcard .rret.neg { color: var(--down); }
+    .rank-banner strong { color: var(--navy); font-weight: 800; }
 
-    .empty { padding: 42px 16px; text-align: center; color: var(--slate); font-size: 14px; }
+    /* ---------- Ranking cards ---------- */
+    .cards-grid { margin-top: 14px; display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .cards-grid:empty { display: none; }
+    @media (min-width: 1120px) {
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    }
+    .fcard {
+      display: flex; flex-direction: column; min-width: 0;
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      padding: 22px 22px 20px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .fc-top { display: flex; align-items: center; gap: 8px; }
+    .fc-rank {
+      flex: 0 0 38px; width: 38px; height: 38px; border-radius: 10px;
+      background: #254F99; color: #fff; font-size: 16px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+    }
+    .fc-heart {
+      flex: 0 0 38px; width: 38px; height: 38px; padding: 0; border-radius: 50%;
+      border: 1px solid #E2E8F0; background: #fff; color: #94A3B8;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: border-color .15s ease, color .15s ease, background .15s ease;
+    }
+    .fc-heart:hover { border-color: #CBD5E1; color: #E11D48; }
+    .fc-heart.on { border-color: #FECDD3; background: #FFF1F2; color: #E11D48; }
+    .fc-heart.on svg { fill: #E11D48; }
+    .fc-cmp {
+      height: 38px; padding: 0 16px; border-radius: 999px;
+      border: 1px solid #E2E8F0; background: #fff; color: #475569;
+      font-size: 13.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
+      transition: border-color .15s ease, color .15s ease, background .15s ease;
+    }
+    .fc-cmp:hover { border-color: #B6C6E4; color: var(--brand); background: #F8FAFF; }
+    .fc-cmp.on { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
+    .fc-tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      display: inline-flex; align-items: center; height: 26px; padding: 0 9px;
+      border-radius: 7px; font-size: 12.5px; font-weight: 700; white-space: nowrap; letter-spacing: -0.01em;
+    }
+    .tag-inst { background: #254F99; color: #fff; }
+    .tag-type { background: #EEF2F7; color: #334155; }
+    .tag-soft { background: #EAF1FB; color: #254F99; }
+    .fc-name {
+      margin-top: 12px; font-size: 20px; line-height: 1.32; font-weight: 800;
+      letter-spacing: -0.025em; color: #17316B; word-break: keep-all; overflow-wrap: anywhere;
+    }
+    .fc-meta { margin-top: 6px; font-size: 13px; color: #64748B; line-height: 1.5; letter-spacing: -0.01em; }
+    .fc-metrics { margin-top: 16px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+    .fc-aum { min-width: 0; }
+    .fc-lbl { display: block; font-size: 11.5px; font-weight: 700; color: #64748B; letter-spacing: 0.04em; line-height: 1.3; }
+    .fc-aum strong {
+      display: block; margin-top: 2px; font-size: 23px; font-weight: 800; color: #254F99;
+      letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .fc-right { flex: 0 0 auto; text-align: right; }
+    .fc-fee { font-size: 13.5px; font-weight: 600; color: #334155; white-space: nowrap; line-height: 1.4; }
+    .fc-fee strong { margin-left: 2px; font-size: 15.5px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+    .fc-nav { margin-top: 1px; font-size: 12.5px; color: #64748B; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .fc-cap { margin-top: 14px; text-align: right; font-size: 11px; font-weight: 600; color: #94A3B8; line-height: 1.3; letter-spacing: -0.01em; }
+    .fc-grid { margin-top: 6px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .rbox {
+      min-width: 0; container-type: inline-size;
+      background: #F4F6FA; border: 1.5px solid transparent; border-radius: 10px;
+      padding: 9px 7px 9px 8px; text-align: left;
+    }
+    .rbox.on { background: #EEF4FD; border-color: #254F99; }
+    .rbox-l { display: block; font-size: 12px; font-weight: 600; color: #64748B; line-height: 1.3; white-space: nowrap; }
+    .rbox.on .rbox-l { color: #254F99; font-weight: 700; }
+    .rbox-v {
+      display: block; margin-top: 3px; font-size: 15px; font-weight: 800; color: #DC2626;
+      line-height: 1.3; letter-spacing: -0.025em; white-space: nowrap; font-variant-numeric: tabular-nums;
+      font-size: clamp(8px, 17cqw, 15.5px);
+    }
+    .rbox-v.down { color: #2563EB; }
+    .rbox-v.none { color: #94A3B8; font-weight: 600; }
+
+    .empty {
+      margin-top: 14px; padding: 42px 16px; text-align: center; color: var(--slate); font-size: 14px;
+      border: 1px solid var(--line); border-radius: 14px; background: #fff;
+    }
     .empty button {
       margin-top: 14px; padding: 9px 18px; border: 1px solid #CBD5E1; border-radius: 8px;
       background: #fff; color: var(--brand); font-size: 13px; font-weight: 700; cursor: pointer;
@@ -289,6 +348,78 @@
       padding: 11px 6px; text-decoration: none; font-size: 13.5px; font-weight: 700; color: var(--brand); white-space: nowrap;
     }
     .detail-link:hover { text-decoration: underline; }
+
+    /* ---------- Compare tray / toast ---------- */
+    .cmp-tray {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: rgba(255, 255, 255, 0.97); border-top: 1px solid var(--line);
+      box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.10);
+    }
+    .cmp-in { max-width: 1152px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .cmp-list { display: flex; align-items: center; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
+    .cmp-list::-webkit-scrollbar { display: none; }
+    .cmp-chip {
+      display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto;
+      height: 36px; padding: 0 5px 0 12px; border-radius: 999px;
+      border: 1px solid #B6C6E4; background: var(--brand-soft); color: var(--brand);
+      font-size: 12.5px; font-weight: 700; max-width: 260px;
+    }
+    .cmp-chip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cmp-chip button {
+      flex: 0 0 26px; width: 26px; height: 26px; border: 0; border-radius: 50%; background: rgba(37, 79, 153, 0.10);
+      color: var(--brand); font-size: 11px; cursor: pointer; line-height: 1; padding: 0;
+    }
+    .cmp-chip button:hover { background: rgba(37, 79, 153, 0.20); }
+    .cmp-act { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+    .cmp-clear {
+      height: 40px; padding: 0 14px; border: 1px solid #CBD5E1; border-radius: 10px;
+      background: #fff; color: #475569; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .cmp-go {
+      height: 40px; padding: 0 18px; border: 0; border-radius: 10px;
+      background: var(--brand); color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .cmp-go:disabled { background: #CBD5E1; cursor: default; }
+    body.tray-on { padding-bottom: 78px; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 130;
+      background: rgba(15, 23, 42, 0.92); color: #fff; font-size: 13px; font-weight: 600;
+      padding: 10px 16px; border-radius: 999px; max-width: calc(100vw - 32px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* ---------- Compare modal ---------- */
+    .modal.wide { max-width: 740px; }
+    .cmp-scroll { margin-top: 14px; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; -webkit-overflow-scrolling: touch; }
+    .cmp-table { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 560px; }
+    .cmp-table th, .cmp-table td { padding: 10px 10px; border-bottom: 1px solid var(--line-2); text-align: left; vertical-align: top; font-size: 12.5px; }
+    .cmp-table thead th { background: var(--soft); border-bottom: 1px solid var(--line); font-weight: 700; color: var(--navy); }
+    .cmp-table tbody tr:last-child th, .cmp-table tbody tr:last-child td { border-bottom: 0; }
+    .cmp-table tbody th {
+      position: sticky; left: 0; z-index: 1; background: #fff;
+      font-size: 12px; font-weight: 700; color: #64748B; white-space: nowrap;
+      width: 78px; min-width: 0; border-right: 1px solid var(--line-2);
+    }
+    .cmp-table thead th:first-child { position: sticky; left: 0; z-index: 2; width: 78px; min-width: 0; }
+    .cmp-table td { min-width: 0; font-variant-numeric: tabular-nums; color: var(--navy); font-weight: 600; overflow-wrap: anywhere; }
+    .cmp-table tbody th small { display: block; margin-top: 1px; font-size: 10.5px; font-weight: 600; color: #94A3B8; }
+    .cmp-th-in { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+    .cmp-th-in .tag { height: 22px; padding: 0 7px; font-size: 11px; border-radius: 6px; }
+    .cmp-rm {
+      flex: 0 0 24px; width: 24px; height: 24px; border: 0; border-radius: 50%;
+      background: #EEF2F7; color: #475569; font-size: 11px; cursor: pointer; padding: 0;
+    }
+    .cmp-rm:hover { background: #E2E8F0; color: var(--navy); }
+    .cmp-th-name { font-size: 13px; font-weight: 800; color: #17316B; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+    .cmp-src { display: block; margin-top: 4px; font-size: 11px; font-weight: 600; color: #94A3B8; }
+    .cmp-v { font-weight: 800; white-space: nowrap; }
+    .cmp-v.up { color: #DC2626; }
+    .cmp-v.down { color: #2563EB; }
+    .cmp-v.none { color: #94A3B8; font-weight: 600; }
+    .cmp-ann { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; color: #94A3B8; white-space: nowrap; }
+    .cmp-note { margin-top: 12px; font-size: 11.5px; line-height: 1.65; color: var(--slate); }
 
     /* My fund card */
     .myfund-card {
@@ -415,30 +546,59 @@
       .section { padding: 32px 0 0; }
       .section:last-of-type { padding-bottom: 40px; }
 
-      .rank-card { padding: 20px 16px 18px; border-radius: 14px; }
+      .rank-card { padding: 18px 14px 16px; border-radius: 14px; }
       .rank-head h2 { font-size: 18px; }
-      .rank-count { font-size: 12px; }
-      .rank-controls { flex-direction: column; align-items: stretch; gap: 12px; margin-top: 12px; }
+      .rank-sub { margin-top: 6px; font-size: 12.8px; line-height: 1.55; }
+      .rank-count { font-size: 12px; padding-top: 0; }
+      .rank-controls { flex-direction: column; align-items: stretch; gap: 12px; margin-top: 14px; }
       .tabs { background: transparent; border-radius: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); gap: 0; }
       .tab { border-radius: 0; background: transparent; padding: 10px 4px 11px; font-size: 14px; font-weight: 600; color: var(--slate); position: relative; }
       .tab.active { background: transparent; color: var(--brand); font-weight: 800; }
       .tab.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--brand); }
-      .periods { background: transparent; padding: 0; gap: 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-      .periods::-webkit-scrollbar { display: none; }
+      .periods { background: transparent; padding: 0; gap: 6px; flex-wrap: wrap; overflow: visible; }
       .period { border: 1px solid #CBD5E1; background: #fff; padding: 8px 15px; font-size: 13.5px; }
       .period.active { border-color: var(--brand); }
       .cats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-top: 12px; padding-bottom: 2px; }
       .cats::-webkit-scrollbar { display: none; }
       .chip { padding: 8px 14px; font-size: 13px; }
-
-      .rank-table { display: none; }
-      .rank-cards { display: block; margin-top: 6px; }
-
+      .toggles { margin-top: 10px; gap: 6px; }
+      .toggle { height: 32px; padding: 0 12px; font-size: 12px; }
+      .rank-banner { margin-top: 12px; padding: 13px 14px; font-size: 12.5px; line-height: 1.62; border-radius: 12px; }
+      .cards-grid { margin-top: 12px; gap: 12px; }
+      .fcard { padding: 16px 12px 14px; border-radius: 14px; }
+      .fc-top { gap: 7px; }
+      .fc-rank, .fc-heart { flex-basis: 36px; width: 36px; height: 36px; }
+      .fc-rank { font-size: 15px; border-radius: 9px; }
+      .fc-cmp { height: 36px; padding: 0 13px; font-size: 12.5px; }
+      .fc-tags { margin-top: 12px; gap: 5px; }
+      .tag { height: 24px; padding: 0 8px; font-size: 11.5px; border-radius: 6px; }
+      .fc-name { margin-top: 10px; font-size: 18.5px; line-height: 1.3; }
+      .fc-meta { margin-top: 5px; font-size: 12px; }
+      .fc-metrics { margin-top: 12px; gap: 8px; }
+      .fc-lbl { font-size: 11px; }
+      .fc-aum strong { font-size: 21px; }
+      .fc-fee { font-size: 12.5px; }
+      .fc-fee strong { font-size: 14px; }
+      .fc-nav { font-size: 11.5px; }
+      .fc-cap { margin-top: 11px; font-size: 10.5px; }
+      .fc-grid { margin-top: 5px; gap: 4px; }
+      .rbox { padding: 7px 3px 8px 5px; border-radius: 9px; }
+      .rbox-l { font-size: 11px; }
+      .rbox-v { margin-top: 2px; letter-spacing: -0.025em; font-size: clamp(8px, 17cqw, 14px); }
+      .empty { margin-top: 12px; padding: 34px 14px; font-size: 13px; }
       .disclaimer { margin-top: 14px; font-size: 11.5px; }
       .basis-note { font-size: 11px; }
       .more-wrap { flex-direction: column; gap: 4px; }
       .more-btn { width: 100%; }
       .detail-link { font-size: 13px; }
+      .cmp-tray { padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); }
+      .cmp-in { flex-direction: column; align-items: stretch; gap: 8px; }
+      .cmp-list { padding-bottom: 0; }
+      .cmp-act { justify-content: flex-end; }
+      .cmp-go { flex: 1 1 auto; }
+      .cmp-clear { flex: 0 0 auto; }
+      body.tray-on { padding-bottom: 132px; }
+      .toast { bottom: 150px; }
 
       .myfund-card { flex-direction: column; align-items: stretch; padding: 22px 18px 20px; gap: 16px; }
       .myfund-card h2 { font-size: 18px; }
@@ -562,7 +722,10 @@
       <div class="wrap">
         <div class="rank-card">
           <div class="rank-head">
-            <h2 id="rankTitle">통합 공시 펀드 수익률 순위 <span class="dot" aria-hidden="true">●</span></h2>
+            <div class="rank-head-main">
+              <h2 id="rankTitle">통합 공시 펀드 수익률 순위 <span class="dot" aria-hidden="true">●</span></h2>
+              <p class="rank-sub">1년보다 5년·10년·15년 — 오래 머문 시간의 차이를 공시 수치로 한눈에 비교합니다.</p>
+            </div>
             <p class="rank-count" id="rankCount">공시 데이터를 불러오는 중입니다…</p>
           </div>
           <div class="rank-controls">
@@ -577,38 +740,30 @@
               <button class="period" type="button" data-p="2" aria-pressed="false">5년</button>
               <button class="period" type="button" data-p="3" aria-pressed="false">7년</button>
               <button class="period" type="button" data-p="4" aria-pressed="false">10년</button>
+              <button class="period" type="button" data-p="5" aria-pressed="false" hidden>15년</button>
+              <button class="period" type="button" data-p="6" aria-pressed="false" hidden>누적</button>
             </div>
           </div>
           <div class="cats" role="group" aria-label="유형 필터" id="cats"></div>
-          <div class="table-wrap">
-            <table class="rank-table">
-              <colgroup>
-                <col class="c-rank" /><col /><col class="c-inst" /><col class="c-type" /><col class="c-ret" /><col class="c-aum" />
-              </colgroup>
-              <thead>
-                <tr>
-                  <th scope="col">순위</th>
-                  <th scope="col">펀드명</th>
-                  <th scope="col">기관</th>
-                  <th scope="col">유형</th>
-                  <th scope="col" class="r" id="retHead">1년 수익률</th>
-                  <th scope="col" class="r">순자산(AUM)</th>
-                </tr>
-              </thead>
-              <tbody id="tbody"></tbody>
-            </table>
-            <div class="rank-cards" id="cards"></div>
-            <div class="empty" id="empty" hidden>
-              <div id="emptyMsg">조건에 맞는 펀드가 없습니다.</div>
-              <button type="button" id="resetBtn">검색·필터 초기화</button>
-            </div>
+          <div class="toggles" role="group" aria-label="빠른 필터">
+            <button class="toggle" type="button" id="longOnly" aria-pressed="false">20년+ 운용만 <span class="tcount" id="longCount"></span></button>
+            <button class="toggle" type="button" id="favOnly" aria-pressed="false" hidden><span class="heart-mini" aria-hidden="true">♥</span> 관심 펀드만 <span class="tcount" id="favCount"></span></button>
           </div>
-          <p class="disclaimer">공시 기준 과거 수익률이며 미래 수익을 보장하지 않습니다. 원금 손실 가능.</p>
-          <p class="basis-note" id="basisNote"></p>
-          <div class="more-wrap">
-            <button class="more-btn" id="moreBtn" type="button" hidden>더 보기</button>
-            <a class="detail-link" id="detailLink" href="https://rank.fundindex.kr">전체 공시 순위 상세 보기 →</a>
-          </div>
+        </div>
+
+        <div class="rank-banner" id="rankBanner"></div>
+
+        <div class="cards-grid" id="cards"></div>
+        <div class="empty" id="empty" hidden>
+          <div id="emptyMsg">조건에 맞는 펀드가 없습니다.</div>
+          <button type="button" id="resetBtn">검색·필터 초기화</button>
+        </div>
+
+        <p class="disclaimer">공시 기준 과거 수익률이며 미래 수익을 보장하지 않습니다. 원금 손실 가능.</p>
+        <p class="basis-note" id="basisNote"></p>
+        <div class="more-wrap">
+          <button class="more-btn" id="moreBtn" type="button" hidden>더 보기</button>
+          <a class="detail-link" id="detailLink" href="https://rank.fundindex.kr">전체 공시 순위 상세 보기 →</a>
         </div>
       </div>
     </section>
@@ -678,6 +833,17 @@
     </div>
   </footer>
 
+  <div class="cmp-tray" id="cmpTray" hidden>
+    <div class="cmp-in">
+      <div class="cmp-list" id="cmpList" aria-label="비교할 상품"></div>
+      <div class="cmp-act">
+        <button class="cmp-clear" id="cmpClear" type="button">비우기</button>
+        <button class="cmp-go" id="cmpGo" type="button" disabled>상품 비교하기</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
   <div class="modal-bg" id="modalBg" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modal">
       <button class="modal-x" id="modalX" type="button" aria-label="닫기">✕</button>
@@ -693,14 +859,28 @@
     var DETAIL_ALL = "https://rank.fundindex.kr";
     var DETAIL_IRP = "https://rank.fundindex.kr/irp/";
     var FORMSUBMIT_URL = "https://formsubmit.co/ajax/e4defbd3f8d3f9bff59bc7a9a31859df";
-    var PAGE_SIZE = 30;
+    var PAGE_SIZE = 20;
     var YEARS = [1, 3, 5, 7, 10];
-    var PERIOD_LABELS = ["1년", "3년", "5년", "7년", "10년"];
+    var PERIOD_LABELS = ["1년", "3년", "5년", "7년", "10년", "15년", "누적"];
     var TAB_LABEL = { all: "전체", va: "보험사 연금", irp: "증권사 퇴직연금" };
+    var FAV_KEY = "fundindex_favs_v1";
+    var MAX_CMP = 3;
+    var HEART_SVG = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
 
     var DATA = null;
     var FUNDS = [];
-    var state = { tab: "all", period: 0, cat: "", q: "", limit: PAGE_SIZE };
+    var byKey = {};
+    var favs = {};
+    var cmp = [];
+    var toastTimer = null;
+    var state = { tab: "all", period: 0, cat: "", q: "", qRaw: "", limit: PAGE_SIZE, longOnly: false, favOnly: false };
+
+    try {
+      var savedFavs = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+      if (Object.prototype.toString.call(savedFavs) === "[object Array]") {
+        savedFavs.forEach(function (k) { if (typeof k === "string") favs[k] = 1; });
+      }
+    } catch (e) { favs = {}; }
 
     var $ = function (id) { return document.getElementById(id); };
     function esc(s) {
@@ -710,15 +890,24 @@
     }
     function norm(s) { return String(s || "").toLowerCase().replace(/\s+/g, ""); }
     function fmtPct(v) {
-      if (v == null || !isFinite(v)) return "–";
+      if (v == null || !isFinite(v)) return "-";
+      if (Math.abs(v) < 0.005) return "0.00%";
       var s = (v > 0 ? "+" : "") + (Math.abs(v) >= 1000 ? v.toFixed(0) : v.toFixed(2));
       return s + "%";
     }
     function fmtAum(v) {
-      if (v == null || !isFinite(v)) return "–";
-      if (v >= 10000) return (v / 10000).toFixed(2) + "조 원";
-      if (v >= 100) return Math.round(v).toLocaleString("ko-KR") + "억 원";
-      return v.toFixed(2).replace(/\.?0+$/, "") + "억 원";
+      if (v == null || !isFinite(v)) return "-";
+      if (v >= 10000) return (v / 10000).toFixed(2) + "조원";
+      return v.toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "억원";
+    }
+    function fmtFee(v) {
+      if (v == null || !isFinite(v)) return "-";
+      var r = Math.round((v + 1e-9) * 100) / 100;
+      return r.toFixed(2) + "%";
+    }
+    function fmtNav(v) {
+      if (v == null || !isFinite(v)) return "-";
+      return v.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "원";
     }
     // 보험사 공시는 기간 누적 수익률 → 전체 비교를 위해 연평균으로 환산 (1년은 동일)
     function annualize(r, years) {
@@ -731,12 +920,21 @@
 
     function prepare(data) {
       DATA = data;
+      byKey = {};
       FUNDS = data.funds.map(function (f, i) {
-        var ann = f.r.map(function (v, p) { return annualize(v, YEARS[p]); });
-        return {
-          id: i, s: f.s, n: f.n, o: f.o, t: f.t, a: f.a, r: f.r, ann: ann,
-          qn: norm(f.n), qo: norm(f.o), qm: norm(f.m || f.o)
+        var key = f.s + "|" + (f.c || f.n) + "|" + f.o;
+        var r = f.r || [];
+        var ann = YEARS.map(function (y, p) { return annualize(r[p], y); });
+        var item = {
+          id: i, key: key, s: f.s, n: f.n, o: f.o, os: f.os || f.o, t: f.t, g: f.g || "",
+          k: f.k || [], m: f.m || f.o, d: f.d || "", c: f.c || "",
+          fee: (typeof f.fee === "number" ? f.fee : null),
+          nav: (typeof f.p === "number" ? f.p : null),
+          a: f.a, r: r, ann: ann,
+          qn: norm(f.n), qo: norm(f.o), qm: norm(f.m || f.o), qs: norm(f.os || "")
         };
+        byKey[key] = item;
+        return item;
       });
       bindStaticTexts();
     }
@@ -763,11 +961,38 @@
       });
     }
 
+    function rv(f, p) {
+      var v = f.r && f.r[p];
+      return (typeof v === "number" && isFinite(v)) ? v : null;
+    }
+    function availPeriod(p) { return state.tab === "va" ? true : p <= 4; }
     // value shown/ranked for a fund at a period, depending on active tab
     function valOf(f, p) {
-      if (state.tab === "va") return f.r[p];
-      if (state.tab === "irp") return f.r[p];
-      return f.s === "va" ? f.ann[p] : f.r[p];
+      if (state.tab === "va" || state.tab === "irp") return rv(f, p);
+      return f.s === "va" ? (p === 0 ? rv(f, 0) : f.ann[p]) : rv(f, p);
+    }
+    // 5-box strip per card: 보험사 연금 1·5·10·15·누적 / 그 외 1·3·5·7·10
+    function boxIdxFor(p) {
+      if (state.tab !== "va") return [0, 1, 2, 3, 4];
+      if (p === 1) return [0, 1, 2, 4, 6];
+      if (p === 3) return [0, 2, 3, 4, 6];
+      return [0, 2, 4, 5, 6];
+    }
+    function boxVal(f, idx) {
+      if (state.tab === "va" || state.tab === "irp") return rv(f, idx);
+      if (f.s === "va") return idx === 0 ? rv(f, 0) : f.ann[idx];
+      return rv(f, idx);
+    }
+    function cardCaption() {
+      if (state.tab === "va") return "공시 기간 누적 수익률";
+      if (state.tab === "irp") return "공시 연평균 수익률";
+      return null; // 전체 탭은 펀드별로 다름 (cardCaptionFor)
+    }
+    function cardCaptionFor(f) {
+      if (state.tab === "va") return "공시 기간 누적 수익률";
+      if (state.tab === "irp") return "공시 연평균 수익률";
+      if (f.s === "va") return state.period === 0 ? "공시 기간 누적 수익률" : "누적 → 연평균 환산";
+      return "공시 연평균 수익률";
     }
 
     function inTab(f) { return state.tab === "all" || f.s === state.tab; }
@@ -775,39 +1000,103 @@
     function inQuery(f) {
       if (!state.q) return true;
       var q = state.q;
-      return f.qn.indexOf(q) !== -1 || f.qo.indexOf(q) !== -1 || f.qm.indexOf(q) !== -1;
+      return f.qn.indexOf(q) !== -1 || f.qo.indexOf(q) !== -1 || f.qm.indexOf(q) !== -1 || f.qs.indexOf(q) !== -1;
     }
+    function inLong(f) { return !state.longOnly || !!(f.d && f.d <= DATA.longTerm.cutoff); }
+    function inFav(f) { return !state.favOnly || !!favs[f.key]; }
 
     function currentList() {
       var p = state.period;
       var base = FUNDS.filter(inTab);
-      var all = base.filter(function (f) { return inCat(f) && inQuery(f); });
-      var withRet = all.filter(function (f) { return f.r[p] != null && valOf(f, p) != null; });
-      withRet.sort(function (a, b) { return valOf(b, p) - valOf(a, p); });
-      return { count: withRet.length, totalForTab: base.filter(function (f) { return f.r[p] != null; }).length, totalQueried: all.length, list: withRet };
-    }
-
-    function retHeadText() {
-      var pl = PERIOD_LABELS[state.period];
-      if (state.period === 0) return "1년 수익률";
-      if (state.tab === "va") return pl + " 수익률 (누적)";
-      return pl + " 수익률 (연평균)";
+      var filtered = base.filter(function (f) { return inCat(f) && inQuery(f) && inLong(f) && inFav(f); });
+      var withRet = filtered.filter(function (f) { return valOf(f, p) != null; });
+      withRet.sort(function (a, b) {
+        var d = valOf(b, p) - valOf(a, p);
+        if (d !== 0) return d;
+        return (b.a || 0) - (a.a || 0);
+      });
+      return { count: withRet.length, list: withRet };
     }
 
     function basisNoteText(missing) {
       var va = DATA.va, irp = DATA.irp;
       var missTail = " 해당 기간 공시 이력이 없는 펀드 " + missing.toLocaleString("ko-KR") + "개는 순위에서 제외했습니다.";
       if (state.tab === "va") {
-        return "보험사 연금 수익률은 생명보험협회 공시실(" + va.asOf + ") 공시 기간 누적 수익률입니다." + missTail;
+        return "보험사 연금 수익률은 생명보험협회 공시실(" + va.asOf + ") 공시 기간 누적 수익률(1·3·5·7·10·15년·누적)입니다." + missTail;
       }
       if (state.tab === "irp") {
-        return "증권사 퇴직연금 수익률은 금융감독원 통합연금포털(2026년 12월 공시)의 공시 연평균 수익률입니다. 기관은 운용사 기준입니다." + missTail;
+        return "증권사 퇴직연금 수익률은 금융감독원 통합연금포털(2026년 12월 공시)의 공시 연평균 수익률(1·3·5·7·10년)입니다. 기관은 운용사 기준입니다." + missTail;
       }
       var base = "생명보험협회 공시실(" + va.asOf + ") · 금융감독원 통합연금포털(2026년 12월 공시) 기준.";
       if (state.period === 0) {
         return base + " 1년 수익률은 두 공시의 기준이 같습니다." + missTail;
       }
       return base + " 두 공시의 수익률 기준이 달라(보험사: 기간 누적 / 증권사: 연평균) 전체 탭에서는 보험사 연금 수익률을 연평균으로 환산해 비교합니다. 증권사 퇴직연금의 기관은 운용사 기준입니다." + missTail;
+    }
+
+    function bannerHtml() {
+      var lt = DATA.longTerm;
+      var cut = lt.cutoff;
+      if (state.tab === "va") {
+        return "<strong>20년 수익률 안내:</strong> 생명보험협회 공시실에는 20년 고정 기간 열이 없고 1·3·5·7·10·15년·누적(설정 이후)까지 제공됩니다. 20년 이상 운용된 펀드(설정일 " + cut + " 이전, " + lt.va.toLocaleString("ko-KR") + "개)는 상단의 <strong>20년+ 운용만</strong> 버튼으로 모아 보실 수 있습니다.";
+      }
+      if (state.tab === "irp") {
+        return "<strong>장기 운용 안내:</strong> 금융감독원 통합연금포털 공시는 1·3·5·7·10년 연평균 수익률만 제공합니다. 20년 이상 운용된 펀드(설정일 " + cut + " 이전, " + lt.irp.toLocaleString("ko-KR") + "개)는 상단의 <strong>20년+ 운용만</strong> 버튼으로 모아 보실 수 있습니다.";
+      }
+      return "<strong>수익률 기준 안내:</strong> 보험사 연금은 생명보험협회 공시실의 기간 누적 수익률, 증권사 퇴직연금은 금융감독원 통합연금포털의 연평균 수익률입니다. 전체 탭에서는 보험사 연금의 3년 이상 수익률을 연평균으로 환산해 나란히 비교합니다. 20년 이상 운용된 펀드(설정일 " + cut + " 이전, " + lt.all.toLocaleString("ko-KR") + "개)는 상단의 <strong>20년+ 운용만</strong> 버튼으로 모아 보실 수 있습니다.";
+    }
+
+    function updateToggles() {
+      $("longCount").textContent = "(" + (DATA.longTerm[state.tab] || 0).toLocaleString("ko-KR") + ")";
+      $("longOnly").setAttribute("aria-pressed", state.longOnly ? "true" : "false");
+      var favTotal = Object.keys(favs).length;
+      var fo = $("favOnly");
+      fo.hidden = favTotal === 0 && !state.favOnly;
+      $("favCount").textContent = "(" + favTotal.toLocaleString("ko-KR") + ")";
+      fo.setAttribute("aria-pressed", state.favOnly ? "true" : "false");
+    }
+
+    function renderCard(f, rank, p) {
+      var html = '<article class="fcard" data-key="' + esc(f.key) + '">';
+      html += '<div class="fc-top">';
+      html += '<span class="fc-rank">' + rank + "</span>";
+      var isFav = !!favs[f.key];
+      html += '<button class="fc-heart' + (isFav ? " on" : "") + '" type="button" data-act="fav" aria-pressed="' + (isFav ? "true" : "false") + '" aria-label="' + (isFav ? "관심 펀드에서 빼기" : "관심 펀드로 저장") + '" title="관심 펀드 저장">' + HEART_SVG + "</button>";
+      var isCmp = cmp.indexOf(f.key) >= 0;
+      html += '<button class="fc-cmp' + (isCmp ? " on" : "") + '" type="button" data-act="cmp" aria-pressed="' + (isCmp ? "true" : "false") + '">' + (isCmp ? "✓ 상품비교" : "+ 상품비교") + "</button>";
+      html += "</div>";
+
+      html += '<div class="fc-tags">';
+      html += '<span class="tag tag-inst" title="' + esc(f.o) + '">' + esc(f.os) + "</span>";
+      if (f.t) html += '<span class="tag tag-type">' + esc(f.t) + "</span>";
+      if (f.g) html += '<span class="tag tag-soft">' + esc(f.g) + "</span>";
+      (f.k || []).forEach(function (t) { if (t) html += '<span class="tag tag-soft">' + esc(t) + "</span>"; });
+      html += "</div>";
+
+      html += '<h3 class="fc-name" title="' + esc(f.n) + '">' + esc(f.n) + "</h3>";
+
+      var meta = [];
+      if (f.d) meta.push("설정일 " + f.d);
+      if (f.c) meta.push("코드 " + f.c);
+      if (f.m || f.o) meta.push(f.m || f.o);
+      html += '<p class="fc-meta">' + esc(meta.join(" · ")) + "</p>";
+
+      html += '<div class="fc-metrics"><div class="fc-aum"><span class="fc-lbl">AUM</span><strong>' + fmtAum(f.a) + '</strong></div>';
+      html += '<div class="fc-right"><div class="fc-fee">보수합계<strong>' + fmtFee(f.fee) + "</strong></div>";
+      if (f.nav != null) html += '<div class="fc-nav">기준가 ' + fmtNav(f.nav) + "</div>";
+      html += "</div></div>";
+
+      html += '<div class="fc-cap">' + esc(cardCaptionFor(f)) + "</div>";
+      html += '<div class="fc-grid">';
+      var idxs = boxIdxFor(p);
+      for (var j = 0; j < idxs.length; j++) {
+        var bi = idxs[j];
+        var v = boxVal(f, bi);
+        var cls = v == null ? " none" : (v < 0 ? " down" : "");
+        html += '<div class="rbox' + (bi === p ? " on" : "") + '"><span class="rbox-l">' + PERIOD_LABELS[bi] + '</span><span class="rbox-v' + cls + '">' + fmtPct(v) + "</span></div>";
+      }
+      html += "</div></article>";
+      return html;
     }
 
     function render() {
@@ -817,88 +1106,193 @@
       var list = res.list;
       var shown = list.slice(0, state.limit);
 
-      // tabs
       Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
         var on = b.dataset.tab === state.tab;
         b.classList.toggle("active", on);
         b.setAttribute("aria-selected", on ? "true" : "false");
       });
-      // period pills
-      Array.prototype.forEach.call(document.querySelectorAll(".period"), function (b) {
-        var on = Number(b.dataset.p) === p;
+      Array.prototype.forEach.call(document.querySelectorAll(".period[data-p]"), function (b) {
+        var idx = Number(b.dataset.p);
+        var avail = availPeriod(idx);
+        b.hidden = !avail;
+        var on = avail && idx === p;
         b.classList.toggle("active", on);
         b.setAttribute("aria-pressed", on ? "true" : "false");
       });
-      // category chips
       Array.prototype.forEach.call(document.querySelectorAll("#cats .chip"), function (b) {
         var on = (b.dataset.cat || "") === state.cat;
         b.classList.toggle("active", on);
         b.setAttribute("aria-pressed", on ? "true" : "false");
       });
 
-      $("retHead").textContent = retHeadText();
-      $("detailLink").href = state.tab === "irp" ? DETAIL_IRP : DETAIL_ALL;
+      $("rankBanner").innerHTML = bannerHtml();
+      updateToggles();
 
-      // count line
       var countTxt = PERIOD_LABELS[p] + " 수익률 기준 · " + TAB_LABEL[state.tab] + " " + res.count.toLocaleString("ko-KR") + "개";
       if (res.count > shown.length) countTxt += " 중 상위 " + shown.length + "개";
-      if (state.q) countTxt = "‘" + state.q.trim() + "’ 검색 · " + countTxt;
+      if (state.longOnly) countTxt += " · 20년+ 운용";
+      if (state.favOnly) countTxt += " · 관심 펀드";
+      if (state.qRaw) countTxt = "‘" + state.qRaw + "’ 검색 · " + countTxt;
       $("rankCount").textContent = countTxt;
 
-      var missing = FUNDS.filter(inTab).filter(function (f) { return inCat(f) && inQuery(f) && (f.r[p] == null || valOf(f, p) == null); }).length;
+      var missing = FUNDS.filter(inTab).filter(function (f) {
+        return inCat(f) && inQuery(f) && inLong(f) && inFav(f) && valOf(f, p) == null;
+      }).length;
       $("basisNote").textContent = basisNoteText(missing);
+      $("detailLink").href = state.tab === "irp" ? DETAIL_IRP : DETAIL_ALL;
 
-      // rows
-      var tbody = $("tbody");
       var cards = $("cards");
       var empty = $("empty");
       if (!shown.length) {
-        tbody.innerHTML = "";
         cards.innerHTML = "";
         empty.hidden = false;
-        $("emptyMsg").textContent = state.q ? "‘" + state.q.trim() + "’에 해당하는 공시 펀드가 없습니다." : "조건에 맞는 공시 펀드가 없습니다.";
+        $("emptyMsg").textContent = state.qRaw ? "‘" + state.qRaw + "’에 해당하는 공시 펀드가 없습니다." : "조건에 맞는 공시 펀드가 없습니다.";
         $("moreBtn").hidden = true;
         return;
       }
       empty.hidden = true;
-
-      var tabH = "", cardH = "";
-      for (var i = 0; i < shown.length; i++) {
-        var f = shown[i];
-        var rank = i + 1;
-        var v = valOf(f, p);
-        var neg = v < 0;
-        var top = rank <= 3;
-        var tip = f.n + " · " + f.o;
-        if (state.tab === "all" && f.s === "va" && p > 0) {
-          tip += " · 공시 누적 " + fmtPct(f.r[p]) + " → 연평균 환산 " + fmtPct(v);
-        }
-        var pill = top && !neg;
-        tabH += '<tr>' +
-          '<td class="rk' + (top ? " top" : "") + '">' + rank + "</td>" +
-          '<td><span class="fn" title="' + esc(f.n) + '">' + esc(f.n) + "</span></td>" +
-          '<td><span class="fi" title="' + esc(f.o) + '">' + esc(f.o) + "</span></td>" +
-          '<td><span class="ft">' + esc(f.t) + "</span></td>" +
-          '<td class="fr' + (neg ? " neg" : "") + '" title="' + esc(tip) + '"><span' + (pill ? ' class="pill"' : "") + ">" + fmtPct(v) + "</span></td>" +
-          '<td class="fa">' + fmtAum(f.a) + "</td>" +
-          "</tr>";
-        cardH += '<div class="rcard">' +
-          '<span class="rk' + (top ? " top" : "") + '">' + rank + "</span>" +
-          '<div class="rmain"><div class="rname">' + esc(f.n) + '</div><div class="rsub">' + esc(f.o) + " · " + esc(f.t) + "</div></div>" +
-          '<span class="rret' + (neg ? " neg" : "") + '">' + fmtPct(v) + "</span>" +
-          "</div>";
-      }
-      tbody.innerHTML = tabH;
-      cards.innerHTML = cardH;
+      var h = "";
+      for (var i = 0; i < shown.length; i++) h += renderCard(shown[i], i + 1, p);
+      cards.innerHTML = h;
       $("moreBtn").hidden = list.length <= shown.length;
       $("moreBtn").textContent = "더 보기 (" + Math.max(0, list.length - shown.length).toLocaleString("ko-KR") + "개 남음)";
     }
 
     function resetAll() {
-      state.tab = "all"; state.period = 0; state.cat = ""; state.q = ""; state.limit = PAGE_SIZE;
+      state.tab = "all"; state.period = 0; state.cat = ""; state.q = ""; state.qRaw = ""; state.limit = PAGE_SIZE;
+      state.longOnly = false; state.favOnly = false;
       $("q").value = "";
       $("qClear").hidden = true;
       render();
+    }
+
+    /* ---------- Favorites (localStorage) ---------- */
+    function saveFavs() {
+      try { localStorage.setItem(FAV_KEY, JSON.stringify(Object.keys(favs))); } catch (e) { /* private mode */ }
+    }
+    function toggleFav(key) {
+      var on = !favs[key];
+      if (on) favs[key] = 1; else delete favs[key];
+      saveFavs();
+      if (state.favOnly && !on) { render(); return; }
+      Array.prototype.forEach.call(document.querySelectorAll(".fc-heart"), function (b) {
+        var card = b.closest(".fcard");
+        if (!card || card.dataset.key !== key) return;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.setAttribute("aria-label", on ? "관심 펀드에서 빼기" : "관심 펀드로 저장");
+      });
+      updateToggles();
+    }
+
+    /* ---------- Compare (up to 3) ---------- */
+    function cmpFunds() { return cmp.map(function (k) { return byKey[k]; }).filter(Boolean); }
+    function syncCmpButtons() {
+      Array.prototype.forEach.call(document.querySelectorAll(".fc-cmp"), function (b) {
+        var card = b.closest(".fcard");
+        if (!card) return;
+        var on = cmp.indexOf(card.dataset.key) >= 0;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.textContent = on ? "✓ 상품비교" : "+ 상품비교";
+      });
+    }
+    function showToast(msg) {
+      var t = $("toast");
+      t.textContent = msg;
+      t.hidden = false;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.hidden = true; }, 2400);
+    }
+    function toggleCmp(key) {
+      var i = cmp.indexOf(key);
+      if (i >= 0) cmp.splice(i, 1);
+      else {
+        if (cmp.length >= MAX_CMP) { showToast("한 번에 최대 " + MAX_CMP + "개까지 비교할 수 있습니다."); return; }
+        cmp.push(key);
+      }
+      syncCmpButtons();
+      updateTray();
+    }
+    function updateTray() {
+      var items = cmpFunds();
+      var tray = $("cmpTray");
+      if (!items.length) {
+        tray.hidden = true;
+        document.body.classList.remove("tray-on");
+      } else {
+        tray.hidden = false;
+        document.body.classList.add("tray-on");
+      }
+      var h = "";
+      items.forEach(function (f) {
+        h += '<span class="cmp-chip"><span>' + esc(f.n) + '</span><button type="button" data-cmp-rm="' + esc(f.key) + '" aria-label="비교에서 빼기">✕</button></span>';
+      });
+      $("cmpList").innerHTML = h;
+      var go = $("cmpGo");
+      if (items.length >= 2) { go.disabled = false; go.textContent = "상품 비교하기 (" + items.length + ")"; }
+      else { go.disabled = true; go.textContent = items.length === 1 ? "1개 더 선택하면 비교" : "상품 비교하기"; }
+    }
+    function removeCmp(key) {
+      var i = cmp.indexOf(key);
+      if (i >= 0) cmp.splice(i, 1);
+      syncCmpButtons();
+      updateTray();
+      if (!$("modalBg").hidden) {
+        if (cmpFunds().length >= 2) $("modalBody").innerHTML = compareHtml();
+        else { closeModal(); showToast("비교하려면 2개 이상 선택해 주세요."); }
+      }
+    }
+
+    function compareHtml() {
+      var items = cmpFunds();
+      var h = '<h2 id="modalTitle">상품 비교</h2>' +
+        '<p class="m-sub">선택한 상품 ' + items.length + "개를 나란히 비교합니다. 보험사 연금은 생명보험협회 공시실의 기간 누적 수익률, 증권사 퇴직연금은 금융감독원 통합연금포털의 연평균 수익률입니다.</p>" +
+        '<div class="cmp-scroll"><table class="cmp-table"><thead><tr><th scope="col">구분</th>';
+      items.forEach(function (f) {
+        var src = f.s === "va" ? "보험사 연금 · 기간 누적" : "증권사 퇴직연금 · 연평균";
+        h += '<th scope="col"><div class="cmp-th-in"><span class="tag tag-inst" title="' + esc(f.o) + '">' + esc(f.os) + "</span>" +
+          '<button class="cmp-rm" type="button" data-cmp-rm="' + esc(f.key) + '" aria-label="비교에서 빼기">✕</button></div>' +
+          '<div class="cmp-th-name">' + esc(f.n) + '</div><span class="cmp-src">' + src + "</span></th>";
+      });
+      h += "</tr></thead><tbody>";
+
+      var rows = [
+        ["유형", function (f) { return f.t ? esc(f.t) : "-"; }],
+        ["설정일", function (f) { return f.d ? esc(f.d) : "-"; }],
+        ["운용사", function (f) { return esc(f.m || f.o); }],
+        ["펀드코드", function (f) { return f.c ? esc(f.c) : "-"; }],
+        ["AUM", function (f) { return fmtAum(f.a); }],
+        ["보수합계", function (f) { return fmtFee(f.fee); }],
+        ["기준가", function (f) { return f.nav != null ? fmtNav(f.nav) : "-"; }]
+      ];
+      rows.forEach(function (r) {
+        h += '<tr><th scope="row">' + r[0] + "</th>";
+        items.forEach(function (f) { h += "<td>" + r[1](f) + "</td>"; });
+        h += "</tr>";
+      });
+
+      var pLabels = ["1년", "3년", "5년", "7년", "10년", "15년", "누적<small>설정 이후</small>"];
+      for (var i = 0; i < pLabels.length; i++) {
+        h += '<tr><th scope="row">' + pLabels[i] + "</th>";
+        items.forEach(function (f) {
+          var v = rv(f, i);
+          var sub = "";
+          if (f.s === "va" && v != null && i >= 1 && i <= 5) {
+            var yrs = YEARS[i] || 15;
+            var a = annualize(v, yrs);
+            if (a != null) sub = '<span class="cmp-ann">연평균 ' + fmtPct(a) + "</span>";
+          }
+          var cls = v == null ? " none" : (v < 0 ? " down" : " up");
+          h += '<td><span class="cmp-v' + cls + '">' + fmtPct(v) + "</span>" + sub + "</td>";
+        });
+        h += "</tr>";
+      }
+      h += "</tbody></table></div>" +
+        '<p class="cmp-note">보험사 연금의 15년·누적 수익률은 증권사 퇴직연금 공시에 없는 항목이라 "-"로 표시됩니다. 회색으로 함께 표기한 연평균은 누적 수익률을 운용 연수로 환산한 참고 수치입니다. 기준가·펀드코드는 보험사 연금 공시에만 제공됩니다.</p>' +
+        '<p class="cmp-note">공시 기준 과거 수익률이며 미래 수익을 보장하지 않습니다. 원금 손실 가능.</p>' +
+        '<div class="m-actions"><button class="btn-primary" type="button" data-close-modal>확인</button></div>';
+      return h;
     }
 
     function bindControls() {
@@ -906,6 +1300,7 @@
         b.addEventListener("click", function () {
           state.tab = b.dataset.tab;
           state.limit = PAGE_SIZE;
+          if (!availPeriod(state.period)) state.period = 0;
           if (state.cat) {
             var has = FUNDS.some(function (f) { return inTab(f) && f.t === state.cat; });
             if (!has) state.cat = "";
@@ -913,12 +1308,20 @@
           render();
         });
       });
-      Array.prototype.forEach.call(document.querySelectorAll(".period"), function (b) {
+      Array.prototype.forEach.call(document.querySelectorAll(".period[data-p]"), function (b) {
         b.addEventListener("click", function () {
-          state.period = Number(b.dataset.p);
+          var idx = Number(b.dataset.p);
+          if (!availPeriod(idx)) return;
+          state.period = idx;
           state.limit = PAGE_SIZE;
           render();
         });
+      });
+      $("longOnly").addEventListener("click", function () {
+        state.longOnly = !state.longOnly; state.limit = PAGE_SIZE; render();
+      });
+      $("favOnly").addEventListener("click", function () {
+        state.favOnly = !state.favOnly; state.limit = PAGE_SIZE; render();
       });
       $("moreBtn").addEventListener("click", function () {
         state.limit += PAGE_SIZE;
@@ -929,6 +1332,7 @@
       var t = null;
       q.addEventListener("input", function () {
         state.q = norm(q.value);
+        state.qRaw = q.value.trim();
         state.limit = PAGE_SIZE;
         $("qClear").hidden = q.value.length === 0;
         if (t) clearTimeout(t);
@@ -938,14 +1342,39 @@
         if (e.key === "Enter") {
           e.preventDefault();
           state.q = norm(q.value);
+          state.qRaw = q.value.trim();
           render();
           document.getElementById("ranking").scrollIntoView({ behavior: "smooth", block: "start" });
         }
       });
       $("qClear").addEventListener("click", function () {
-        q.value = ""; state.q = ""; state.limit = PAGE_SIZE; $("qClear").hidden = true; render(); q.focus();
+        q.value = ""; state.q = ""; state.qRaw = ""; state.limit = PAGE_SIZE; $("qClear").hidden = true; render(); q.focus();
       });
-      $("detailLink").addEventListener("click", function () { /* plain link */ });
+
+      $("cards").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-act]");
+        if (!btn) return;
+        var card = btn.closest(".fcard");
+        if (!card) return;
+        var key = card.dataset.key;
+        var act = btn.getAttribute("data-act");
+        if (act === "fav") toggleFav(key);
+        else if (act === "cmp") toggleCmp(key);
+      });
+      $("cmpList").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-cmp-rm]");
+        if (!b) return;
+        removeCmp(b.getAttribute("data-cmp-rm"));
+      });
+      $("cmpClear").addEventListener("click", function () {
+        cmp = [];
+        syncCmpButtons();
+        updateTray();
+      });
+      $("cmpGo").addEventListener("click", function () {
+        if (cmpFunds().length >= 2) openModal(compareHtml(), { wide: true });
+        else showToast("비교할 상품을 2개 이상 선택해 주세요.");
+      });
     }
 
     /* ---------- Drawer ---------- */
@@ -975,8 +1404,9 @@
     var modalBg = $("modalBg");
     var lastFocus = null;
 
-    function openModal(html) {
+    function openModal(html, opts) {
       lastFocus = document.activeElement;
+      $("modal").classList.toggle("wide", !!(opts && opts.wide));
       $("modalBody").innerHTML = html;
       modalBg.hidden = false;
       document.body.classList.add("modal-open");
@@ -985,6 +1415,7 @@
     }
     function closeModal() {
       modalBg.hidden = true;
+      $("modal").classList.remove("wide");
       document.body.classList.remove("modal-open");
       $("modalBody").innerHTML = "";
       if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -1003,14 +1434,17 @@
     function guideHtml() {
       var va = DATA ? DATA.va : { asOf: "2026-12-30", count: 1079, totalDisclosed: 1815, institutions: 20 };
       var irp = DATA ? DATA.irp : { asOf: "2026-12", count: 2597, totalDisclosed: 4769, institutions: 13 };
+      var lt = DATA && DATA.longTerm ? DATA.longTerm : { cutoff: "2006-12-30", va: 262, irp: 94, all: 356 };
       return '<h2 id="modalTitle">데이터 기준 안내</h2>' +
         '<p class="m-lead">FUND INDEX가 사용하는 공시 데이터의 기준입니다.</p>' +
         '<ul class="m-list">' +
         '<li><strong>수록 기준</strong> — 순자산(AUM) 20억 원 이상으로 공시된 펀드만 표시합니다. 공시 시점 기준입니다.</li>' +
-        '<li><strong>보험사 연금</strong> — 생명보험협회 공시실 변액보험 펀드현황 · ' + esc(va.asOf) + ' 공시. 전체 ' + va.totalDisclosed.toLocaleString("ko-KR") + '개 중 ' + va.count.toLocaleString("ko-KR") + '개(' + va.institutions + '개 생명보험사). 수익률은 공시 기간 누적 수익률(1·3·5·7·10년)입니다.</li>' +
-        '<li><strong>증권사 퇴직연금</strong> — 금융감독원 통합연금포털 퇴직연금 비교공시(권역: 금융투자) · 2026년 12월 공시. 전체 ' + irp.totalDisclosed.toLocaleString("ko-KR") + '개 중 ' + irp.count.toLocaleString("ko-KR") + '개(' + irp.institutions + '개 증권사). 수익률은 공시 연평균 수익률(1·3·5·7·10년)이며, 기관은 운용사 기준입니다.</li>' +
+        '<li><strong>보험사 연금</strong> — 생명보험협회 공시실 변액보험 펀드현황 · ' + esc(va.asOf) + ' 공시. 전체 ' + va.totalDisclosed.toLocaleString("ko-KR") + '개 중 ' + va.count.toLocaleString("ko-KR") + '개(' + va.institutions + '개 생명보험사). 수익률은 공시 기간 누적 수익률(1·3·5·7·10·15년·누적)입니다. 설정일·펀드코드·운용사·보수합계·기준가는 같은 공시에서 가져왔습니다.</li>' +
+        '<li><strong>증권사 퇴직연금</strong> — 금융감독원 통합연금포털 퇴직연금 비교공시(권역: 금융투자) · 2026년 12월 공시. 전체 ' + irp.totalDisclosed.toLocaleString("ko-KR") + '개 중 ' + irp.count.toLocaleString("ko-KR") + '개(' + irp.institutions + '개 증권사). 수익률은 공시 연평균 수익률(1·3·5·7·10년)이며, 기관은 운용사 기준입니다. 공시에 없는 펀드코드·기준가는 표시하지 않습니다.</li>' +
         '<li><strong>전체 탭 비교</strong> — 두 공시의 수익률 기준이 달라, 전체 탭에서는 보험사 연금 수익률을 연평균으로 환산해 나란히 비교합니다. 보험사 연금 탭에서는 공시 원문 수치(기간 누적)를 그대로 보여 드립니다.</li>' +
-        '<li><strong>공통 유의사항</strong> — 달러형 펀드의 기준가격과 AUM은 달러 기준(억 달러)으로 공시됩니다. 신설 등으로 해당 기간 공시 이력이 없는 펀드는 해당 기간 순위에서 제외됩니다. 과거 수익률은 미래 수익률을 보장하지 않으며, 원금 손실이 발생할 수 있습니다.</li>' +
+        '<li><strong>20년+ 운용만</strong> — 두 공시 모두 20년 고정 기간 열이 없어, 설정일이 ' + esc(lt.cutoff) + ' 이전(20년 이상 운용)인 펀드를 모아 보는 필터입니다. 보험사 연금 ' + lt.va.toLocaleString("ko-KR") + '개 · 증권사 퇴직연금 ' + lt.irp.toLocaleString("ko-KR") + '개.</li>' +
+        '<li><strong>관심 펀드·상품 비교</strong> — ♡ 관심 펀드와 비교 선택은 이 브라우저에만 저장되며 서버로 보내지 않습니다. 상품 비교는 최대 3개까지 나란히 볼 수 있습니다.</li>' +
+        '<li><strong>공통 유의사항</strong> — 달러형 펀드의 기준가격과 AUM은 달러 기준(억 달러)으로 공시됩니다. 신설 등으로 해당 기간 공시 이력이 없는 펀드는 해당 기간 순위에서 제외되며, 카드에는 "-"로 표시됩니다. 과거 수익률은 미래 수익률을 보장하지 않으며, 원금 손실이 발생할 수 있습니다.</li>' +
         '</ul>' +
         '<div class="m-links">' +
         '<a href="https://pub.insure.or.kr/compareDis/variableInsrn/fundDay/list.do" target="_blank" rel="noopener">생명보험협회 공시실 원문 바로가기 ↗</a>' +
@@ -1031,6 +1465,8 @@
 
     function bindModalDelegates() {
       $("modalBody").addEventListener("click", function (e) {
+        var rm = e.target.closest("[data-cmp-rm]");
+        if (rm) { removeCmp(rm.getAttribute("data-cmp-rm")); return; }
         var c = e.target.closest("[data-close-modal]");
         if (c) { closeModal(); return; }
         var send = e.target.closest("#reportSend");
@@ -1103,7 +1539,7 @@
       bindTickerFallback();
       fetch(DATA_URL, { cache: "no-cache" })
         .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
-        .then(function (data) { prepare(data); render(); })
+        .then(function (data) { prepare(data); render(); updateTray(); })
         .catch(function () {
           $("rankCount").textContent = "공시 데이터를 불러오지 못했습니다.";
           $("basisNote").textContent = "잠시 후 페이지를 새로고침해 주세요.";
@@ -1118,3 +1554,4 @@
   </script>
 </body>
 </html>
+
