@@ -138,33 +138,50 @@
       text-decoration: none;
     }
 
+    /* C안 hero: full-height column — copy block top-left, open space, CTA anchored bottom (mobile) */
+    .hero > .wrap,
+    .hero-grid,
+    .hero-grid > .hero-copy {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      width: 100%;
+    }
+
     .hero-grid {
-      display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 0;
-      align-items: center;
+      align-items: stretch;
       max-width: 640px;
-      width: 100%;
       margin: 0 auto;
     }
 
-    .hero > .wrap {
-      width: 100%;
-    }
-
     .hero-caption {
-      font-size: clamp(0.88rem, 3.7vw, 0.98rem);
+      font-size: clamp(0.9rem, 3.9vw, 1rem);
       font-weight: 500;
-      line-height: 1.6;
+      line-height: 1.65;
       letter-spacing: -0.01em;
       color: #6b7280;
+      margin-top: 14px;
     }
 
     .hero .hero-cta-row {
-      margin-top: clamp(30px, 6.5svh, 56px);
+      margin-top: 0;
+    }
+
+    .hero-cta-wrap {
+      margin-top: auto;
+      padding-top: 28px;
+      width: 100%;
     }
 
     .hero-case-link {
+      display: inline-block;
+      font-size: 0.88rem;
+      color: #64748b;
+      text-decoration: underline;
+      text-underline-offset: 4px;
       text-decoration-thickness: 1px;
       transition: color 0.15s ease;
     }
@@ -172,53 +189,44 @@
     .hero-case-link:hover { color: #254F99; }
 
     .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.92rem;
-      font-weight: 800;
+      display: block;
+      font-size: clamp(0.9rem, 3.8vw, 0.98rem);
+      font-weight: 600;
       letter-spacing: -0.01em;
-      color: #254F99;
+      color: #6b7280;
       text-shadow: none;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
     }
 
-    .hero-eyebrow::before {
-      content: "";
-      width: 20px;
-      height: 1px;
-      border-radius: 1px;
-      background: linear-gradient(90deg, rgba(37, 79, 153, 0.2), #254F99);
-      box-shadow: none;
-    }
+    .hero-eyebrow::before { content: none; display: none; }
 
     .hero h1 {
-      font-size: clamp(1.72rem, 8.2vw, 2.32rem);
-      line-height: 1.16;
+      font-size: clamp(2rem, 9vw, 2.6rem);
+      line-height: 1.18;
       font-weight: 900;
       letter-spacing: -0.04em;
-      margin-bottom: 16px;
+      margin-bottom: 0;
       color: #111827;
       text-shadow: none;
     }
 
     .hero h1 > .hero-main {
       display: block;
-      white-space: nowrap;
       color: #111827;
     }
 
     .hero h1 > .hero-sub {
       display: block;
-      font-size: 0.74em;
-      line-height: 1.2;
-      letter-spacing: -0.03em;
-      margin-top: 0.05em;
+      font-size: 0.64em;
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 0.62em;
       background: none;
       -webkit-background-clip: border-box;
       background-clip: border-box;
-      color: #111827;
-      -webkit-text-fill-color: #111827;
+      color: #254F99;
+      -webkit-text-fill-color: #254F99;
       text-shadow: none;
       filter: none;
     }
@@ -241,8 +249,30 @@
     .hero h1 .hero-em::after { content: none; display: none; }
 
     @media (min-width: 741px) {
+      /* Desktop: centered editorial column, generous but fixed spacing between copy and CTA */
+      .hero > .wrap,
+      .hero-grid,
+      .hero-grid > .hero-copy {
+        flex: 0 1 auto;
+      }
+      .hero-eyebrow {
+        font-size: 1.02rem;
+        margin-bottom: 14px;
+      }
       .hero h1 {
-        font-size: clamp(2.2rem, 4.85vw, 2.7rem);
+        font-size: clamp(2.2rem, 4.85vw, 2.9rem);
+      }
+      .hero-caption {
+        font-size: 1.02rem;
+        margin-top: 16px;
+      }
+      .hero-cta-wrap {
+        margin-top: clamp(52px, 10svh, 104px);
+        padding-top: 0;
+        text-align: center;
+      }
+      .hero-cta-row {
+        justify-content: center;
       }
     }
 
@@ -1442,8 +1472,52 @@
     .hero.snap-screen {
       min-height: 100vh;
       min-height: 100svh;
-      padding: calc(var(--nav-h) + clamp(10px, 2.2svh, 26px)) 0 clamp(10px, 2.2svh, 26px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: calc(var(--nav-h, 60px) + 52px) 0 max(36px, env(safe-area-inset-bottom) + 28px);
       overflow: clip;
+    }
+
+    /* Hero CTA: solid brand-blue button + centered underline link */
+    .hero-cta-row .btn-glow {
+      background: #254F99;
+      border-color: #254F99;
+      box-shadow: 0 8px 20px rgba(37, 79, 153, 0.18);
+    }
+
+    @media (max-width: 740px) {
+      .hero-cta-row .btn-glow {
+        width: 100%;
+        justify-content: center;
+        border-radius: 12px;
+        padding: 17px 20px;
+        font-weight: 800;
+      }
+      .hero-case-link-wrap {
+        text-align: center;
+        margin-top: 16px;
+      }
+    }
+
+    @media (min-width: 741px) {
+      .hero.snap-screen {
+        justify-content: center;
+        padding: calc(var(--nav-h, 60px) + 64px) 0 64px;
+      }
+      .hero-cta-row .btn-glow {
+        width: auto;
+        min-width: min(100%, 380px);
+        justify-content: center;
+        padding: 17px 28px;
+        font-size: 1.08rem;
+        border-radius: 14px;
+        font-weight: 800;
+      }
+      .hero-case-link-wrap {
+        text-align: center;
+        margin-top: 18px;
+      }
     }
 
     section.snap-screen {
@@ -1902,16 +1976,6 @@
       .cta-foot { font-size: 0.78rem; margin-top: 10px; }
     }
 
-    /* Short mobile screens (e.g. 360x740): keep the minimal hero inside 100svh */
-    @media (max-width: 740px) and (max-height: 780px) {
-      .hero.snap-screen {
-        padding: calc(var(--nav-h) + 2px) 0 4px;
-      }
-      .hero-eyebrow { margin-bottom: 4px; }
-      .hero h1 { margin-bottom: 8px; }
-      .hero .hero-cta-row { margin-top: clamp(22px, 5svh, 40px); }
-    }
-
     /* Mobile scroll-snap fit: compact #klia-proof & #performance so every section fits one screen (100svh - 64px) */
     @media (max-width: 768px) {
       section.snap-screen { padding-top: 12px; padding-bottom: 12px; }
@@ -1950,9 +2014,9 @@
 <body>
   <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
     <div class="site-nav-inner">
-      <a class="site-brand" href="#top" aria-label="미국 S&amp;P 500 연금 홈으로" style="font-size:1.02rem;font-weight:800;letter-spacing:-0.025em;color:#111827;text-decoration:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;">
+      <a class="site-brand" href="#top" aria-label="미국 S&amp;P 500 홈으로" style="font-size:1.02rem;font-weight:800;letter-spacing:-0.025em;color:#111827;text-decoration:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;">
         <span style="width:8px;height:8px;border-radius:50%;background:#254F99;display:inline-block;flex:none;"></span>
-        미국 S&amp;P 500 연금
+        미국 S&amp;P 500
       </a>
 
       <div class="site-nav-links">
@@ -1988,15 +2052,17 @@
         <div class="hero-copy">
           <div class="hero-eyebrow">고생하는 당신에게도,</div>
           <h1>
-            <span class="hero-main">이젠, <span class="hero-em">자신을 지키는 자산을</span></span>
+            <span class="hero-main">이젠, 자신을<br />지키는 자산을</span>
             <span class="hero-sub">미국 S&amp;P 500 비과세 연금</span>
           </h1>
           <p class="hero-caption">공시 데이터를 기반으로 장기 연금 자산을<br />차분하게 점검합니다.</p>
-          <div class="hero-cta-row">
-            <a href="https://va-ranking.vercel.app/" target="_blank" rel="noopener" class="btn-glow" style="white-space:nowrap;font-size:clamp(0.95rem, 4.1vw, 1.08rem);">보험사·증권사 펀드 확인하기 →</a>
-          </div>
-          <div class="hero-case-link-wrap">
-            <a href="#performance" class="hero-case-link" style="display:inline-block;margin-top:14px;font-size:0.86rem;color:#64748b;text-decoration:underline;text-underline-offset:4px;">참고 운용 사례 보기 ↓</a>
+          <div class="hero-cta-wrap">
+            <div class="hero-cta-row">
+              <a href="https://va-ranking.vercel.app/" target="_blank" rel="noopener" class="btn-glow" style="white-space:nowrap;font-size:clamp(0.98rem, 4.3vw, 1.1rem);">보험사·증권사 펀드 확인하기 →</a>
+            </div>
+            <div class="hero-case-link-wrap">
+              <a href="#performance" class="hero-case-link">참고 운용 사례 보기 ↓</a>
+            </div>
           </div>
         </div>
       </div>
