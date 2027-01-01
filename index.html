@@ -780,6 +780,141 @@
       background: linear-gradient(90deg, #254F99, #1c3f7d);
     }
 
+    /* #performance 2nd card: 실제 계좌 3억 → 17.31억 count-up + 1~5년차 SVG bars, carried over from the
+       original hero-gain showcase. The entrance CSS is gated by .is-playing, which the scroll trigger
+       (IntersectionObserver on #performance) toggles each time the section enters view. */
+    .case-gain {
+      container-type: inline-size;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 1.8svh, 16px);
+      padding: clamp(2px, 0.8svh, 8px) 0 0;
+      min-width: 0;
+    }
+
+    .case-gain .hero-gain-flow {
+      display: block;
+      font-size: clamp(1.65rem, 12.6cqw, 3.75rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      white-space: nowrap;
+      text-align: center;
+      color: #d92d3a;
+      text-shadow: none;
+      filter: none;
+    }
+
+    .case-gain .hero-gain-flow .hg-from { color: #111827; font-weight: 900; }
+    .case-gain .hero-gain-flow .hg-arrow { color: #64748b; font-weight: 700; padding: 0 0.06em; }
+    .case-gain .hero-gain-flow .hg-to {
+      color: #d92d3a;
+      -webkit-text-fill-color: #d92d3a;
+      font-weight: 900;
+    }
+
+    .case-gain .hero-gain-bars {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 348px;
+      margin: 0 auto;
+      line-height: 0;
+    }
+
+    .case-gain .hg-bars {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .case-gain .hg-bars text {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      fill: #6b7280;
+    }
+
+    .case-gain .hg-bars .hg-bar-label--peak {
+      fill: #d92d3a;
+      font-weight: 700;
+    }
+
+    /* Pre-trigger resting states: bars down, trend undrawn, peak hidden */
+    .case-gain .hg-bars .hg-bar {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      transform: scaleY(0);
+    }
+
+    .case-gain .hg-bars .hg-trend {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+
+    .case-gain .hg-bars .hg-peak-dot,
+    .case-gain .hg-bars .hg-peak-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+    }
+
+    /* Entrance motion: bars grow upward 1년차→5년차 one after another (1900ms grow, 300→1420ms stagger),
+       trend line draws left→right, synced to the 2000ms ease-out cubic count-up (180ms settle delay) */
+    .case-gain.is-playing .hg-bars .hg-bar {
+      animation: hgBarGrow 1900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .case-gain.is-playing .hg-bars .hg-bar-1 { animation-delay: 300ms; }
+    .case-gain.is-playing .hg-bars .hg-bar-2 { animation-delay: 580ms; }
+    .case-gain.is-playing .hg-bars .hg-bar-3 { animation-delay: 860ms; }
+    .case-gain.is-playing .hg-bars .hg-bar-4 { animation-delay: 1140ms; }
+    .case-gain.is-playing .hg-bars .hg-bar-5 { animation-delay: 1420ms; }
+
+    @keyframes hgBarGrow {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+
+    .case-gain.is-playing .hg-bars .hg-trend {
+      animation: hgTrendDraw 2600ms ease-out 350ms both;
+    }
+
+    @keyframes hgTrendDraw {
+      from { stroke-dashoffset: 1; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Peak dot: pops in as the trend line arrives, then breathes calmly with a soft ring every 3.8s */
+    .case-gain.is-playing .hg-bars .hg-peak-dot {
+      animation:
+        hgPeakPop 360ms cubic-bezier(0.22, 1, 0.36, 1) 2750ms both,
+        hgPeakPulse 3.8s ease-in-out 3200ms infinite;
+    }
+
+    @keyframes hgPeakPop {
+      0% { opacity: 0; transform: scale(0.3); }
+      65% { opacity: 1; transform: scale(1.3); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes hgPeakPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+    }
+
+    .case-gain.is-playing .hg-bars .hg-peak-ring {
+      animation: hgPeakRing 3.8s ease-out 3200ms infinite;
+    }
+
+    @keyframes hgPeakRing {
+      0% { transform: scale(1); opacity: 0.55; }
+      50% { transform: scale(2.4); opacity: 0; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+
     /* 3-Step Visual Process */
     .flow-grid {
       display: grid;
@@ -1894,18 +2029,12 @@
       #klia-proof .card,
       #performance .card { padding: 12px; border-radius: 16px; }
 
-      #klia-proof .kb-bars,
-      #performance .kb-bars { gap: 6px; }
-      #klia-proof .kb-bar-card,
-      #performance .kb-bar-card { padding: 8px 10px; border-radius: 10px; }
-      #klia-proof .kb-bar-top,
-      #performance .kb-bar-top { margin-bottom: 4px; line-height: 1.25; }
-      #klia-proof .kb-bar-date,
-      #performance .kb-bar-date { font-size: 0.78rem; }
-      #klia-proof .kb-bar-val,
-      #performance .kb-bar-val { font-size: 0.95rem; }
-      #klia-proof .track,
-      #performance .track { height: 8px; }
+      #klia-proof .kb-bars { gap: 6px; }
+      #klia-proof .kb-bar-card { padding: 8px 10px; border-radius: 10px; }
+      #klia-proof .kb-bar-top { margin-bottom: 4px; line-height: 1.25; }
+      #klia-proof .kb-bar-date { font-size: 0.78rem; }
+      #klia-proof .kb-bar-val { font-size: 0.95rem; }
+      #klia-proof .track { height: 8px; }
 
       #performance .vs-grid { gap: 8px; }
       #performance .legend-row { margin-bottom: 6px; font-size: 0.76rem; }
@@ -2233,34 +2362,52 @@
             <strong style="font-size:0.96rem; white-space:nowrap;">참고 운용 사례 (실계좌)</strong>
             <span class="mono" style="font-size:0.80rem; color:#254F99; font-weight:700; white-space:nowrap;">과거 실적 · 참고용</span>
           </div>
-          <div class="kb-bars">
-            <div class="kb-bar-card">
-              <div class="kb-bar-top">
-                <span class="kb-bar-date">2021.12 시작 (일시납)</span>
-                <span class="kb-bar-val mono">3억 원</span>
-              </div>
-              <div class="track"><div class="fill" style="width: 17.3%;"></div></div>
-            </div>
-            <div class="kb-bar-card">
-              <div class="kb-bar-top">
-                <span class="kb-bar-date">2023.12</span>
-                <span class="kb-bar-val mono">8억 8,548만 원</span>
-              </div>
-              <div class="track"><div class="fill" style="width: 51%;"></div></div>
-            </div>
-            <div class="kb-bar-card">
-              <div class="kb-bar-top">
-                <span class="kb-bar-date">2026.11</span>
-                <span class="kb-bar-val mono">16억 9,954만 원</span>
-              </div>
-              <div class="track"><div class="fill" style="width: 98%;"></div></div>
-            </div>
-            <div class="kb-bar-card">
-              <div class="kb-bar-top">
-                <span class="kb-bar-date"><span class="js-today">2026.12.14</span> 현재</span>
-                <span class="kb-bar-val mono" style="color:#111827;">17억 3,158만 원</span>
-              </div>
-              <div class="track"><div class="fill peak" style="width: 100%;"></div></div>
+          <div class="case-gain" role="group" aria-label="실제 연금 계좌 3억에서 17.31억">
+            <div class="hero-gain-flow mono"><span class="hg-from">3억</span> <span class="hg-arrow">→</span> <span class="hg-to">17.31억</span></div>
+            <div class="hero-gain-bars">
+              <svg class="hg-bars" viewBox="0 0 300 108" role="img" aria-label="1년차에서 5년차까지 해마다 높아지는 실제 연금 계좌 성과 추이" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <linearGradient id="hgBarSlate" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#a9c0e6"/>
+                    <stop offset="55%" stop-color="#c3d4ee"/>
+                    <stop offset="100%" stop-color="#dbe5f5"/>
+                  </linearGradient>
+                  <linearGradient id="hgBarGold" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#e65866"/>
+                    <stop offset="50%" stop-color="#d92d3a"/>
+                    <stop offset="100%" stop-color="#b3202d"/>
+                  </linearGradient>
+                  <linearGradient id="hgTrendGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#b8c9e6" stop-opacity="0.3"/>
+                    <stop offset="55%" stop-color="#e39aa3" stop-opacity="0.82"/>
+                    <stop offset="100%" stop-color="#d92d3a" stop-opacity="1"/>
+                  </linearGradient>
+                  <linearGradient id="hgBarBase" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#254F99" stop-opacity="0"/>
+                    <stop offset="18%" stop-color="#254F99" stop-opacity="0.12"/>
+                    <stop offset="82%" stop-color="#254F99" stop-opacity="0.12"/>
+                    <stop offset="100%" stop-color="#254F99" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <line x1="8" y1="88" x2="292" y2="88" stroke="url(#hgBarBase)" stroke-width="1"/>
+                <g class="hg-bar-group">
+                  <path class="hg-bar hg-bar-1" d="M 14 88 V 78 Q 14 74 18 74 H 42 Q 46 74 46 78 V 88 Z" fill="url(#hgBarSlate)" opacity="0.5"/>
+                  <path class="hg-bar hg-bar-2" d="M 74 88 V 67 Q 74 63 78 63 H 102 Q 106 63 106 67 V 88 Z" fill="url(#hgBarSlate)" opacity="0.66"/>
+                  <path class="hg-bar hg-bar-3" d="M 134 88 V 53 Q 134 49 138 49 H 162 Q 166 49 166 53 V 88 Z" fill="url(#hgBarSlate)" opacity="0.82"/>
+                  <path class="hg-bar hg-bar-4" d="M 194 88 V 34 Q 194 30 198 30 H 222 Q 226 30 226 34 V 88 Z" fill="url(#hgBarSlate)" opacity="1"/>
+                  <path class="hg-bar hg-bar-5" d="M 254 88 V 12 Q 254 8 258 8 H 282 Q 286 8 286 12 V 88 Z" fill="url(#hgBarGold)"/>
+                </g>
+                <path class="hg-trend" pathLength="1" d="M 30 74 C 50 70.33, 70 67.17, 90 63 C 110 58.83, 130 54.5, 150 49 C 170 43.5, 190 36.83, 210 30 C 230 23.17, 250 15.33, 270 8" fill="none" stroke="url(#hgTrendGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle class="hg-peak-ring" cx="270" cy="8" r="3.4" fill="none" stroke="#d92d3a" stroke-width="1.2"/>
+                <circle class="hg-peak-dot" cx="270" cy="8" r="3.4" fill="#e65866" stroke="#ffffff" stroke-width="1.5" paint-order="stroke"/>
+                <g class="hg-bar-labels">
+                  <text x="30" y="103" text-anchor="middle">1년차</text>
+                  <text x="90" y="103" text-anchor="middle">2년차</text>
+                  <text x="150" y="103" text-anchor="middle">3년차</text>
+                  <text x="210" y="103" text-anchor="middle">4년차</text>
+                  <text x="270" y="103" text-anchor="middle" class="hg-bar-label--peak">5년차</text>
+                </g>
+              </svg>
             </div>
           </div>
           <div style="margin-top:12px; padding:10px 2px 0; border-top:1px solid var(--line); font-size:0.71rem; line-height:1.55; letter-spacing:-0.02em; color:var(--muted); word-break:keep-all;">
@@ -2618,6 +2765,79 @@
       document.querySelectorAll(".js-today").forEach(el => {
         el.textContent = todayStr;
       });
+    })();
+
+    /* ===== #performance 2nd card: 3.00억 → 17.31억 count-up in 2000ms ease-out cubic (180ms settle delay)
+       + 1~5년차 SVG bar/line entrance. Replays every time #performance scrolls into view
+       (IntersectionObserver, threshold 0.25), and always animates even when prefers-reduced-motion is set. ===== */
+    (function caseGainShowcase() {
+      const section = document.getElementById("performance");
+      const card = section && section.querySelector(".case-gain");
+      const toEl = card && card.querySelector(".hero-gain-flow .hg-to");
+      if (!section || !card || !toEl) return;
+      const FINAL_TO = "17.31억";
+      const DELAY = 180;
+      const DURATION = 2000;
+      const FROM_VALUE = 3.00, TO_VALUE = 17.31;
+      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+      const render = (p) => {
+        toEl.textContent = (FROM_VALUE + (TO_VALUE - FROM_VALUE) * p).toFixed(2) + "억";
+      };
+      let runId = 0;
+      let timer = 0;
+      function arm() {
+        runId++;
+        if (timer) { clearTimeout(timer); timer = 0; }
+        card.classList.remove("is-playing");
+        render(0);
+      }
+      function play() {
+        const myId = ++runId;
+        if (timer) { clearTimeout(timer); timer = 0; }
+        // Restart the whole card entrance (bars + line + peak dot) cleanly
+        card.classList.remove("is-playing");
+        void card.offsetWidth; // force reflow so the CSS entrance animations restart cleanly
+        card.classList.add("is-playing");
+        render(0);
+        timer = setTimeout(() => {
+          timer = 0;
+          if (myId !== runId) return;
+          let start = null;
+          const tick = () => {
+            if (myId !== runId) return;
+            // Measure with performance.now(): the first rAF timestamp can be stale when the
+            // main thread stalls on first paint, which would jump the count ahead of its start.
+            const now = performance.now();
+            if (start === null) start = now;
+            const t = Math.max(0, Math.min(1, (now - start) / DURATION));
+            if (t < 1) {
+              render(easeOutCubic(t));
+              requestAnimationFrame(tick);
+            } else {
+              toEl.textContent = FINAL_TO;
+            }
+          };
+          requestAnimationFrame(tick);
+        }, DELAY);
+      }
+      arm();
+      let inView = false;
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !inView) {
+              inView = true;
+              play();
+            } else if (!entry.isIntersecting && inView) {
+              inView = false;
+              arm();
+            }
+          });
+        }, { threshold: 0.25 });
+        io.observe(section);
+      } else {
+        play();
+      }
     })();
 
     (function startLiveSp500() {
