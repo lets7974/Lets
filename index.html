@@ -1258,34 +1258,6 @@
     .cta-big-btn:hover { background: #1d3f7d; }
     .cta-big-btn:focus-visible { outline: 3px solid rgba(37, 79, 153, 0.35); outline-offset: 2px; }
 
-    .cta-sub-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff;
-      color: #254F99;
-      text-decoration: none;
-      border: 1.5px solid #254F99;
-      border-radius: 16px;
-      padding: 14px 20px;
-      min-height: 58px;
-      font-size: clamp(0.94rem, 3.8vw, 1.08rem);
-      font-weight: 900;
-      white-space: nowrap;
-      width: 100%;
-      max-width: 380px;
-      margin: 10px auto 0;
-      transition: background 0.15s ease;
-    }
-    .cta-sub-btn:hover { background: #eef3fb; }
-    .cta-sub-btn:focus-visible { outline: 3px solid rgba(37, 79, 153, 0.35); outline-offset: 2px; }
-
-    .cta-foot {
-      font-size: clamp(0.8rem, 2.9vw, 0.9rem);
-      color: #5b6676;
-      margin-top: clamp(12px, 1.8svh, 16px);
-    }
-
     /* Modal */
     .modal-backdrop {
       position: fixed;
@@ -1887,7 +1859,7 @@
       }
     }
 
-    /* Short phones (e.g. 360x640, 320x568): keep the enlarged final CTA (button pair) + disclaimer inside 100svh */
+    /* Short phones (e.g. 360x640, 320x568): keep the enlarged final CTA (single button) + disclaimer inside 100svh */
     @media (max-width: 740px) and (max-height: 680px) {
       .snap-cta > #consult { padding-top: 10px; padding-bottom: 10px; }
       .cta-banner { padding: clamp(16px, 4svh, 42px) 22px; border-radius: 24px; }
@@ -1895,8 +1867,6 @@
       .cta-banner h2 { font-size: clamp(1.32rem, 6vw, 1.62rem); margin-bottom: 8px; }
       .cta-banner p { font-size: 0.94rem; margin-bottom: 12px; }
       .cta-big-btn { min-height: 50px; font-size: 1.02rem; padding: 11px 18px; }
-      .cta-sub-btn { min-height: 50px; font-size: 1.02rem; padding: 11px 18px; margin-top: 8px; }
-      .cta-foot { font-size: 0.78rem; margin-top: 8px; }
     }
 
     /* Mobile scroll-snap fit: compact #klia-proof & #performance so every section fits one screen (100svh - 64px) */
@@ -2423,9 +2393,7 @@
           <div class="cta-eyebrow">1:1 내 계좌 점검 · 펀드 구성 관리</div>
           <h2>미래의 나를 지키는 자산,<br /><span class="hl">지금 바로 점검</span>받아 보세요</h2>
           <p>기존 연금 <strong>펀드 점검</strong>부터 <strong>새로 준비</strong>하는 방법까지,<br />미국 S&amp;P 500 중심으로 알맞게 안내해 드립니다.</p>
-          <button type="button" id="openLeadModalBtn" class="cta-big-btn" aria-haspopup="dialog">문의하기 →</button>
-          <a href="https://va-ranking.vercel.app/" target="_blank" rel="noopener" class="cta-sub-btn">보험사·증권사 펀드 확인하기 →</a>
-          <div class="cta-foot">카톡/문자로 먼저 안내해 드립니다.</div>
+          <a href="https://va-ranking.vercel.app/" target="_blank" rel="noopener" class="cta-big-btn">보험사·증권사 펀드 확인하기 →</a>
         </div>
       </div>
     </section>
@@ -3249,7 +3217,7 @@
     (function () {
       const modal = document.getElementById("formModal");
       const openBtn = document.getElementById("openLeadModalBtn");
-      if (!modal || !openBtn) return;
+      if (!modal) return;
 
       const FORM_ENDPOINT = "https://formsubmit.co/ajax/e4defbd3f8d3f9bff59bc7a9a31859df";
       const form = document.getElementById("leadForm");
@@ -3305,7 +3273,7 @@
         modal.classList.remove("open");
       }
 
-      openBtn.addEventListener("click", openModal);
+      if (openBtn) openBtn.addEventListener("click", openModal);
       const navOpenBtn = document.getElementById("navLeadModalBtn");
       if (navOpenBtn) navOpenBtn.addEventListener("click", openModal);
       closeBtn.addEventListener("click", closeModal);
