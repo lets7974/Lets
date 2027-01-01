@@ -138,14 +138,14 @@
       text-decoration: none;
     }
 
-    /* C안 hero: full-height column — copy block vertically centered, left-aligned at 640px */
+    /* C안 hero: full-height column — copy block anchored to the top (desktop centers via .hero.snap-screen), left-aligned at 640px */
     .hero > .wrap,
     .hero-grid,
     .hero-grid > .hero-copy {
       flex: 1 1 auto;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
       text-align: left;
       width: 100%;
     }
@@ -1438,7 +1438,7 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      padding: calc(var(--nav-h, 60px) + 52px) 0 max(36px, env(safe-area-inset-bottom) + 28px);
+      padding: calc(var(--nav-h, 60px) + 56px) 0 48px;
       overflow: clip;
     }
 
