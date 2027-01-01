@@ -913,13 +913,22 @@
       if (v == null || !isFinite(v)) return "-";
       return v.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "원";
     }
-    // 보험사 공시는 기간 누적 수익률 → 전체 비교를 위해 연평균으로 환산 (1년은 동일)
+    // 보험사 공시는 기간 누적 수익률 → 상품 비교의 참고 연평균 표기에만 사용 (1년은 동일)
     function annualize(r, years) {
       if (r == null || !isFinite(r)) return null;
       if (years <= 1) return r;
       var base = 1 + r / 100;
       if (base <= 0) return null;
       return (Math.pow(base, 1 / years) - 1) * 100;
+    }
+    // 증권사 공시는 연평균 수익률 → 전체 탭(누적 기준) 비교를 위해 기간 누적으로 환산 (1년은 동일)
+    // cum = ((1 + r/100)^n - 1) * 100
+    function compoundCum(r, years) {
+      if (r == null || !isFinite(r)) return null;
+      if (years <= 1) return r;
+      var base = 1 + r / 100;
+      if (base <= 0) return null;
+      return (Math.pow(base, years) - 1) * 100;
     }
 
     function prepare(data) {
@@ -928,13 +937,12 @@
       FUNDS = data.funds.map(function (f, i) {
         var key = f.s + "|" + (f.c || f.n) + "|" + f.o;
         var r = f.r || [];
-        var ann = YEARS.map(function (y, p) { return annualize(r[p], y); });
         var item = {
           id: i, key: key, s: f.s, n: f.n, o: f.o, os: f.os || f.o, t: f.t, g: f.g || "",
           k: f.k || [], m: f.m || f.o, d: f.d || "", c: f.c || "",
           fee: (typeof f.fee === "number" ? f.fee : null),
           nav: (typeof f.p === "number" ? f.p : null),
-          a: f.a, r: r, ann: ann,
+          a: f.a, r: r,
           qn: norm(f.n), qo: norm(f.o), qm: norm(f.m || f.o), qs: norm(f.os || "")
         };
         byKey[key] = item;
@@ -970,10 +978,18 @@
       return (typeof v === "number" && isFinite(v)) ? v : null;
     }
     function availPeriod(p) { return state.tab === "va" ? true : p <= 4; }
+    // 전체 탭은 누적 수익률 기준: 증권사 퇴직연금 공시 연평균(3년 이상)을 기간 누적으로 환산한 값
+    function allIrpVal(f, p) {
+      var v = rv(f, p);
+      if (v == null) return null;
+      var n = YEARS[p];
+      return (n && n > 1) ? compoundCum(v, n) : v;
+    }
     // value shown/ranked for a fund at a period, depending on active tab
     function valOf(f, p) {
       if (state.tab === "va" || state.tab === "irp") return rv(f, p);
-      return f.s === "va" ? (p === 0 ? rv(f, 0) : f.ann[p]) : rv(f, p);
+      // 전체 탭: 보험사 연금 = 공시 누적 수익률 원문 그대로, 증권사 퇴직연금 = 누적 환산
+      return f.s === "va" ? rv(f, p) : allIrpVal(f, p);
     }
     // 5-box strip per card: 보험사 연금 1·5·10·15·누적 / 그 외 1·3·5·7·10
     function boxIdxFor(p) {
@@ -984,19 +1000,25 @@
     }
     function boxVal(f, idx) {
       if (state.tab === "va" || state.tab === "irp") return rv(f, idx);
-      if (f.s === "va") return idx === 0 ? rv(f, 0) : f.ann[idx];
-      return rv(f, idx);
-    }
-    function cardCaption() {
-      if (state.tab === "va") return "공시 기간 누적 수익률";
-      if (state.tab === "irp") return "공시 연평균 수익률";
-      return null; // 전체 탭은 펀드별로 다름 (cardCaptionFor)
+      // 전체 탭: 보험사 연금 = 공시 누적 원문, 증권사 퇴직연금 = 연평균을 누적으로 환산
+      return f.s === "va" ? rv(f, idx) : allIrpVal(f, idx);
     }
     function cardCaptionFor(f) {
       if (state.tab === "va") return "공시 기간 누적 수익률";
       if (state.tab === "irp") return "공시 연평균 수익률";
-      if (f.s === "va") return state.period === 0 ? "공시 기간 누적 수익률" : "누적 → 연평균 환산";
-      return "공시 연평균 수익률";
+      if (f.s === "va") return "공시 누적 수익률";
+      return state.period === 0 ? "공시 1년 수익률" : "연평균 → 누적 환산";
+    }
+    // 전체 탭에서 증권사 퇴직연금의 공시 연평균을 누적으로 환산해 보여 주는 칸인지
+    function isIrpConverted(f, p) {
+      return state.tab === "all" && f.s === "irp" && p >= 1 && p <= 4;
+    }
+    function convTitle(f, p) {
+      var r = rv(f, p);
+      var n = YEARS[p];
+      var cum = allIrpVal(f, p);
+      if (r == null || cum == null || !n) return "";
+      return "공시 연평균 " + fmtPct(r) + " → " + n + "년 누적 환산 " + fmtPct(cum);
     }
 
     function inTab(f) { return state.tab === "all" || f.s === state.tab; }
@@ -1035,7 +1057,7 @@
       if (state.period === 0) {
         return base + " 1년 수익률은 두 공시의 기준이 같습니다." + missTail;
       }
-      return base + " 두 공시의 수익률 기준이 달라(보험사: 기간 누적 / 증권사: 연평균) 전체 탭에서는 보험사 연금 수익률을 연평균으로 환산해 비교합니다. 증권사 퇴직연금의 기관은 운용사 기준입니다." + missTail;
+      return base + " 전체 탭은 누적 수익률 기준으로 비교합니다. 보험사 연금은 공시 원문의 기간 누적 수익률 그대로, 증권사 퇴직연금은 공시 연평균 수익률을 3년 이상 기간에 대해 ((1 + r/100)^n - 1) × 100으로 누적 환산했습니다. 증권사 퇴직연금의 기관은 운용사 기준입니다." + missTail;
     }
 
     function bannerHtml() {
@@ -1047,7 +1069,7 @@
       if (state.tab === "irp") {
         return "<strong>장기 운용 안내:</strong> 금융감독원 통합연금포털 공시는 1·3·5·7·10년 연평균 수익률만 제공합니다. 20년 이상 운용된 펀드(설정일 " + cut + " 이전, " + lt.irp.toLocaleString("ko-KR") + "개)는 상단의 <strong>20년+ 운용만</strong> 버튼으로 모아 보실 수 있습니다.";
       }
-      return "<strong>수익률 기준 안내:</strong> 보험사 연금은 생명보험협회 공시실의 기간 누적 수익률, 증권사 퇴직연금은 금융감독원 통합연금포털의 연평균 수익률입니다. 전체 탭에서는 보험사 연금의 3년 이상 수익률을 연평균으로 환산해 나란히 비교합니다. 20년 이상 운용된 펀드(설정일 " + cut + " 이전, " + lt.all.toLocaleString("ko-KR") + "개)는 상단의 <strong>20년+ 운용만</strong> 버튼으로 모아 보실 수 있습니다.";
+      return "<strong>수익률 기준 안내:</strong> 전체 탭은 <strong>누적 수익률</strong> 기준으로 두 공시를 나란히 비교합니다. 보험사 연금은 생명보험협회 공시실의 기간 누적 수익률을 그대로 쓰고, 증권사 퇴직연금은 금융감독원 통합연금포털의 공시 연평균 수익률을 3년 이상 기간에 대해 ((1 + r/100)^n - 1) × 100 공식으로 누적 환산해 비교합니다. 20년 이상 운용된 펀드(설정일 " + cut + " 이전, " + lt.all.toLocaleString("ko-KR") + "개)는 상단의 <strong>20년+ 운용만</strong> 버튼으로 모아 보실 수 있습니다.";
     }
 
     function updateToggles() {
@@ -1090,14 +1112,16 @@
       if (f.nav != null) html += '<div class="fc-nav">기준가 ' + fmtNav(f.nav) + "</div>";
       html += "</div></div>";
 
-      html += '<div class="fc-cap">' + esc(cardCaptionFor(f)) + "</div>";
+      var capTitle = isIrpConverted(f, p) ? convTitle(f, p) : "";
+      html += '<div class="fc-cap"' + (capTitle ? ' title="' + esc(capTitle) + '"' : "") + '>' + esc(cardCaptionFor(f)) + "</div>";
       html += '<div class="fc-grid">';
       var idxs = boxIdxFor(p);
       for (var j = 0; j < idxs.length; j++) {
         var bi = idxs[j];
         var v = boxVal(f, bi);
         var cls = v == null ? " none" : (v < 0 ? " down" : "");
-        html += '<div class="rbox' + (bi === p ? " on" : "") + '"><span class="rbox-l">' + PERIOD_LABELS[bi] + '</span><span class="rbox-v' + cls + '">' + fmtPct(v) + "</span></div>";
+        var boxTitle = isIrpConverted(f, bi) ? convTitle(f, bi) : "";
+        html += '<div class="rbox' + (bi === p ? " on" : "") + '"' + (boxTitle ? ' title="' + esc(boxTitle) + '"' : "") + '><span class="rbox-l">' + PERIOD_LABELS[bi] + '</span><span class="rbox-v' + cls + '">' + fmtPct(v) + "</span></div>";
       }
       html += "</div></article>";
       return html;
@@ -1132,7 +1156,7 @@
       $("rankBanner").innerHTML = bannerHtml();
       updateToggles();
 
-      var countTxt = PERIOD_LABELS[p] + " 수익률 기준 · " + TAB_LABEL[state.tab] + " " + res.count.toLocaleString("ko-KR") + "개";
+      var countTxt = PERIOD_LABELS[p] + (state.tab === "all" && p > 0 ? " 누적 수익률 기준 · " : " 수익률 기준 · ") + TAB_LABEL[state.tab] + " " + res.count.toLocaleString("ko-KR") + "개";
       if (res.count > shown.length) countTxt += " 중 상위 " + shown.length + "개";
       if (state.longOnly) countTxt += " · 20년+ 운용";
       if (state.favOnly) countTxt += " · 관심 펀드";
@@ -1448,7 +1472,7 @@
         '<li><strong>수록 기준</strong> — 순자산(AUM) 20억 원 이상으로 공시된 펀드만 표시합니다. 공시 시점 기준입니다.</li>' +
         '<li><strong>보험사 연금</strong> — 생명보험협회 공시실 변액보험 펀드현황 · ' + esc(va.asOf) + ' 공시. 전체 ' + va.totalDisclosed.toLocaleString("ko-KR") + '개 중 ' + va.count.toLocaleString("ko-KR") + '개(' + va.institutions + '개 생명보험사). 수익률은 공시 기간 누적 수익률(1·3·5·7·10·15년·누적)입니다. 설정일·펀드코드·운용사·보수합계·기준가는 같은 공시에서 가져왔습니다.</li>' +
         '<li><strong>증권사 퇴직연금</strong> — 금융감독원 통합연금포털 퇴직연금 비교공시(권역: 금융투자) · 2026년 12월 공시. 전체 ' + irp.totalDisclosed.toLocaleString("ko-KR") + '개 중 ' + irp.count.toLocaleString("ko-KR") + '개(' + irp.institutions + '개 증권사). 수익률은 공시 연평균 수익률(1·3·5·7·10년)이며, 기관은 운용사 기준입니다. 공시에 없는 펀드코드·기준가는 표시하지 않습니다.</li>' +
-        '<li><strong>전체 탭 비교</strong> — 두 공시의 수익률 기준이 달라, 전체 탭에서는 보험사 연금 수익률을 연평균으로 환산해 나란히 비교합니다. 보험사 연금 탭에서는 공시 원문 수치(기간 누적)를 그대로 보여 드립니다.</li>' +
+        '<li><strong>전체 탭 비교</strong> — 전체 탭은 <strong>누적 수익률</strong> 기준으로 두 공시를 나란히 비교합니다. 보험사 연금은 생명보험협회 공시실의 기간 누적 수익률을 공시 원문 그대로 쓰고, 증권사 퇴직연금은 금융감독원 통합연금포털의 공시 연평균 수익률(r)을 기간(n년)별로 <strong>((1 + r/100)^n - 1) × 100</strong>으로 누적 환산합니다(1년은 공시 값 그대로). 보험사 연금 탭은 공시 원문의 기간 누적 수익률, 증권사 퇴직연금 탭은 공시 원문의 연평균 수익률을 그대로 보여 드립니다.</li>' +
         '<li><strong>20년+ 운용만</strong> — 두 공시 모두 20년 고정 기간 열이 없어, 설정일이 ' + esc(lt.cutoff) + ' 이전(20년 이상 운용)인 펀드를 모아 보는 필터입니다. 보험사 연금 ' + lt.va.toLocaleString("ko-KR") + '개 · 증권사 퇴직연금 ' + lt.irp.toLocaleString("ko-KR") + '개.</li>' +
         '<li><strong>관심 펀드·상품 비교</strong> — ♡ 관심 펀드와 비교 선택은 이 브라우저에만 저장되며 서버로 보내지 않습니다. 상품 비교는 최대 3개까지 나란히 볼 수 있습니다.</li>' +
         '<li><strong>공통 유의사항</strong> — 달러형 펀드의 기준가격과 AUM은 달러 기준(억 달러)으로 공시됩니다. 신설 등으로 해당 기간 공시 이력이 없는 펀드는 해당 기간 순위에서 제외되며, 카드에는 "-"로 표시됩니다. 과거 수익률은 미래 수익률을 보장하지 않으며, 원금 손실이 발생할 수 있습니다.</li>' +
