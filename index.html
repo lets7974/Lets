@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>미래의 나를 지키는 자산 · 미국 S&amp;P 500 비과세 연금 플랜</title>
-  <meta name="description" content="물가·노후·세금으로부터 미래의 나를 지키는 자산. 미국 S&amp;P 500 장기 복리와 비과세 연금 계좌 운용 실데이터, 3억 원에서 17.31억 원으로 키운 실제 계좌 성과를 확인하세요." />
+  <meta name="description" content="물가·노후·세금으로부터 미래의 나를 지키는 자산. 공시 데이터 기반 미국 S&amp;P 500 장기 복리와 비과세 연금 전략을 차분하게 확인해 보세요." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lets-navy.vercel.app/" />
   <meta property="og:title" content="미래의 나를 지키는 자산 · 미국 S&amp;P 500 비과세 연금 플랜" />
-  <meta property="og:description" content="물가·노후·세금으로부터 미래의 나를 지키는 자산. 실제 연금 계좌 5년 운용 기록과 미국 S&amp;P 500 장기 복리 전략을 확인해 보세요." />
+  <meta property="og:description" content="물가·노후·세금으로부터 미래의 나를 지키는 자산. 공시 데이터 기반 미국 S&amp;P 500 장기 복리와 비과세 연금 전략을 차분하게 확인해 보세요." />
   <meta property="og:image" content="https://lets-navy.vercel.app/og-lets-navy-v2.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="미래의 나를 지키는 자산 · 미국 S&amp;P 500 비과세 연금 플랜" />
-  <meta name="twitter:description" content="물가·노후·세금으로부터 미래의 나를 지키는 자산. 실제 연금 계좌 5년 운용 기록과 미국 S&amp;P 500 장기 복리 전략을 확인해 보세요." />
+  <meta name="twitter:description" content="물가·노후·세금으로부터 미래의 나를 지키는 자산. 공시 데이터 기반 미국 S&amp;P 500 장기 복리와 비과세 연금 전략을 차분하게 확인해 보세요." />
   <meta name="twitter:image" content="https://lets-navy.vercel.app/og-lets-navy-v2.png" />
   <style>
     @font-face{font-family:Pretendard;font-style:normal;font-weight:400;font-display:block;src:url(assets/fonts/Pretendard-Regular.woff2) format('woff2')}
@@ -140,10 +140,32 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 24px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
       align-items: center;
+      max-width: 640px;
+      width: 100%;
+      margin: 0 auto;
     }
+
+    .hero-caption {
+      font-size: clamp(0.88rem, 3.7vw, 0.98rem);
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+      color: #6b7280;
+    }
+
+    .hero .hero-cta-row {
+      margin-top: clamp(30px, 6.5svh, 56px);
+    }
+
+    .hero-case-link {
+      text-decoration-thickness: 1px;
+      transition: color 0.15s ease;
+    }
+
+    .hero-case-link:hover { color: #254F99; }
 
     .hero-eyebrow {
       display: inline-flex;
@@ -218,239 +240,6 @@
       .hero h1 {
         font-size: clamp(2.2rem, 4.85vw, 2.7rem);
       }
-    }
-
-    /* Hero: 실제 연금 운용 성과 — 단독 쇼케이스 카드 (calm luxury, matte navy + champagne/emerald hairline) */
-    .hero-gain {
-      position: relative;
-      margin-bottom: 18px;
-      padding: clamp(22px, 3.8svh, 32px) 20px;
-      gap: clamp(13px, 2.2svh, 20px);
-      border: 1.5px solid transparent;
-      border-radius: 20px;
-      background:
-        linear-gradient(155deg, #ffffff 0%, #fbfcfe 56%, #f8fafd 100%) padding-box,
-        linear-gradient(118deg, rgba(37, 79, 153, 0.30) 0%, rgba(203, 216, 238, 0.85) 100%) border-box;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 12px 28px rgba(15, 30, 60, 0.08);
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      overflow: hidden;
-      text-shadow: none;
-      filter: none;
-      container-type: inline-size;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .hero-gain-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .hero-gain-label {
-      font-size: clamp(1.06rem, 4.7vw, 1.24rem);
-      font-weight: 900;
-      letter-spacing: -0.025em;
-      line-height: 1.25;
-      color: #111827;
-      white-space: nowrap;
-    }
-
-    .hero-gain-pill {
-      flex: none;
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #eef3fb;
-      border: 1px solid #cbd5e1;
-      color: #254F99;
-      font-size: 0.74rem;
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      text-shadow: none;
-      box-shadow: none;
-    }
-
-    .hero-gain-flow {
-      display: block;
-      font-size: clamp(1.65rem, 12.6cqw, 3.75rem);
-      font-weight: 900;
-      line-height: 1.08;
-      letter-spacing: -0.035em;
-      white-space: nowrap;
-      text-align: center;
-      color: #d92d3a;
-      text-shadow: none;
-      filter: none;
-    }
-
-    .hero-gain-flow .hg-from { color: #111827; font-weight: 900; }
-    .hero-gain-flow .hg-arrow { color: #64748b; font-weight: 700; padding: 0 0.06em; }
-    .hero-gain-flow .hg-to {
-      color: #d92d3a;
-      -webkit-text-fill-color: #d92d3a;
-      font-weight: 900;
-      background: none;
-      animation: none;
-    }
-
-    .hero-gain-top,
-    .hero-gain-flow,
-    .hero-gain-sub {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* 5-bar upward progression + crisp champagne trend line (calm private-banking, zero glow) */
-    .hero-gain-bars {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 348px;
-      margin: 0 auto;
-      line-height: 0;
-    }
-
-    .hg-bars {
-      display: block;
-      width: 100%;
-      height: auto;
-      overflow: visible;
-    }
-
-    .hg-bars text {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      fill: #6b7280;
-    }
-
-    .hg-bars .hg-bar-label--peak {
-      fill: #d92d3a;
-      font-weight: 700;
-    }
-
-    /* Entrance motion: bars grow upward 1년차→5년차 one after another (1900ms grow, 300→1420ms stagger),
-       trend line draws left→right, synced to the 3000ms count-up (which starts after a 180ms settle delay) */
-    .hg-bars .hg-bar {
-      transform-box: fill-box;
-      transform-origin: bottom center;
-      animation: hgBarGrow 1900ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .hg-bars .hg-bar-1 { animation-delay: 300ms; }
-    .hg-bars .hg-bar-2 { animation-delay: 580ms; }
-    .hg-bars .hg-bar-3 { animation-delay: 860ms; }
-    .hg-bars .hg-bar-4 { animation-delay: 1140ms; }
-    .hg-bars .hg-bar-5 { animation-delay: 1420ms; }
-
-    @keyframes hgBarGrow {
-      from { transform: scaleY(0); }
-      to { transform: scaleY(1); }
-    }
-
-    .hg-bars .hg-trend {
-      stroke-dasharray: 1;
-      stroke-dashoffset: 0;
-      animation: hgTrendDraw 2600ms ease-out 350ms both;
-    }
-
-    @keyframes hgTrendDraw {
-      from { stroke-dashoffset: 1; }
-      to { stroke-dashoffset: 0; }
-    }
-
-    /* Peak dot: pops in as the trend line arrives, then breathes calmly with a soft champagne ring every 3.8s */
-    .hg-bars .hg-peak-dot {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation:
-        hgPeakPop 360ms cubic-bezier(0.22, 1, 0.36, 1) 2750ms both,
-        hgPeakPulse 3.8s ease-in-out 3200ms infinite;
-    }
-
-    @keyframes hgPeakPop {
-      0% { opacity: 0; transform: scale(0.3); }
-      65% { opacity: 1; transform: scale(1.3); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-
-    @keyframes hgPeakPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.22); }
-    }
-
-    .hg-bars .hg-peak-ring {
-      transform-box: fill-box;
-      transform-origin: center;
-      opacity: 0;
-      animation: hgPeakRing 3.8s ease-out 3200ms infinite;
-    }
-
-    @keyframes hgPeakRing {
-      0% { transform: scale(1); opacity: 0.55; }
-      50% { transform: scale(2.4); opacity: 0; }
-      100% { transform: scale(2.4); opacity: 0; }
-    }
-
-    .hero-gain-sub {
-      font-size: clamp(0.72rem, 3.1vw, 0.82rem);
-      font-weight: 600;
-      line-height: 1.4;
-      letter-spacing: -0.01em;
-      color: #5b6676;
-      white-space: nowrap;
-      text-align: center;
-    }
-
-    .hero-proof-wrap {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: center;
-    }
-
-    .hero-proof-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(37, 79, 153, 0.35);
-      background: #eef3fb;
-      color: #254F99;
-      font-family: inherit;
-      font-size: clamp(0.78rem, 3.25vw, 0.88rem);
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      box-shadow: 0 2px 8px rgba(15, 30, 60, 0.06);
-      cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
-    }
-
-    .hero-proof-btn:hover {
-      background: #e3ecfa;
-      border-color: rgba(37, 79, 153, 0.6);
-      transform: translateY(-1px);
-    }
-
-    .hero-gain-note {
-      font-size: clamp(0.67rem, 2.7vw, 0.74rem);
-      font-weight: 500;
-      line-height: 1.35;
-      letter-spacing: -0.01em;
-      color: #6b7280;
-      text-align: center;
-      margin-top: -6px;
     }
 
     .sec-kicker-row {
@@ -785,109 +574,6 @@
       font-size: 0.92rem;
       font-weight: 700;
       text-decoration: none;
-    }
-
-    /* Hero Visual Gauge Card */
-    .hero-visual {
-      position: relative;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 22px;
-      padding: 20px;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 12px 32px rgba(15, 30, 60, 0.08);
-      overflow: hidden;
-    }
-
-    .hero-visual::before { content: none; display: none; }
-
-    .hv-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      color: #5b6676;
-      margin-bottom: 12px;
-    }
-
-    .hv-tag {
-      background: #eef3fb;
-      border: 1px solid #cbd5e1;
-      color: #254F99;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    .hv-gauge-wrap {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 14px;
-    }
-
-    .hv-ring-track { stroke: #e2e8f0; }
-
-    /* 112px SVG box with negative margin so it keeps the old 88px layout footprint */
-    .hv-gauge {
-      flex: none;
-      margin: -12px;
-      overflow: visible;
-    }
-
-    .hv-numbers .big {
-      font-size: 2.15rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1.05;
-      background: none;
-      -webkit-background-clip: border-box;
-      background-clip: border-box;
-      color: #254F99;
-      -webkit-text-fill-color: #254F99;
-      filter: none;
-      text-shadow: none;
-    }
-
-    .hv-numbers .desc {
-      font-size: 0.8rem;
-      color: #5b6676;
-      margin-top: 4px;
-    }
-
-    .hv-mini-bars {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding-top: 12px;
-      border-top: 1px solid #e2e8f0;
-    }
-
-    .hv-mini {
-      background: #f8fafd;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 11px 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .hv-mini-k {
-      font-size: clamp(0.68rem, 2.6vw, 0.75rem);
-      color: #5b6676;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .hv-mini-v {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #111827;
-      line-height: 1.1;
     }
 
     /* Section Header */
@@ -2197,6 +1883,8 @@
         width: 100%;
         justify-content: center;
       }
+
+      .hero-case-link-wrap { text-align: center; }
     }
 
     /* Short phones (e.g. 360x640, 320x568): keep the enlarged final CTA + disclaimer inside 100svh */
@@ -2210,52 +1898,14 @@
       .cta-foot { font-size: 0.78rem; margin-top: 10px; }
     }
 
-    /* Short mobile screens (e.g. 360x740): keep the whole hero inside 100svh with the larger gain bars */
+    /* Short mobile screens (e.g. 360x740): keep the minimal hero inside 100svh */
     @media (max-width: 740px) and (max-height: 780px) {
       .hero.snap-screen {
         padding: calc(var(--nav-h) + 2px) 0 4px;
       }
       .hero-eyebrow { margin-bottom: 4px; }
-      .hero h1 { margin-bottom: 4px; }
-      .hero-grid { gap: 8px; }
-      .hero-gain {
-        padding: 14px 16px;
-        gap: 8px;
-        margin-bottom: 8px;
-      }
-      .hero-gain-bars { max-width: 260px; }
-    }
-
-    /* Compact-but-not-tiny phones (781–799px tall): same idea with a touch more air */
-    @media (max-width: 740px) and (min-height: 781px) and (max-height: 799px) {
-      .hero.snap-screen { padding: calc(var(--nav-h) + 2px) 0 4px; }
-      .hero-eyebrow { margin-bottom: 4px; }
       .hero h1 { margin-bottom: 8px; }
-      .hero-grid { gap: 10px; }
-      .hero-gain { padding: 16px 16px; gap: 10px; margin-bottom: 8px; }
-      .hero-gain-bars { max-width: 300px; }
-    }
-
-    /* Medium phones (e.g. 375x812): trim outer hero spacing only, keeping the card's generous padding and the larger bars */
-    @media (max-width: 740px) and (min-height: 800px) and (max-height: 890px) {
-      .hero.snap-screen { padding: calc(var(--nav-h) + 4px) 0 4px; }
-      .hero-eyebrow { margin-bottom: 2px; }
-      .hero h1 { margin-bottom: 6px; }
-      .hero-grid { gap: 10px; }
-      .hero-gain {
-        padding: clamp(14px, 2.8svh, 30px) 18px;
-        gap: clamp(10px, 1.8svh, 18px);
-        margin-bottom: 8px;
-      }
-    }
-
-    /* Wide single-column (500–740px wide, 800–890px tall): cap the bars and tighten the card so the taller 300x108 SVG still fits 100svh */
-    @media (max-width: 740px) and (min-width: 500px) and (min-height: 800px) and (max-height: 890px) {
-      .hero-eyebrow { margin-bottom: 2px; }
-      .hero h1 { margin-bottom: 6px; }
-      .hero-grid { gap: 8px; }
-      .hero-gain { padding: 20px 18px; gap: 12px; }
-      .hero-gain-bars { max-width: 286px; }
+      .hero .hero-cta-row { margin-top: clamp(22px, 5svh, 40px); }
     }
 
     /* Mobile scroll-snap fit: compact #klia-proof & #performance so every section fits one screen (100svh - 64px) */
@@ -2331,108 +1981,18 @@
   <header class="hero snap-screen" id="top">
     <div class="wrap">
       <div class="hero-grid">
-        <div>
+        <div class="hero-copy">
           <div class="hero-eyebrow">고생하는 당신에게도,</div>
           <h1>
             <span class="hero-main">이젠, <span class="hero-em">자신을 지키는 자산을</span></span>
             <span class="hero-sub">미국 S&amp;P 500 비과세 연금</span>
           </h1>
-          <div class="hero-gain" role="group" aria-label="실제 연금 계좌 3억에서 17.31억, 5년 만에 5.77배">
-            <div class="hero-gain-top">
-              <span class="hero-gain-label">실제 연금 계좌</span>
-              <span class="hero-gain-pill mono">5년 만에 5.77배</span>
-            </div>
-            <div class="hero-gain-flow mono"><span class="hg-from">3억</span> <span class="hg-arrow">→</span> <span class="hg-to">17.31억</span></div>
-            <div class="hero-gain-bars">
-              <svg class="hg-bars" viewBox="0 0 300 108" role="img" aria-label="1년차에서 5년차까지 해마다 높아지는 실제 연금 계좌 성과 추이" preserveAspectRatio="xMidYMid meet">
-                <defs>
-                  <linearGradient id="hgBarSlate" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#a9c0e6"/>
-                    <stop offset="55%" stop-color="#c3d4ee"/>
-                    <stop offset="100%" stop-color="#dbe5f5"/>
-                  </linearGradient>
-                  <linearGradient id="hgBarGold" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#e65866"/>
-                    <stop offset="50%" stop-color="#d92d3a"/>
-                    <stop offset="100%" stop-color="#b3202d"/>
-                  </linearGradient>
-                  <linearGradient id="hgTrendGrad" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#b8c9e6" stop-opacity="0.3"/>
-                    <stop offset="55%" stop-color="#e39aa3" stop-opacity="0.82"/>
-                    <stop offset="100%" stop-color="#d92d3a" stop-opacity="1"/>
-                  </linearGradient>
-                  <linearGradient id="hgBarBase" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#254F99" stop-opacity="0"/>
-                    <stop offset="18%" stop-color="#254F99" stop-opacity="0.12"/>
-                    <stop offset="82%" stop-color="#254F99" stop-opacity="0.12"/>
-                    <stop offset="100%" stop-color="#254F99" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <line x1="8" y1="88" x2="292" y2="88" stroke="url(#hgBarBase)" stroke-width="1"/>
-                <g class="hg-bar-group">
-                  <path class="hg-bar hg-bar-1" d="M 14 88 V 78 Q 14 74 18 74 H 42 Q 46 74 46 78 V 88 Z" fill="url(#hgBarSlate)" opacity="0.5"/>
-                  <path class="hg-bar hg-bar-2" d="M 74 88 V 67 Q 74 63 78 63 H 102 Q 106 63 106 67 V 88 Z" fill="url(#hgBarSlate)" opacity="0.66"/>
-                  <path class="hg-bar hg-bar-3" d="M 134 88 V 53 Q 134 49 138 49 H 162 Q 166 49 166 53 V 88 Z" fill="url(#hgBarSlate)" opacity="0.82"/>
-                  <path class="hg-bar hg-bar-4" d="M 194 88 V 34 Q 194 30 198 30 H 222 Q 226 30 226 34 V 88 Z" fill="url(#hgBarSlate)" opacity="1"/>
-                  <path class="hg-bar hg-bar-5" d="M 254 88 V 12 Q 254 8 258 8 H 282 Q 286 8 286 12 V 88 Z" fill="url(#hgBarGold)"/>
-                </g>
-                <path class="hg-trend" pathLength="1" d="M 30 74 C 50 70.33, 70 67.17, 90 63 C 110 58.83, 130 54.5, 150 49 C 170 43.5, 190 36.83, 210 30 C 230 23.17, 250 15.33, 270 8" fill="none" stroke="url(#hgTrendGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle class="hg-peak-ring" cx="270" cy="8" r="3.4" fill="none" stroke="#d92d3a" stroke-width="1.2"/>
-                <circle class="hg-peak-dot" cx="270" cy="8" r="3.4" fill="#e65866" stroke="#ffffff" stroke-width="1.5" paint-order="stroke"/>
-                <g class="hg-bar-labels">
-                  <text x="30" y="103" text-anchor="middle">1년차</text>
-                  <text x="90" y="103" text-anchor="middle">2년차</text>
-                  <text x="150" y="103" text-anchor="middle">3년차</text>
-                  <text x="210" y="103" text-anchor="middle">4년차</text>
-                  <text x="270" y="103" text-anchor="middle" class="hg-bar-label--peak">5년차</text>
-                </g>
-              </svg>
-            </div>
-            <div class="hero-proof-wrap">
-              <button type="button" class="hero-proof-btn" id="openHeroProofBtn">실제 계좌 내역 확인 →</button>
-            </div>
-            <div class="hero-gain-sub" style="color:#5b6676;">실제 계좌 실시간 확인 가능</div>
-            <div class="hero-gain-note">과거 실제 운용 사례 · 시장 변동에 따라 원금 손실 가능</div>
-          </div>
+          <p class="hero-caption">공시 데이터를 기반으로 장기 연금 자산을<br />차분하게 점검합니다.</p>
           <div class="hero-cta-row">
             <a href="https://va-ranking.vercel.app/" target="_blank" rel="noopener" class="btn-glow" style="white-space:nowrap;font-size:clamp(0.95rem, 4.1vw, 1.08rem);">보험사·증권사 펀드 확인하기 →</a>
           </div>
-        </div>
-
-        <div class="hero-visual">
-          <div class="hv-top">
-            <span>실제 연금 운용 계좌</span>
-            <span class="hv-tag"><span class="js-today">2026.12.14</span> 기준</span>
-          </div>
-          <div class="hv-gauge-wrap">
-            <svg class="hv-gauge" width="112" height="112" viewBox="0 0 112 112" aria-hidden="true">
-              <defs>
-                <linearGradient id="hvRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#254F99" />
-                  <stop offset="65%" stop-color="#3466b8" />
-                  <stop offset="100%" stop-color="#254F99" />
-                </linearGradient>
-              </defs>
-              <circle class="hv-ring-track" cx="56" cy="56" r="36" fill="none" stroke-width="9" />
-              <circle class="hv-ring" cx="56" cy="56" r="36" fill="none" stroke="url(#hvRingGrad)" stroke-width="9"
-                stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="38"
-                transform="rotate(-90 56 56)" />
-              <text x="56" y="60" text-anchor="middle" fill="#111827" font-size="13" font-weight="800" class="mono">5년 차</text>
-            </svg>
-            <div class="hv-numbers">
-              <div class="big mono">+477.2%</div>
-              <div class="desc">3억 원 → 17.31억 원 (약 5.77배 · <span style="white-space:nowrap">5년 차</span>)</div>
-            </div>
-          </div>
-          <div class="hv-mini-bars">
-            <div class="hv-mini">
-              <div class="hv-mini-k">M사 미국주식형 (21년)</div>
-              <div class="hv-mini-v mono" id="heroKliaPct">+780.91%</div>
-            </div>
-            <div class="hv-mini">
-              <div class="hv-mini-k">S&amp;P 500 (26년 상승)</div>
-              <div class="hv-mini-v mono" id="heroSpPct">+435.2%</div>
-            </div>
+          <div class="hero-case-link-wrap">
+            <a href="#performance" class="hero-case-link" style="display:inline-block;margin-top:14px;font-size:0.86rem;color:#64748b;text-decoration:underline;text-underline-offset:4px;">참고 운용 사례 보기 ↓</a>
           </div>
         </div>
       </div>
@@ -2671,9 +2231,9 @@
   <section id="performance" class="snap-screen">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-kicker">CHART 02 · 실제 성과 비교</span>
+        <span class="sec-kicker">참고 운용 사례 · 1인 실계좌</span>
         <h2 class="sec-title">단순 보유형 vs 펀드변경 관리형, 눈으로 보는 격차</h2>
-        <p class="sec-sub">수익을 지켜낸 실제 연금 계좌의 최근 3년 적립금 성장 그래프입니다.</p>
+        <p class="sec-sub">장기 보유 시 어떻게 움직이는지 살펴보는 과거 운용 참고 사례입니다. 개인별 납입·운용·중도인출에 따라 결과가 달라집니다.</p>
       </div>
 
       <div class="vs-grid">
@@ -2702,8 +2262,8 @@
 
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
-            <strong style="font-size:0.96rem; white-space:nowrap;">실제 연금 계좌</strong>
-            <span class="mono" style="font-size:0.84rem; color:var(--emerald); font-weight:800; white-space:nowrap;">+477.2% (5.77배)</span>
+            <strong style="font-size:0.96rem; white-space:nowrap;">참고 운용 사례 (실계좌)</strong>
+            <span class="mono" style="font-size:0.80rem; color:#254F99; font-weight:700; white-space:nowrap;">과거 실적 · 참고용</span>
           </div>
           <div class="kb-bars">
             <div class="kb-bar-card">
@@ -2730,13 +2290,13 @@
             <div class="kb-bar-card">
               <div class="kb-bar-top">
                 <span class="kb-bar-date"><span class="js-today">2026.12.14</span> 현재</span>
-                <span class="kb-bar-val mono" style="color:var(--emerald);">17억 3,158만 원</span>
+                <span class="kb-bar-val mono" style="color:#111827;">17억 3,158만 원</span>
               </div>
               <div class="track"><div class="fill peak" style="width: 100%;"></div></div>
             </div>
           </div>
           <div style="margin-top:12px; padding:10px 2px 0; border-top:1px solid var(--line); font-size:0.71rem; line-height:1.55; letter-spacing:-0.02em; color:var(--muted); word-break:keep-all;">
-            <p style="margin:0; padding-left:9px; text-indent:-9px;">* 연금보험 기반 장기 펀드 운용 실계좌 · 3억 원 대비 +477.2% (추가납입·중도인출 포함)</p>
+            <p style="margin:0; padding-left:9px; text-indent:-9px;">* 1인 실제 운용 참고 사례 · 추가납입·중도인출 포함 누적 수치 (미래 수익 미보장 · 원금 손실 가능)</p>
             <button type="button" class="acct-proof-btn" id="openProofModalBtn">실제 계좌 내역서 보기 →</button>
           </div>
         </div>
@@ -3092,70 +2652,6 @@
       document.querySelectorAll(".js-today").forEach(el => {
         el.textContent = todayStr;
       });
-    })();
-
-    /* ===== Hero count-up: 3.00억 → 17.31억 and +0.0% → +477.2% in 2000ms ease-out cubic,
-       starting after a 180ms settle delay so the climb is clearly visible. ===== */
-    (function heroCountUp() {
-      const card = document.querySelector(".hero-gain");
-      const toEl = document.querySelector(".hero-gain-flow .hg-to");
-      const bigEl = document.querySelector(".hv-numbers .big");
-      if (!toEl || !bigEl) return;
-      const FINAL_TO = "17.31억";
-      const FINAL_BIG = "+477.2%";
-      // Always animate the count-up, even when prefers-reduced-motion is set (Android reduced animations / Battery Saver).
-      const DELAY = 180;
-      const DURATION = 2000;
-      const FROM_VALUE = 3.00, TO_VALUE = 17.31, GAIN_VALUE = 477.2;
-      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
-      const render = (p) => {
-        toEl.textContent = (FROM_VALUE + (TO_VALUE - FROM_VALUE) * p).toFixed(2) + "억";
-        bigEl.textContent = "+" + (GAIN_VALUE * p).toFixed(1) + "%";
-      };
-      let runId = 0;
-      let timer = 0;
-      function play() {
-        const myId = ++runId;
-        if (timer) { clearTimeout(timer); timer = 0; }
-        render(0);
-        timer = setTimeout(() => {
-          timer = 0;
-          if (myId !== runId) return;
-          let start = null;
-          const tick = () => {
-            if (myId !== runId) return;
-            // Measure with performance.now(): the first rAF timestamp can be stale when the
-            // main thread stalls on first paint, which would jump the count ahead of its start.
-            const now = performance.now();
-            if (start === null) start = now;
-            const t = Math.max(0, Math.min(1, (now - start) / DURATION));
-            if (t < 1) {
-              render(easeOutCubic(t));
-              requestAnimationFrame(tick);
-            } else {
-              toEl.textContent = FINAL_TO;
-              bigEl.textContent = FINAL_BIG;
-            }
-          };
-          requestAnimationFrame(tick);
-        }, DELAY);
-      }
-      // Replay the whole card entrance (bars + line + peak dot + shimmer + count-up) when the hero is re-entered
-      window.__heroCardReplay = function () {
-        if (!card) { play(); return; }
-        const els = card.querySelectorAll(".hg-to, .hg-bar, .hg-trend, .hg-peak-dot, .hg-peak-ring");
-        els.forEach((el) => { el.style.animation = "none"; });
-        void card.offsetWidth; // force reflow so the CSS entrance animations restart cleanly
-        els.forEach((el) => { el.style.animation = ""; });
-        play();
-      };
-      // Tapping / clicking the card replays the entrance animation anytime
-      if (card) {
-        card.addEventListener("click", () => {
-          if (typeof window.__heroCardReplay === "function") window.__heroCardReplay();
-        });
-      }
-      play();
     })();
 
     (function startLiveSp500() {
