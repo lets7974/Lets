@@ -672,7 +672,7 @@
   <main>
     <section class="hero" aria-label="소개">
       <div class="wrap hero-inner">
-        <h1>혼자 하면 흔들리는 장기 투자,<br />데이터로 같이 봅니다.</h1>
+        <h1>공시 데이터로 보는<br />장기 투자의 보상</h1>
         <p class="hero-sub">생명보험협회·금융투자협회 공시 기준으로 연금 펀드를 투명하게 비교하고, 흔들리지 않는 장기 투자 습관을 만듭니다.</p>
         <div class="search-row">
           <div class="search-box">
@@ -735,11 +735,11 @@
               <button class="tab" type="button" role="tab" data-tab="irp" aria-selected="false">증권사 퇴직연금</button>
             </div>
             <div class="periods" role="group" aria-label="수익률 기간">
-              <button class="period active" type="button" data-p="0" aria-pressed="true">1년</button>
+              <button class="period" type="button" data-p="0" aria-pressed="false">1년</button>
               <button class="period" type="button" data-p="1" aria-pressed="false">3년</button>
               <button class="period" type="button" data-p="2" aria-pressed="false">5년</button>
               <button class="period" type="button" data-p="3" aria-pressed="false">7년</button>
-              <button class="period" type="button" data-p="4" aria-pressed="false">10년</button>
+              <button class="period active" type="button" data-p="4" aria-pressed="true">10년</button>
               <button class="period" type="button" data-p="5" aria-pressed="false" hidden>15년</button>
               <button class="period" type="button" data-p="6" aria-pressed="false" hidden>누적</button>
             </div>
@@ -863,6 +863,8 @@
     var YEARS = [1, 3, 5, 7, 10];
     var PERIOD_LABELS = ["1년", "3년", "5년", "7년", "10년", "15년", "누적"];
     var TAB_LABEL = { all: "전체", va: "보험사 연금", irp: "증권사 퇴직연금" };
+    // 탭별 기본 정렬 기간 = 그 탭에서 공시가 제공하는 가장 긴 기간 (전체·증권사: 10년, 보험사: 누적)
+    var DEFAULT_PERIOD = { all: 4, va: 6, irp: 4 };
     var FAV_KEY = "fundindex_favs_v1";
     var MAX_CMP = 3;
     var HEART_SVG = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
@@ -873,7 +875,9 @@
     var favs = {};
     var cmp = [];
     var toastTimer = null;
-    var state = { tab: "all", period: 0, cat: "", q: "", qRaw: "", limit: PAGE_SIZE, longOnly: false, favOnly: false };
+    var state = { tab: "all", period: DEFAULT_PERIOD.all, cat: "", q: "", qRaw: "", limit: PAGE_SIZE, longOnly: false, favOnly: false };
+    // 탭별로 마지막으로 본 기간(사용자가 직접 고른 기간은 탭을 옮겼다 돌아와도 유지)
+    var periodByTab = { all: DEFAULT_PERIOD.all, va: DEFAULT_PERIOD.va, irp: DEFAULT_PERIOD.irp };
 
     try {
       var savedFavs = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
@@ -1159,7 +1163,8 @@
     }
 
     function resetAll() {
-      state.tab = "all"; state.period = 0; state.cat = ""; state.q = ""; state.qRaw = ""; state.limit = PAGE_SIZE;
+      state.tab = "all"; state.period = DEFAULT_PERIOD.all; state.cat = ""; state.q = ""; state.qRaw = ""; state.limit = PAGE_SIZE;
+      periodByTab = { all: DEFAULT_PERIOD.all, va: DEFAULT_PERIOD.va, irp: DEFAULT_PERIOD.irp };
       state.longOnly = false; state.favOnly = false;
       $("q").value = "";
       $("qClear").hidden = true;
@@ -1300,7 +1305,8 @@
         b.addEventListener("click", function () {
           state.tab = b.dataset.tab;
           state.limit = PAGE_SIZE;
-          if (!availPeriod(state.period)) state.period = 0;
+          state.period = periodByTab[state.tab];
+          if (!availPeriod(state.period)) state.period = DEFAULT_PERIOD[state.tab];
           if (state.cat) {
             var has = FUNDS.some(function (f) { return inTab(f) && f.t === state.cat; });
             if (!has) state.cat = "";
@@ -1313,6 +1319,7 @@
           var idx = Number(b.dataset.p);
           if (!availPeriod(idx)) return;
           state.period = idx;
+          periodByTab[state.tab] = idx;
           state.limit = PAGE_SIZE;
           render();
         });
