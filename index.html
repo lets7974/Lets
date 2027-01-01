@@ -320,6 +320,14 @@
       border-color: rgba(37, 79, 153, 0.6);
     }
 
+    /* Chart card CTA wrapper: gap above the button matches the card's bottom padding */
+    .proof-cta {
+      display: flex;
+      justify-content: center;
+      margin-top: auto;
+      padding-top: 20px;
+    }
+
     .proof-modal-box {
       width: 100%;
       max-width: 720px;
@@ -1901,6 +1909,8 @@
 
       #performance .vs-grid { gap: 8px; }
       #performance .legend-row { margin-bottom: 6px; font-size: 0.76rem; }
+      /* Card padding is 12px on mobile: match the gap above the proof button to the 12px below it */
+      #performance .proof-cta { padding-top: 12px; }
     }
   </style>
 </head>
@@ -2197,7 +2207,7 @@
             <span class="leg"><span class="leg-dot" style="background: #254F99;"></span>펀드변경 관리형 (상승·방어)</span>
             <span class="leg"><span class="leg-dot" style="background: #94a3b8;"></span>가입 후 단순 보유</span>
           </div>
-          <svg viewBox="0 0 460 202" style="width:100%; height:auto; display:block;" aria-label="관리형 대 단순 보유형 수익 곡선 개념 비교">
+          <svg viewBox="0 0 460 196" style="width:100%; height:auto; display:block;" aria-label="관리형 대 단순 보유형 수익 곡선 개념 비교">
             <line x1="20" y1="195" x2="440" y2="195" stroke="currentColor" stroke-opacity="0.15" />
             <line x1="20" y1="135" x2="440" y2="135" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 4" />
             <line x1="20" y1="75" x2="440" y2="75" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 4" />
@@ -2213,7 +2223,7 @@
             <text x="430" y="20" text-anchor="end" font-size="12" font-weight="800" fill="#254F99">관리형 자산 격차</text>
             <text x="430" y="160" text-anchor="end" font-size="11" fill="#64748b">단순 보유형</text>
           </svg>
-          <div style="display:flex; justify-content:center; margin-top:auto; padding-top:4px;">
+          <div class="proof-cta">
             <button type="button" class="acct-proof-btn" id="openProofModalBtn">실제 계좌 내역서 보기 →</button>
           </div>
         </div>
