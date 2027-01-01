@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>미래의 나를 지키는 자산 · 미국 S&amp;P 500 비과세 펀드</title>
-  <meta name="description" content="물가·노후·세금으로부터 미래의 나를 지키는 자산. 공시 데이터 기반 미국 S&amp;P 500 장기 복리와 비과세 펀드 전략을 차분하게 확인해 보세요." />
+  <title>미래의 나를 지키는 자산 · 미국 S&amp;P 500 변액연금</title>
+  <meta name="description" content="물가·노후·세금으로부터 미래의 나를 지키는 자산. 공시 데이터 기반 미국 S&amp;P 500 장기 복리와 변액연금 전략을 차분하게 확인해 보세요." />
   <meta property="og:type" content="website" />
   <link rel="canonical" href="https://fundindex.kr/" />
   <meta property="og:url" content="https://fundindex.kr/" />
-  <meta property="og:title" content="미래의 나를 지키는 자산 · 미국 S&amp;P 500 비과세 펀드" />
-  <meta property="og:description" content="물가·노후·세금으로부터 미래의 나를 지키는 자산. 공시 데이터 기반 미국 S&amp;P 500 장기 복리와 비과세 펀드 전략을 차분하게 확인해 보세요." />
+  <meta property="og:title" content="미래의 나를 지키는 자산 · 미국 S&amp;P 500 변액연금" />
+  <meta property="og:description" content="물가·노후·세금으로부터 미래의 나를 지키는 자산. 공시 데이터 기반 미국 S&amp;P 500 장기 복리와 변액연금 전략을 차분하게 확인해 보세요." />
   <meta property="og:image" content="https://fundindex.kr/og-lets-navy-v3.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="미래의 나를 지키는 자산 · 미국 S&amp;P 500 비과세 펀드" />
-  <meta name="twitter:description" content="물가·노후·세금으로부터 미래의 나를 지키는 자산. 공시 데이터 기반 미국 S&amp;P 500 장기 복리와 비과세 펀드 전략을 차분하게 확인해 보세요." />
+  <meta name="twitter:title" content="미래의 나를 지키는 자산 · 미국 S&amp;P 500 변액연금" />
+  <meta name="twitter:description" content="물가·노후·세금으로부터 미래의 나를 지키는 자산. 공시 데이터 기반 미국 S&amp;P 500 장기 복리와 변액연금 전략을 차분하게 확인해 보세요." />
   <meta name="twitter:image" content="https://fundindex.kr/og-lets-navy-v3.png" />
   <style>
     @font-face{font-family:Pretendard;font-style:normal;font-weight:400;font-display:block;src:url(assets/fonts/Pretendard-Regular.woff2) format('woff2')}
@@ -166,6 +166,16 @@
       letter-spacing: -0.01em;
       color: #475569;
       margin-top: 24px;
+    }
+
+    .hero-note {
+      margin-top: 10px;
+      font-size: clamp(0.72rem, 3.1vw, 0.78rem);
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: -0.015em;
+      color: #64748b;
+      word-break: keep-all;
     }
 
     .hero-eyebrow {
@@ -1289,9 +1299,27 @@
       letter-spacing: -0.01em;
     }
 
+    #compare .cmp-row-note {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid var(--c-line-2);
+      color: var(--c-soft);
+      font-size: 0.67rem;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+
     /* Inflation row: crisp editorial split numerals */
     #compare .cmp-row--infl .cmp-side { gap: 0; }
     #compare .cmp-row--infl .cmp-label { font-size: 0.74rem; }
+
+    /* Narrow widths: the longer compliance labels wrap to two (or three) lines on one side, so reserve the same label height on both sides to keep the two figures level */
+    @media (max-width: 458px) { #compare .cmp-row--infl .cmp-label { min-height: 2.64em; } }
+    @media (max-width: 310px) { #compare .cmp-row--infl .cmp-label { min-height: 3.96em; } }
+    @media (max-width: 567px) { #compare .cmp-row:nth-child(2) .cmp-label { min-height: 2.64em; } }
+    @media (max-width: 367px) { #compare .cmp-row:nth-child(2) .cmp-label { min-height: 3.96em; } }
+    @media (max-width: 329px) { #compare .cmp-row:nth-child(3) .cmp-label { min-height: 2.64em; } }
 
     #compare .cmp-flow {
       display: flex;
@@ -1983,6 +2011,10 @@
       .milestone-chips {
         grid-template-columns: 1fr;
       }
+
+      /* Phones: the longer caption wraps naturally at word boundaries instead of leaving a short orphan line before the <br> */
+      .hero-caption { word-break: keep-all; }
+      .hero-caption br { display: none; }
     }
 
     /* Short phones (e.g. 360x640, 320x568): keep the enlarged final CTA (single button) + disclaimer inside 100svh */
@@ -2032,7 +2064,7 @@
 
       <div class="site-nav-links">
         <a href="#klia-proof">실적·공시</a>
-        <a href="#compare">자산 방어</a>
+        <a href="#compare">장기 분산</a>
         <a href="#faq">FAQ</a>
       </div>
 
@@ -2049,7 +2081,7 @@
         <a href="#top"><span>홈</span><span class="nd-idx mono" aria-hidden="true">01</span></a>
         <a href="#sp500"><span>S&amp;P 500 &amp; 공시 수익률</span><span class="nd-idx mono" aria-hidden="true">02</span></a>
         <a href="#process"><span>관리 프로세스</span><span class="nd-idx mono" aria-hidden="true">03</span></a>
-        <a href="#compare"><span>현금 유지 vs 자산 방어</span><span class="nd-idx mono" aria-hidden="true">04</span></a>
+        <a href="#compare"><span>현금 유지 vs 장기 분산</span><span class="nd-idx mono" aria-hidden="true">04</span></a>
         <a href="#faq"><span>자주 묻는 질문</span><span class="nd-idx mono" aria-hidden="true">05</span></a>
         <a href="#consult" class="nav-drawer-cta"><span>상담 신청</span><span aria-hidden="true">→</span></a>
       </div>
@@ -2063,11 +2095,12 @@
         <div class="hero-copy">
           <div class="hero-eyebrow">미국에 부자들이 많은 이유,</div>
           <h1>
-            <span class="hero-main">워렌 버핏이 남긴<br />단 하나의 투자</span>
-            <span class="hero-sub">미국 S&amp;P 500 비과세 펀드</span>
+            <span class="hero-main">워렌 버핏이 강조한<br />장기 분산 원칙</span>
+            <span class="hero-sub">미국 S&amp;P 500 변액연금</span>
           </h1>
-          <p class="hero-caption">사후 자산의 90%를 S&amp;P 500에 두라 남긴 그 이유,<br />흔들리지 않는 기준으로 함께 준비합니다.</p>
-          <div class="hero-source" style="margin-top:26px;padding-top:14px;border-top:1px solid #e2e8f0;font-size:0.78rem;color:#94a3b8;letter-spacing:-0.01em;">2013 버크셔 해서웨이 주주서한</div>
+          <p class="hero-note">※ 보험계약 내 펀드 운용 상품 · 원금 손실 가능 · 사업비·해약공제 발생</p>
+          <p class="hero-caption">사후 자산의 90%를 S&amp;P 500 인덱스펀드에 두라 남긴 원칙처럼,<br />장기 분산의 기준으로 함께 준비합니다.</p>
+          <div class="hero-source" style="margin-top:26px;padding-top:14px;border-top:1px solid #e2e8f0;font-size:0.78rem;color:#94a3b8;letter-spacing:-0.01em;">2013 버크셔 해서웨이 주주서한 · 본 상품과 무관한 일반 투자 원칙</div>
         </div>
       </div>
     </div>
@@ -2219,7 +2252,7 @@
       <div class="sec-head">
         <span class="sec-kicker">참고 운용 사례 · 1인 실계좌</span>
         <h2 class="sec-title">단순 보유형 vs 펀드변경 관리형, 눈으로 보는 격차</h2>
-        <p class="sec-sub">장기 보유 시 어떻게 움직이는지 살펴보는 과거 운용 참고 사례입니다. 개인별 납입·운용·중도인출에 따라 결과가 달라집니다.</p>
+        <p class="sec-sub">특정 시점·1인 계좌(추가납입·중도인출 포함, 사업비 차감 후·세전) 기준 참고 사례이며, 동일 수익을 보장하지 않습니다.</p>
       </div>
 
       <div class="vs-grid">
@@ -2248,7 +2281,7 @@
 
         <div class="card">
           <div class="case-head">
-            <strong class="case-head-title">참고 운용 사례 (실계좌)</strong>
+            <strong class="case-head-title">특정 1인 과거 운용 사례 (참고용)</strong>
             <button type="button" class="acct-proof-btn" id="openProofModalBtn">실제 계좌 내역 보기 →</button>
           </div>
           <div class="case-gain" role="group" aria-label="실제 연금 계좌 3억에서 17.31억">
@@ -2333,12 +2366,12 @@
               <div class="flow-icon">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               </div>
-              <h3>변동성 구간 수익 방어</h3>
+              <h3>변동성 구간 비중 조정</h3>
             </div>
             <span class="flow-step-badge">STEP 02</span>
           </div>
-          <p>과열·조정 국면에서는 국공채 및 MMF형으로 전환해 확보한 수익을 지킵니다.</p>
-          <div class="flow-tag"><span class="flow-tag-dot"></span>수익 방어 · 국공채·MMF 전환</div>
+          <p>시장 상황에 따라 채권형·MMF형으로 비중을 조정해 변동성을 관리합니다. (손실 가능)</p>
+          <div class="flow-tag"><span class="flow-tag-dot"></span>비중 조정 · 채권형·MMF 전환</div>
         </div>
         <div class="flow-card step-3">
           <div class="flow-top">
@@ -2362,11 +2395,11 @@
       <div class="cmp-top">
         <div class="sec-head">
           <span class="sec-kicker">한눈에 보는 차이</span>
-          <h2 class="sec-title">현금 유지 <span class="cmp-vs-word">vs</span> 자산 방어</h2>
+          <h2 class="sec-title">현금 유지 <span class="cmp-vs-word">vs</span> 장기 분산</h2>
         </div>
         <div class="cmp-legend">
           <span class="cmp-leg cmp-leg--bad"><span class="cmp-dot"></span>현금 유지·세금 부담</span>
-          <span class="cmp-leg cmp-leg--good"><span class="cmp-dot"></span>S&amp;P 500 자산 방어</span>
+          <span class="cmp-leg cmp-leg--good"><span class="cmp-dot"></span>S&amp;P 500 장기 분산</span>
         </div>
       </div>
 
@@ -2382,18 +2415,19 @@
           <div class="cmp-duel">
             <div class="cmp-side cmp-side--bad">
               <div class="cmp-label">현금 유지 <span class="cmp-label-sub">(물가 3%)</span></div>
-              <div class="cmp-flow"><span class="cmp-from"><span class="mono">1</span>억</span><span class="cmp-arrow" aria-hidden="true">→</span><span class="cmp-big"><span class="mono">7,400</span>만</span></div>
-              <div class="cmp-delta mono">-2,600만<span class="cmp-dir">▼</span></div>
+              <div class="cmp-flow"><span class="cmp-from"><span class="mono">1</span>억</span><span class="cmp-arrow" aria-hidden="true">→</span><span class="cmp-big"><span class="mono">7,440</span>만</span></div>
+              <div class="cmp-delta mono">-25.6%<span class="cmp-dir">▼</span></div>
               <div class="cmp-bar"><i class="b-loss" style="width:74%"></i><i class="b-gap" style="width:26%"></i></div>
             </div>
             <span class="cmp-vs mono" aria-hidden="true">vs</span>
             <div class="cmp-side cmp-side--good">
-              <div class="cmp-label">S&amp;P 500 <span class="cmp-label-sub">(연 12.2%)</span></div>
-              <div class="cmp-flow"><span class="cmp-from"><span class="mono">1</span>억</span><span class="cmp-arrow" aria-hidden="true">→</span><span class="cmp-big" style="color:#d92d3a;"><span class="mono">3.16</span>억</span></div>
-              <div class="cmp-delta mono" style="color:#d92d3a;">+215.6%<span class="cmp-dir" style="color:#d92d3a;">▲</span></div>
+              <div class="cmp-label">S&amp;P 500 <span class="cmp-label-sub">(실질, 연 12.2% 가정)</span></div>
+              <div class="cmp-flow"><span class="cmp-from"><span class="mono">1</span>억</span><span class="cmp-arrow" aria-hidden="true">→</span><span class="cmp-big" style="color:#d92d3a;"><span class="mono">2.35</span>억</span></div>
+              <div class="cmp-delta mono" style="color:#d92d3a;">+135%<span class="cmp-dir" style="color:#d92d3a;">▲</span></div>
               <div class="cmp-bar"><i class="b-gain" style="width:100%"></i></div>
             </div>
           </div>
+          <p class="cmp-row-note">※ 물가 연 3%를 똑같이 반영한 10년 가정 시뮬레이션(실질가치 기준)이며, 실제 수익·세금·비용은 달라집니다.</p>
         </article>
 
         <article class="cmp-row">
@@ -2411,7 +2445,7 @@
             </div>
             <span class="cmp-vs mono" aria-hidden="true">vs</span>
             <div class="cmp-side cmp-side--good">
-              <div class="cmp-label">비과세 펀드 인출 구조</div>
+              <div class="cmp-label">연금보험 중도 인출 구조 (요건 충족 시 비과세)</div>
               <div class="cmp-value mono" style="color:#d92d3a;">중도 인출<span class="cmp-dir" style="color:#d92d3a;">▲</span></div>
               <div class="cmp-bar"><i class="b-gain" style="width:100%"></i></div>
             </div>
