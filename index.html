@@ -159,11 +159,11 @@
     }
 
     .hero-caption {
-      font-size: clamp(0.74rem, 3.72vw, 0.95rem);
+      font-size: clamp(0.88rem, 4vw, 1.02rem);
       font-weight: 500;
-      line-height: 1.65;
+      line-height: 1.55;
       letter-spacing: -0.01em;
-      color: #6b7280;
+      color: #475569;
       margin-top: 14px;
     }
 
@@ -172,7 +172,7 @@
       font-size: clamp(1.05rem, 4.4vw, 1.15rem);
       font-weight: 600;
       letter-spacing: -0.01em;
-      color: #6b7280;
+      color: #475569;
       text-shadow: none;
       margin-bottom: 12px;
     }
@@ -180,27 +180,27 @@
     .hero-eyebrow::before { content: none; display: none; }
 
     .hero h1 {
-      font-size: clamp(2.05rem, 8.8vw, 2.2rem);
-      line-height: 1.16;
-      font-weight: 900;
-      letter-spacing: -0.04em;
+      font-size: clamp(2.45rem, 11.4vw, 3.0rem);
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.035em;
       margin-bottom: 0;
-      color: #111827;
+      color: #0F172A;
       text-shadow: none;
     }
 
     .hero h1 > .hero-main {
       display: block;
-      color: #111827;
+      color: #0F172A;
     }
 
     .hero h1 > .hero-sub {
       display: block;
-      font-size: 0.64em;
+      font-size: clamp(1.28rem, 5.8vw, 1.55rem);
       line-height: 1.25;
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-top: 0.62em;
+      margin-top: 14px;
       background: none;
       -webkit-background-clip: border-box;
       background-clip: border-box;
@@ -235,14 +235,17 @@
         flex: 0 1 auto;
       }
       .hero-eyebrow {
-        font-size: 1.02rem;
+        font-size: 1.1rem;
         margin-bottom: 14px;
       }
       .hero h1 {
-        font-size: clamp(2.2rem, 4.85vw, 2.9rem);
+        font-size: clamp(2.8rem, 4.4vw, 3.6rem);
+      }
+      .hero h1 > .hero-sub {
+        font-size: clamp(1.5rem, 2.2vw, 1.95rem);
       }
       .hero-caption {
-        font-size: 1.02rem;
+        font-size: 1.08rem;
         margin-top: 16px;
       }
     }
