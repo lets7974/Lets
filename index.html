@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1E4282" />
   <title>미래의 나를 지키는 자산 · 미국 S&amp;P 500 비과세 펀드 플랜</title>
   <meta name="description" content="물가·노후·세금으로부터 미래의 나를 지키는 자산. 공시 데이터 기반 미국 S&amp;P 500 장기 복리와 비과세 펀드 전략을 차분하게 확인해 보세요." />
   <meta property="og:type" content="website" />
@@ -79,19 +78,28 @@
       padding: 0 18px;
     }
 
-    /* Visual Hero — deep brand blue (B안 · #254F99) */
+    /* Visual Hero — calm private-banking / family-office tone */
     .hero {
       position: relative;
       overflow: hidden;
       isolation: isolate;
       background:
-        radial-gradient(circle at 82% 18%, rgba(120, 168, 255, 0.22) 0%, transparent 52%),
-        linear-gradient(160deg, #1E4282 0%, #254F99 50%, #18366B 100%);
-      color: #FFFFFF;
+        radial-gradient(ellipse 90% 70% at 88% 0%, rgba(37, 79, 153, 0.06) 0%, transparent 62%),
+        linear-gradient(168deg, #ffffff 0%, #f8fafd 48%, #f1f5fb 100%);
+      color: #111827;
       padding: 28px 0 42px;
     }
 
-    .hero::before { content: none; display: none; }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 50% at 78% 4%, rgba(37, 79, 153, 0.05) 0%, transparent 70%),
+        linear-gradient(180deg, rgba(37, 79, 153, 0.02) 0%, transparent 18%, transparent 78%, rgba(15, 30, 60, 0.03) 100%);
+    }
 
     .hero::after { content: none; display: none; }
 
@@ -155,7 +163,7 @@
       font-weight: 500;
       line-height: 1.65;
       letter-spacing: -0.01em;
-      color: rgba(255, 255, 255, 0.74);
+      color: #6b7280;
       margin-top: 14px;
     }
 
@@ -164,7 +172,7 @@
       font-size: clamp(1.05rem, 4.4vw, 1.15rem);
       font-weight: 600;
       letter-spacing: -0.01em;
-      color: rgba(255, 255, 255, 0.78);
+      color: #6b7280;
       text-shadow: none;
       margin-bottom: 12px;
     }
@@ -177,13 +185,13 @@
       font-weight: 900;
       letter-spacing: -0.04em;
       margin-bottom: 0;
-      color: #FFFFFF;
+      color: #111827;
       text-shadow: none;
     }
 
     .hero h1 > .hero-main {
       display: block;
-      color: #FFFFFF;
+      color: #111827;
     }
 
     .hero h1 > .hero-sub {
@@ -196,8 +204,8 @@
       background: none;
       -webkit-background-clip: border-box;
       background-clip: border-box;
-      color: #FF5A65;
-      -webkit-text-fill-color: #FF5A65;
+      color: #d92d3a;
+      -webkit-text-fill-color: #d92d3a;
       text-shadow: none;
       filter: none;
     }
@@ -211,8 +219,8 @@
       background: none;
       -webkit-background-clip: border-box;
       background-clip: border-box;
-      color: #FFFFFF;
-      -webkit-text-fill-color: #FFFFFF;
+      color: #254F99;
+      -webkit-text-fill-color: #254F99;
       text-shadow: none;
       filter: none;
     }
@@ -1595,58 +1603,10 @@
       border-bottom: 1px solid #e2e8f0;
       box-shadow: 0 4px 18px rgba(15, 30, 60, 0.06);
       color: #111827;
-      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: background 0.26s ease;
     }
 
     .site-nav.menu-open { background: #ffffff; }
-
-    /* Over the deep-blue hero: glass navbar with white type, then back to the crisp white bar */
-    .site-nav.is-over-hero:not(.menu-open) {
-      background: rgba(24, 54, 107, 0.35);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      border-bottom-color: rgba(255, 255, 255, 0.14);
-      box-shadow: none;
-      color: #FFFFFF;
-    }
-
-    .site-nav.is-over-hero:not(.menu-open) .site-brand { color: #FFFFFF; }
-    .site-nav.is-over-hero:not(.menu-open) .site-brand-dot {
-      background: #FFFFFF;
-      box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
-    }
-    .site-nav.is-over-hero:not(.menu-open) .site-nav-links a { color: rgba(255, 255, 255, 0.86); }
-    .site-nav.is-over-hero:not(.menu-open) .site-nav-links a:hover,
-    .site-nav.is-over-hero:not(.menu-open) .site-nav-links a.active { color: #FFFFFF; }
-    .site-nav.is-over-hero:not(.menu-open) .site-nav-links a:hover { background: rgba(255, 255, 255, 0.12); }
-    .site-nav.is-over-hero:not(.menu-open) .site-nav-links a.active::after { background: rgba(255, 255, 255, 0.9); }
-    .site-nav.is-over-hero:not(.menu-open) .site-nav-cta {
-      background: rgba(255, 255, 255, 0.16);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.36);
-      box-shadow: none;
-    }
-    .site-nav.is-over-hero:not(.menu-open) .site-nav-cta:hover {
-      filter: none;
-      background: rgba(255, 255, 255, 0.24);
-      box-shadow: none;
-    }
-    .site-nav.is-over-hero:not(.menu-open) .site-nav-burger {
-      border-color: rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.08);
-    }
-    .site-nav.is-over-hero:not(.menu-open) .site-nav-burger span { background: #FFFFFF; }
-
-    /* After the hero: the snap offset leaves a 12px strip under the 52px bar. Mask it with the
-       page background so the deep-blue hero never shows as a band under the white navbar. */
-    .site-nav:not(.is-over-hero):not(.menu-open)::after {
-      content: "";
-      position: absolute;
-      left: 0; right: 0; top: 100%;
-      height: 12px;
-      background: var(--bg);
-      pointer-events: none;
-    }
 
     .site-nav-inner {
       max-width: 1120px;
@@ -1662,26 +1622,11 @@
     .site-brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
       min-width: 0;
-      font-size: 1.02rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
       color: #111827;
       text-decoration: none;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: color 0.25s ease;
-    }
-
-    .site-brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #254F99;
-      display: inline-block;
-      flex: none;
-      transition: background-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .site-brand-svg {
@@ -1744,7 +1689,7 @@
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.18),
         0 4px 12px rgba(37, 79, 153, 0.25);
-      transition: filter 0.15s ease, transform 0.15s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: filter 0.15s ease, transform 0.15s ease;
     }
 
     .site-nav-cta:hover {
@@ -1768,7 +1713,6 @@
       justify-content: center;
       gap: 4px;
       -webkit-tap-highlight-color: transparent;
-      transition: border-color 0.25s ease, background-color 0.25s ease;
     }
 
     .site-nav-burger span {
@@ -1776,7 +1720,7 @@
       width: 16px; height: 2px;
       border-radius: 2px;
       background: #111827;
-      transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.2s ease, background-color 0.25s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.2s ease;
     }
 
     .site-nav.menu-open .site-nav-burger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
@@ -2100,10 +2044,10 @@
   </style>
 </head>
 <body>
-  <nav class="site-nav is-over-hero" id="siteNav" aria-label="주요 메뉴">
+  <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
     <div class="site-nav-inner">
-      <a class="site-brand" href="#top" aria-label="미국 S&amp;P 500 홈으로">
-        <span class="site-brand-dot"></span>
+      <a class="site-brand" href="#top" aria-label="미국 S&amp;P 500 홈으로" style="font-size:1.02rem;font-weight:800;letter-spacing:-0.025em;color:#111827;text-decoration:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;">
+        <span style="width:8px;height:8px;border-radius:50%;background:#254F99;display:inline-block;flex:none;"></span>
         미국 S&amp;P 500
       </a>
 
@@ -2114,7 +2058,7 @@
       </div>
 
       <div class="site-nav-actions">
-        <button type="button" class="site-nav-cta" id="navLeadModalBtn" aria-haspopup="dialog" style="cursor:pointer;font-family:inherit;white-space:nowrap;">문의하기</button>
+        <button type="button" class="site-nav-cta" id="navLeadModalBtn" aria-haspopup="dialog" style="border:0;cursor:pointer;font-family:inherit;white-space:nowrap;">문의하기</button>
         <button type="button" class="site-nav-burger" id="navToggle" aria-label="메뉴 열기" aria-controls="navDrawer" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -3446,27 +3390,11 @@
       const nav = document.getElementById("siteNav");
       const toggle = document.getElementById("navToggle");
       const scrim = document.getElementById("navScrim");
-      const heroEl = document.getElementById("top");
-      const SNAP_OFFSET = 64;   // same offset the snap controller uses under the sticky bar
-
-      // Glass-over-hero ↔ crisp white bar. "Over hero" while the #sp500 snap position has not been reached
-      // (the deep-blue hero still fills the header); the light navbar returns once it is scrolled past or
-      // the mobile drawer is open.
-      const syncNavTheme = () => {
-        let over = false;
-        if (heroEl && !nav.classList.contains("menu-open")) {
-          const heroBottomDoc = heroEl.getBoundingClientRect().bottom + window.scrollY;
-          over = window.scrollY < heroBottomDoc - SNAP_OFFSET - 0.5;
-        }
-        nav.classList.toggle("is-over-hero", over);
-      };
-
       const setMenu = (open) => {
         nav.classList.toggle("menu-open", open);
         toggle.setAttribute("aria-expanded", open ? "true" : "false");
         toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
         scrim.classList.toggle("show", open);
-        syncNavTheme();
       };
       toggle.addEventListener("click", () => setMenu(!nav.classList.contains("menu-open")));
       scrim.addEventListener("click", () => setMenu(false));
@@ -3480,7 +3408,6 @@
       let ticking = false;
       const update = () => {
         ticking = false;
-        syncNavTheme();
         const y = window.scrollY + 64 + Math.min(window.innerHeight * 0.35, 220);
         let current = null, currentTop = -Infinity;
         targets.forEach(t => {
