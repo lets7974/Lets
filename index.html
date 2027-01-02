@@ -207,9 +207,6 @@
     .period.active .tcount { color: #C7D5EE; }
     @media (min-width: 900px) {
       .periods { flex-wrap: wrap; overflow: visible; justify-content: flex-end; gap: 8px; }
-      .period[data-p="0"] { order: 1; } .period[data-p="1"] { order: 2; } .period[data-p="2"] { order: 3; }
-      .period[data-p="3"] { order: 4; } .period[data-p="4"] { order: 5; } .period[data-p="5"] { order: 6; }
-      .period[data-p="6"] { order: 7; } #longOnly { order: 8; } #favOnly { order: 9; }
     }
 
     .rank-count { margin-top: 10px; font-size: 12px; color: var(--slate); line-height: 1.5; letter-spacing: -0.005em; }
@@ -702,12 +699,12 @@
           </div>
           <div class="periods" role="group" aria-label="정렬 기간·필터">
             <button class="period" type="button" data-p="0" aria-pressed="false">1년</button>
+            <button class="period" type="button" data-p="1" aria-pressed="false">3년</button>
             <button class="period" type="button" data-p="2" aria-pressed="false">5년</button>
+            <button class="period" type="button" data-p="3" aria-pressed="false">7년</button>
             <button class="period" type="button" data-p="4" aria-pressed="false">10년</button>
             <button class="period" type="button" data-p="5" aria-pressed="false">15년</button>
             <button class="period" type="button" id="longOnly" aria-pressed="false" title="20년 이상 운용된 펀드만 보기">20년+</button>
-            <button class="period" type="button" data-p="1" aria-pressed="false">3년</button>
-            <button class="period" type="button" data-p="3" aria-pressed="false">7년</button>
             <button class="period" type="button" data-p="6" aria-pressed="false">누적</button>
             <button class="period" type="button" id="favOnly" aria-pressed="false" hidden><span class="heart-mini" aria-hidden="true">♥</span> 관심 펀드만 <span class="tcount" id="favCount"></span></button>
           </div>
