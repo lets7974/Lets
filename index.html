@@ -1216,7 +1216,7 @@
         countTxt = "20년+ → 15년+ → 10년+ 구간별 최장 수익률 순 · " + TAB_LABEL[state.tab] + " " + res.count.toLocaleString("ko-KR") + "개";
         if (res.count > shown.length) countTxt += " 중 상위 " + shown.length + "개";
       } else {
-        countTxt = PERIOD_LABELS[p] + (state.tab === "all" && p > 0 ? " 누적 수익률 기준 · " : " 수익률 기준 · ") + TAB_LABEL[state.tab] + " " + res.count.toLocaleString("ko-KR") + "개";
+        countTxt = (state.tab === "all" && p === 6 ? "누적 수익률 기준 · " : PERIOD_LABELS[p] + (state.tab === "all" && p > 0 ? " 누적 수익률 기준 · " : " 수익률 기준 · ")) + TAB_LABEL[state.tab] + " " + res.count.toLocaleString("ko-KR") + "개";
         if (res.count > shown.length) countTxt += " 중 상위 " + shown.length + "개";
       }
       if (state.longOnly) countTxt += " · 20년+ 운용";
